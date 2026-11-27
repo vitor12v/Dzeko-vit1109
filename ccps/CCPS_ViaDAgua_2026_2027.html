@@ -324,7 +324,7 @@
           <div class="field"><label for="imported">Origem da mercadoria</label><select id="imported" data-key="imported"><option value="national">Nacional / regra comum</option><option value="imported">Importado sujeito a 4%</option></select></div>
           <div class="field"><label for="difalPayer">DIFAL: custo de quem?</label><select id="difalPayer" data-key="difalPayer"><option value="auto">Automático conforme comprador</option><option value="seller">Vendedor</option><option value="buyer">Comprador / não descontar</option></select></div>
           <div class="field"><label for="difalBase">Base DIFAL personalizada <span class="hint">0 = preço de venda</span></label><div class="prefix" data-prefix="R$"><input id="difalBase" type="number" data-key="difalBase" min="0" step="0.01"></div></div>
-          <div class="field span2"><label for="difalMethod">Método de cálculo do DIFAL</label><select id="difalMethod" data-key="difalMethod"><option value="single">Base única · (alíquota interna − interestadual) × valor</option><option value="double">Base dupla · ICMS “por dentro” do destino (LC 190/2022)</option></select></div>
+          <div class="field span2"><label for="difalMethod">Método de cálculo do DIFAL</label><select id="difalMethod" data-key="difalMethod"><option value="single">Base única · regra para não contribuinte (Conv. ICMS 236/2021)</option><option value="double">Base dupla · ICMS “por dentro” do destino (só se a UF exigir, ex.: PA)</option></select></div>
         </div>
         <label class="checkline"><input id="difalEnabled" data-key="difalEnabled" type="checkbox"><span><strong>Simular DIFAL nas vendas a consumidor final entre estados.</strong><br>Para operações do Simples Nacional, confirme a incidência aplicável com a contabilidade.</span></label>
         <label class="checkline"><input id="fcpEnabled" data-key="fcpEnabled" type="checkbox"><span><strong>Considerar FCP/FECP adicional</strong> quando exigido para o NCM. Referências de todas as UFs já preenchidas. Marque “incide” em cada UF apenas após conferir NCM/legislação; RJ/SE começam como cenário estimado.</span></label>
@@ -352,13 +352,14 @@
         <label class="checkline"><input type="checkbox" data-key="cbsReduction"><span><strong>Aplicar redução de 0,1 ponto percentual na CBS em 2027</strong> (LC 214/2025, art. 347). Informe acima a alíquota de referência antes do redutor.</span></label>
         <label class="checkline"><input type="checkbox" data-key="ibsEnabled"><span><strong>Incluir IBS transitório de 0,1%</strong> (0,05% estadual + 0,05% municipal) quando CBS/IBS forem calculados separadamente.</span></label>
         <label class="checkline"><input type="checkbox" data-key="excludeIcmsBase"><span><strong>Excluir o ICMS próprio da base de PIS/Cofins (2026) e de CBS/IBS (2027).</strong> PIS/Cofins: STF, Tema 69 (RE 574.706). CBS/IBS: regra da transição da LC 214/2025. Desmarque para o cálculo mais conservador.</span></label>
-        <label class="checkline"><input type="checkbox" data-key="cbsInPrice"><span><strong>CBS/IBS “por fora”, já contidos no preço anunciado.</strong> Calcula CBS/IBS sobre o preço sem os próprios tributos (preço ÷ (1 + alíquota)). Desmarcado = alíquota aplicada sobre o preço cheio (conservador).</span></label>
-        <div class="subhead">Créditos sobre a compra (estimativa automática)</div>
-        <label class="checkline"><input type="checkbox" data-key="autoPisCofinsCredit"><span><strong>2026: estimar crédito de PIS/Cofins sobre o custo do produto</strong> (PIS + Cofins configurados × custo de compra), somado ao crédito informado em R$. Válido para mercadoria adquirida para revenda no regime não cumulativo.</span></label>
-        <label class="checkline"><input type="checkbox" data-key="autoCbsCredit"><span><strong>2027: estimar crédito de CBS/IBS sobre o custo do produto</strong> (mesmas alíquotas da venda × custo de compra), somado aos créditos informados. Pressupõe fornecedor no regime regular, com CBS/IBS destacados na nota.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="cbsInPrice"><span><strong>CBS/IBS “por fora” (regra legal, padrão).</strong> A CBS e o IBS não integram a própria base (LC 214/2025, art. 12, § 2º, I): do preço anunciado sai a base ÷ (1 + alíquota). Desmarque apenas para simular o cenário mais conservador, com a alíquota sobre o preço cheio.</span></label>
+        <div class="subhead">Créditos (estimativa automática, ativada por padrão)</div>
+        <label class="checkline"><input type="checkbox" data-key="autoPisCofinsCredit"><span><strong>2026: crédito de PIS/Cofins sobre a mercadoria comprada para revenda</strong> (Lei 10.833/2003, art. 3º, I): 9,25% × (custo − ICMS da nota de compra, excluído do crédito pela Lei 14.592/2023). Somado ao crédito informado em R$.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="pisCofinsFreightCredit"><span><strong>2026: incluir o frete da venda pago pelo vendedor no crédito de PIS/Cofins</strong> (Lei 10.833/2003, art. 3º, IX). A tarifa/comissão do ML não gera crédito de PIS/Cofins pela jurisprudência atual (TRF3), por isso fica de fora.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="autoCbsCredit"><span><strong>2027: crédito amplo de CBS/IBS</strong> sobre a mercadoria (sem o ICMS da compra), frete, tarifa ML, embalagem e Ads, que passam a ter CBS/IBS destacados. Somado aos créditos informados. Pressupõe fornecedores no regime regular; compras de optantes do Simples geram crédito menor.</span></label>
         <div class="formgrid"><div class="field"><label for="icmsPurchasePct">ICMS destacado na compra <span class="hint">0 = não estimar</span></label><div class="suffix"><input id="icmsPurchasePct" data-key="icmsPurchasePct" type="number" min="0" max="100" step="0.01"></div></div><div class="field"><label>&nbsp;</label><div class="tiny">Crédito de ICMS = custo × alíquota da nota de entrada (ex.: 12% de outro estado, 17% interno SC), somado ao crédito em R$ e limitado ao débito da venda.</div></div></div>
         <div class="sectionnote"><strong>2026:</strong> PIS de 1,65% e Cofins de 7,6% são alíquotas gerais não cumulativas, sujeitas a exceções. Informe os créditos realmente aproveitáveis ou ative a estimativa automática acima; sem isso, a simulação não considera crédito pela compra. CBS de teste (0,9%) e IBS de teste (0,1%) em 2026 não são somados novamente ao líquido por haver mecanismos de compensação/dispensa aplicáveis; valide o enquadramento. <strong>2027:</strong> PIS/Cofins saem, entram CBS/IBS projetados. O IPI informado não entra em 2027 salvo quando você marcar a hipótese legal específica.
-        </div><div class="sectionnote">Por padrão, o débito do ICMS próprio é estimado pela alíquota modal interna ou interestadual aplicável à UF; pode divergir do NCM/CFOP, benefícios e base fiscal. Informe crédito ICMS ou substitua a taxa manualmente. ICMS-ST e IPI entram somente quando informados; não são inferidos pelo CNPJ. Evite ICMS-ST, FCP-ST ou tarifas duplicadas. CBS de 11,3% é referência TCU de 28/10/2026, provisória e sujeita à resolução do Senado; o redutor de 0,1 ponto percentual é exibido separadamente. O modelo não substitui escrituração fiscal.</div>
+        </div><div class="sectionnote">Por padrão, o débito do ICMS próprio é estimado pela alíquota modal interna ou interestadual aplicável à UF; pode divergir do NCM/CFOP, benefícios e base fiscal. Informe crédito ICMS ou substitua a taxa manualmente. ICMS-ST e IPI entram somente quando informados; não são inferidos pelo CNPJ. Evite ICMS-ST, FCP-ST ou tarifas duplicadas. CBS de 11,3% é a referência calculada pelo TCU em 28/10/2026; o Senado tem até 15/12/2026 para fixá-la por resolução e, sem resolução, vale o cálculo do TCU. Cobrança em 2027: 11,3% − 0,1 = 11,2% de CBS + 0,1% de IBS. Em 2027 o ICMS próprio é calculado sobre o preço cheio, como exigem SP, MG, PR e outras Sefaz (CBS/IBS na base do ICMS; tema em disputa judicial). O modelo não substitui escrituração fiscal.</div>
         <div class="divider"></div>
         <div class="cardhead" style="margin-bottom:12px"><h3>Lucro Real · provisão IRPJ e CSLL</h3><small>Sobre lucro estimado, não faturamento</small></div>
         <label class="checkline"><input id="irCsllEnabled" data-key="irCsllEnabled" type="checkbox"><span><strong>Provisionar IRPJ e CSLL sobre o resultado positivo desta venda</strong>. Não equivale à apuração fiscal da empresa, que depende de ajustes, compensações e lucro total do período.</span></label>
@@ -399,17 +400,18 @@
       <div class="help-card"><h3>2. Quanto cobrar? (preço para a meta)</h3><p>O app calcula o preço de venda que entrega a meta de margem líquida em 2026 e em 2027, com comissões, tributos, DIFAL/FCP e IRPJ/CSLL. A tarifa ML acompanha o preço na proporção atual (o ML cobra percentual); frete e custos fixos permanecem. Também mostra o preço mínimo sem prejuízo e o custo máximo de compra para manter a meta no preço atual.</p></div>
       <div class="help-card"><h3>3. Margem operacional e margem líquida</h3><p>A margem operacional ignora a comissão e os tributos. A margem líquida desconta tudo o que foi configurado. A meta (22% por padrão) pode ser alterada na Visão Geral e vale para todos os indicadores, selos e preços sugeridos.</p></div>
       <div class="help-card"><h3>4. DIFAL + FCP por estado</h3><p>As alíquotas de FCP ficam preenchidas por UF, mas só são cobradas no líquido quando a incidência estiver marcada e a operação for elegível. Escolha base única (diferença simples de alíquotas) ou base dupla (“por dentro”, LC 190/2022), adotada por vários estados. Confira ST, NCM e regras locais.</p></div>
-      <div class="help-card"><h3>5. O que muda em 2027?</h3><p>A CBS substitui PIS/Cofins. O IBS tem alíquota transitória de 0,1% (0,05% estadual e 0,05% municipal) em 2027–2028. ICMS e DIFAL continuam na transição. A referência CBS do TCU (11,3%) não é definitiva; confira a resolução do Senado. Por padrão o cálculo é conservador (alíquota sobre o preço cheio); marque “por fora” se o preço anunciado já contém CBS/IBS.</p></div>
-      <div class="help-card"><h3>6. PIS/Cofins 2026 e CBS/IBS 2027</h3><p>No Lucro Real, PIS (1,65%) e Cofins (7,6%) são não cumulativos e o ICMS destacado sai da base (STF, Tema 69), opção ativada por padrão. A CBS e o IBS de teste de 2026 têm compensação/dispensa e não são cobrados em dobro. Em 2027 o simulador usa a CBS provisória e o IBS transitório.</p></div>
-      <div class="help-card"><h3>7. Créditos sobre a compra</h3><p>Revendedor no Lucro Real costuma ter crédito de PIS/Cofins (9,25%) e, a partir de 2027, de CBS/IBS sobre as mercadorias compradas, além do crédito de ICMS da nota de entrada. Ative as estimativas automáticas na aba Tributação ou informe os créditos em R$. Sem créditos, o lucro tende a ficar subestimado.</p></div>
+      <div class="help-card"><h3>5. O que muda em 2027?</h3><p>A CBS substitui PIS/Cofins. O IBS tem alíquota transitória de 0,1% (0,05% estadual e 0,05% municipal) em 2027–2028. ICMS e DIFAL continuam iguais até 2028. A CBS de referência é 11,3% (TCU, 28/10/2026; o Senado fixa até 15/12/2026), cobrada a 11,2% em 2027–2028 por causa do redutor de 0,1 ponto. CBS/IBS são “por fora”. O IPI vai a zero (exceto produtos da Zona Franca de Manaus) e o Imposto Seletivo começa (MP 1.399/2026), sem atingir tubos, válvulas e conexões.</p></div>
+      <div class="help-card"><h3>6. PIS/Cofins 2026 e CBS/IBS 2027</h3><p>No Lucro Real, PIS (1,65%) e Cofins (7,6%) são não cumulativos e o ICMS destacado sai da base (STF, Tema 69), opção ativada por padrão. A CBS e o IBS de teste de 2026 têm compensação/dispensa e não são cobrados em dobro. Em 2027 PIS/Cofins são extintos e o ICMS sai da base da CBS/IBS (LC 214/2025, art. 12, § 2º, V).</p></div>
+      <div class="help-card"><h3>7. Créditos (já ativados)</h3><p>Em 2026: PIS/Cofins de 9,25% sobre a mercadoria comprada (sem o ICMS da nota) e sobre o frete de venda. Em 2027: crédito amplo de CBS/IBS sobre mercadoria, frete, tarifa ML, embalagem e Ads. O crédito de ICMS depende da nota de compra: informe a alíquota em “ICMS destacado na compra” na aba Tributação, ou o lucro fica subestimado.</p></div>
       <div class="help-card"><h3>8. Como funciona a média por estados?</h3><p>O sistema usa a média aritmética dos 27 destinos, o estado selecionado ou a média ponderada pelos pesos de venda informados na tabela (normalizados automaticamente). A média não substitui o mix real de clientes, NCM ou CFOP. Use a ponderada quando tiver histórico de pedidos.</p></div>
       <div class="help-card"><h3>9. Lucro Real confirmado</h3><p>Para o CNPJ informado o regime foi fixado em Lucro Real. A provisão de IRPJ 15% e CSLL 9% usa lucro unitário estimado e pode diferir bastante da apuração ajustada por trimestre ou ano; aloque o adicional de 10% só com orientação da contabilidade.</p></div>
       <div class="help-card"><h3>10. Onde ficam os dados?</h3><p>O histórico e as alterações ficam no armazenamento local do navegador, quando disponível. Não há sincronização entre dispositivos. Exporte um backup (JSON) para preservar ou levar os dados a outro computador, e o histórico em CSV para planilhas. O arquivo funciona offline.</p></div>
       <div class="help-card"><h3>11. Preciso do Replit ou de servidor?</h3><p>Não. Este HTML contém a interface e os cálculos. Abra o arquivo diretamente no Chrome, Edge, Firefox ou outro navegador moderno, inclusive no celular. Os links externos para fontes e Mercado Livre precisam de internet.</p></div>
       <div class="help-card"><h3>12. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades da versão 4</h3><small>27/11/2026</small></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 5 e 4</h3><small>27/11/2026</small></div>
       <ul class="changelog">
+        <li><strong>v5 · conferência da legislação (27/11/2026):</strong> CBS/IBS “por fora” como padrão legal; créditos de PIS/Cofins (mercadoria sem ICMS da compra + frete de venda) e crédito amplo de CBS/IBS ativados por padrão; DIFAL de não contribuinte em base única (Conv. 236/2021); prazo do Senado para a CBS; avisos de 2027 (MS pode subir o ICMS, combustíveis, CBS/IBS na base do ICMS). Alíquotas de ICMS das 27 UFs conferidas.</li>
         <li><strong>Preço para a meta</strong> em 2026 e 2027, preço mínimo sem prejuízo e custo máximo de compra, com botão para aplicar o preço.</li>
         <li><strong>Meta de margem editável</strong>, refletida em selos, textos, indicadores e preços sugeridos.</li>
         <li><strong>Composição dos impostos</strong> por ano no modo simplificado e escolha do destino das vendas ali mesmo.</li>
@@ -425,6 +427,10 @@
         <a target="_blank" rel="noopener noreferrer" href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html">Lei Complementar 214/2025 atualizada — arts. 344 e 347 (Câmara dos Deputados) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Lei Complementar 214/2025 — texto no Planalto (base de cálculo e créditos da CBS/IBS) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo">TCU — referência CBS de 11,3%, 28/10/2026 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm">LC 214/2025 compilada — art. 12, § 2º (base da CBS/IBS) e arts. 343 a 348 (transição) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.confaz.fazenda.gov.br/legislacao/convenios/2021/CV236_21">Confaz — Convênio ICMS 236/2021 (DIFAL a não contribuinte, base única) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm">Lei 10.833/2003 — créditos de Cofins (art. 3º, I e IX) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://portal.fazenda.rj.gov.br/pagamentos/aliquotas-internas/">Sefaz-RJ — alíquota geral 20% + 2% FECP ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp190.htm">Lei Complementar 190/2022 — DIFAL a consumidor final não contribuinte ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=2585258&numeroProcesso=574706&classeProcesso=RE&numeroTema=69">STF — Tema 69: ICMS não compõe a base do PIS/Cofins ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/pgfn/pt-br/cidadania-tributaria/por-assunto/simples-nacional">PGFN — Simples Nacional e DIFAL (temas 517 e 1284) ↗</a>
@@ -440,7 +446,7 @@
       <div class="sectionnote">Para definir a tributação efetiva de um NCM e operação, valide com contador/SEFAZ estadual. Este programa não consulta bases fiscais em tempo real nem transmite NF-e.</div>
     </div>
   </section>
-  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 4 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
+  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 5 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -469,16 +475,17 @@
     originUf:'SC',buyerType:'noncontrib',imported:'national',difalPayer:'auto',difalBase:0,difalMethod:'single',
     difalEnabled:true,fcpEnabled:true,dasPct:0,icmsOwnMode:'auto',icmsOwnPct:0,icmsCredit:0,icmsStManual:0,ipiPerSale:0,extraTaxPct:0,extraTaxFixed:0,
     cbsMode:'inside',cbsReference:11.3,cbsReduction:true,ibsEnabled:true,cbsCredit:0,ibsCredit:0,
-    excludeIcmsBase:true,cbsInPrice:false,autoPisCofinsCredit:false,autoCbsCredit:false,icmsPurchasePct:0,
+    excludeIcmsBase:true,cbsInPrice:true,autoPisCofinsCredit:true,pisCofinsFreightCredit:true,autoCbsCredit:true,icmsPurchasePct:0,
     irCsllEnabled:true,irpjPct:15,csllPct:9,irpjAdditionalPct:0,fiscalBaseAdjust:0
   };
   const DEFAULT = {
     product:'',sale:100,purchase:50,freight:10,tariff:13,otherCosts:0,packaging:0,ads:0,returnProvision:0,financialCosts:0,
-    commissionPct:0,commissionFixed:0,targetMargin:22,
+    commissionPct:0,commissionFixed:0,targetMargin:22,schema:5,
     homeAvgMode:'equal',taxYearView:'2027',selectedUf:'SP',taxRegime:'real',ncm:'',
     ...TAX_DEFAULTS,
     ufWeights:{},rates:{},fcpRates:{},fcpApplies:{...FCP_WIDE},manualDifal:{},history:[]
   };
+  const SCHEMA = 5;
   const KEY = 'ccps_offline_2026_2027_v3';
   const OLD_KEY = 'ccps_offline_v2027_2';
   const ANCIENT_KEY = 'ccps_offline_v2027_1';
@@ -507,6 +514,9 @@
     if(!['equal','selected','weighted'].includes(s.homeAvgMode))s.homeAvgMode='equal';
     if(!['single','double'].includes(s.difalMethod))s.difalMethod='single';
     s.taxYearView=String(s.taxYearView)==='2026'?'2026':'2027';
+    // v5: correções legais (CBS/IBS por fora; créditos de PIS/Cofins e CBS/IBS) aplicadas a dados salvos antes da conferência.
+    if(!(isObj(src)&&n(src.schema)>=5)){s.cbsInPrice=true;s.autoPisCofinsCredit=true;s.pisCofinsFreightCredit=true;s.autoCbsCredit=true}
+    s.schema=SCHEMA;
     return s;
   }
 
@@ -568,6 +578,8 @@
     const icmsPct=S.icmsOwnMode==='auto'?(same?internal:inter):safe(S.icmsOwnPct);
     const icmsDebit=simple?0:base.sale*icmsPct/100;
     const icmsCreditAuto=base.purchase*safe(S.icmsPurchasePct)/100;
+    // Lei 14.592/2023: o ICMS destacado na compra não gera crédito de PIS/Cofins; na CBS/IBS o ICMS também fica fora da base.
+    const purchaseNet=Math.max(0,base.purchase-icmsCreditAuto);
     const icmsCredit=Math.min(icmsDebit,safe(S.icmsCredit)+icmsCreditAuto);
     const icmsOwn=Math.max(0,icmsDebit-icmsCredit);
     const icmsSt=safe(S.icmsStManual);
@@ -579,7 +591,8 @@
     const pisCofinsRate=safe(S.pisPct2026)+safe(S.cofinsPct2026);
     const pisGross=year===2026&&!simple?contribBase*safe(S.pisPct2026)/100:0;
     const cofinsGross=year===2026&&!simple?contribBase*safe(S.cofinsPct2026)/100:0;
-    const pisCofinsAutoCredit=year===2026&&!simple&&S.autoPisCofinsCredit?base.purchase*pisCofinsRate/100:0;
+    const pisCofinsCreditBase=S.autoPisCofinsCredit?purchaseNet+(S.pisCofinsFreightCredit?base.freight:0):0;
+    const pisCofinsAutoCredit=year===2026&&!simple?pisCofinsCreditBase*pisCofinsRate/100:0;
     const pisCofinsCredit=year===2026?Math.min(pisGross+cofinsGross,safe(S.pisCofinsCredit2026)+pisCofinsAutoCredit):0;
     const pisCofins=Math.max(0,pisGross+cofinsGross-pisCofinsCredit);
     // 2026 CBS/IBS de teste: compensáveis com PIS/Cofins ou dispensados nas hipóteses legais; custo incremental zero.
@@ -590,8 +603,10 @@
     const embed=S.cbsInPrice?1+(effectiveCBS+ibsRate)/100:1;
     const cbsGross=regularCBS?contribBase/embed*effectiveCBS/100:0;
     const ibsGross=regularCBS?contribBase/embed*ibsRate/100:0;
-    const cbsAutoCredit=regularCBS&&S.autoCbsCredit?base.purchase/embed*effectiveCBS/100:0;
-    const ibsAutoCredit=regularCBS&&S.autoCbsCredit?base.purchase/embed*ibsRate/100:0;
+    // Crédito amplo (LC 214/2025): mercadoria, frete, tarifa do marketplace, embalagem e publicidade adquiridos com CBS/IBS.
+    const cbsCreditBase=S.autoCbsCredit?purchaseNet+base.freight+base.tariff+base.packaging+base.ads:0;
+    const cbsAutoCredit=regularCBS?cbsCreditBase/embed*effectiveCBS/100:0;
+    const ibsAutoCredit=regularCBS?cbsCreditBase/embed*ibsRate/100:0;
     const cbsCredit=Math.min(cbsGross,safe(S.cbsCredit)+cbsAutoCredit);
     const ibsCredit=Math.min(ibsGross,safe(S.ibsCredit)+ibsAutoCredit);
     const cbs=cbsGross-cbsCredit,ibs=ibsGross-ibsCredit;
@@ -608,7 +623,7 @@
     const margin=base.sale?profit/base.sale*100:0;
     return{year,uf,name:ufName(uf),internal,fcpRate,fcpPotential,fcpApplies,inter,diff,opValue,difalBase,difal,fcp,eligible,manual,
       sellerDifal,sellerFcp,das,icmsPct,icmsDebit,icmsCredit,icmsCreditAuto,icmsOwn,icmsSt,ipi,selective,otherTax,contribBase,
-      pisGross,cofinsGross,pisCofinsAutoCredit,pisCofinsCredit,pisCofins,test2026Note,effectiveCBS,ibsRate,cbsGross,ibsGross,cbsAutoCredit,ibsAutoCredit,cbsCredit,ibsCredit,cbs,ibs,
+      pisGross,cofinsGross,pisCofinsCreditBase,cbsCreditBase,pisCofinsAutoCredit,pisCofinsCredit,pisCofins,test2026Note,effectiveCBS,ibsRate,cbsGross,ibsGross,cbsAutoCredit,ibsAutoCredit,cbsCredit,ibsCredit,cbs,ibs,
       ownSalesTaxes,profitBeforeIncomeTax,taxableProxy,irpj,irpjExtra,csll,ownTaxes,taxes,profit,margin,base};
   }
   const SUM_KEYS=['profit','taxes','ownTaxes','ownSalesTaxes','sellerDifal','sellerFcp','difal','fcp','pisCofins','cbs','ibs','icmsOwn','icmsSt','ipi','selective','otherTax','das','irpj','irpjExtra','csll','profitBeforeIncomeTax'];
@@ -746,7 +761,8 @@
     if(d.commission.total>0)cfg.push(`comissão ${brl(d.commission.total)}`);
     if(d.others>0)cfg.push(`outros custos ${brl(d.others)}`);
     cfg.push(state.difalMethod==='double'?'DIFAL base dupla':'DIFAL base única');
-    cfg.push(state.autoPisCofinsCredit||state.autoCbsCredit||safe(state.pisCofinsCredit2026)>0||safe(state.cbsCredit)>0?'créditos de compra considerados':'sem créditos de compra');
+    cfg.push(state.autoPisCofinsCredit||state.autoCbsCredit||safe(state.pisCofinsCredit2026)>0||safe(state.cbsCredit)>0?'créditos de PIS/Cofins e CBS/IBS considerados':'sem créditos de PIS/Cofins e CBS/IBS');
+    if(safe(state.icmsPurchasePct)===0&&safe(state.icmsCredit)===0)cfg.push('⚠ crédito de ICMS da compra não informado (aba Tributação)');
     setText('simpleConfigLine','Configuração atual: '+cfg.join(' · ')+'.');
     // Quanto cobrar?
     const r=tariffRatio();
@@ -759,7 +775,7 @@
     setText('simpleMaxCostSub',d.sale<=0?'Informe o preço de venda.':worst===null?'Nem com custo zero a meta é atingida no preço atual.':`Para a meta em 2026 e 2027 no preço atual (2026: ${brl(solved.maxCost2026)} · 2027: ${brl(solved.maxCost2027)})`);
   }
   function updateCommission(){const d=core(),c=d.commission,after=d.op-c.total;setText('commNet',brl(after));setText('commBefore',brl(d.op));setText('commPercentVal',brl(c.percent));setText('commFixedVal',brl(c.fixed));setText('commMargin',pct(d.sale?100*after/d.sale:0))}
-  function adaptTaxInputs(){const simp=state.taxRegime==='simples';$('dasField').classList.toggle('hide',!simp);$('icmsOwnField').classList.toggle('hide',simp);$('cbsModeField').classList.toggle('hide',!simp);const reg=!simp||state.cbsMode==='regular';$('icmsOwnPct').disabled=state.icmsOwnMode==='auto';for(const id of ['cbsReference','cbsCredit','ibsCredit'])$(id).disabled=!reg;document.querySelectorAll('[data-key="ibsEnabled"],[data-key="cbsReduction"],[data-key="cbsInPrice"],[data-key="autoCbsCredit"]').forEach(el=>el.disabled=!reg)}
+  function adaptTaxInputs(){const simp=state.taxRegime==='simples';$('dasField').classList.toggle('hide',!simp);$('icmsOwnField').classList.toggle('hide',simp);$('cbsModeField').classList.toggle('hide',!simp);const reg=!simp||state.cbsMode==='regular';$('icmsOwnPct').disabled=state.icmsOwnMode==='auto';for(const id of ['cbsReference','cbsCredit','ibsCredit'])$(id).disabled=!reg;document.querySelectorAll('[data-key="ibsEnabled"],[data-key="cbsReduction"],[data-key="cbsInPrice"],[data-key="autoCbsCredit"]').forEach(el=>el.disabled=!reg);document.querySelectorAll('[data-key="pisCofinsFreightCredit"]').forEach(el=>el.disabled=!state.autoPisCofinsCredit)}
   function updateTax(){
     const year=Number(state.taxYearView)===2026?2026:2027,t=calc(state.selectedUf,year),st=marginStatus(t.margin);
     setText('taxDifal',brl(t.difal));setText('taxDifalPct',`Diferença: ${pct(t.diff)} · ${t.inter}% interestadual · ${state.difalMethod==='double'?'base dupla':'base única'} · FCP ref. ${pct(t.fcpRate)} ${t.fcpApplies?'(marcado)':'(conferir NCM)'}`);
@@ -768,8 +784,8 @@
     $('detailBadge').className='status '+st.cls;setText('detailBadge',`Margem ${pct(t.margin)} · ${st.text}`);
     const rows=[['Receita da venda',t.base.sale,false],['Compra',-t.base.purchase,false],['Frete ML',-t.base.freight,false],['Tarifa ML',-t.base.tariff,false],['Outros custos gerais',-t.base.generalOther,false],['Embalagem',-t.base.packaging,false],['Publicidade/Ads',-t.base.ads,false],['Provisão devoluções',-t.base.returns,false],['Despesas financeiras',-t.base.financial,false],['Comissão total',-t.base.commission.total,false],['DAS (Simples)',-t.das,false],
       [`ICMS próprio ${pct(t.icmsPct)} (débito)`,-t.icmsDebit,true],[`Crédito ICMS${t.icmsCreditAuto>0?' (informado + compra)':''}`,t.icmsCredit,true],['ICMS próprio líquido',-t.icmsOwn,false],['ICMS-ST',-t.icmsSt,false],['IPI',-t.ipi,false],['Imposto seletivo 2027',-t.selective,false],
-      [`Base PIS/Cofins/CBS/IBS${state.excludeIcmsBase?' (sem ICMS)':''}`,t.contribBase,true],['PIS 2026 (bruto)',-t.pisGross,true],['Cofins 2026 (bruto)',-t.cofinsGross,true],[`Crédito PIS/Cofins 2026${t.pisCofinsAutoCredit>0?' (informado + compra)':''}`,t.pisCofinsCredit,true],['PIS/Cofins 2026 líquidos',-t.pisCofins,false],['Outros tributos',-t.otherTax,false],
-      [`CBS ${pct(t.effectiveCBS)} (bruta)`,-t.cbsGross,true],['Crédito CBS',t.cbsCredit,true],['CBS líquida de crédito',-t.cbs,false],['IBS (bruto)',-t.ibsGross,true],['Crédito IBS',t.ibsCredit,true],['IBS líquido de crédito',-t.ibs,false],
+      [`Base PIS/Cofins/CBS/IBS${state.excludeIcmsBase?' (sem ICMS)':''}`,t.contribBase,true],['PIS 2026 (bruto)',-t.pisGross,true],['Cofins 2026 (bruto)',-t.cofinsGross,true],[`Crédito PIS/Cofins 2026${t.pisCofinsAutoCredit>0?' (informado + compra/frete)':''}`,t.pisCofinsCredit,true],['PIS/Cofins 2026 líquidos',-t.pisCofins,false],['Outros tributos',-t.otherTax,false],
+      [`CBS ${pct(t.effectiveCBS)} (bruta)`,-t.cbsGross,true],[`Crédito CBS${t.cbsAutoCredit>0?' (compra, frete, tarifa, embalagem, Ads)':''}`,t.cbsCredit,true],['CBS líquida de crédito',-t.cbs,false],['IBS (bruto)',-t.ibsGross,true],['Crédito IBS',t.ibsCredit,true],['IBS líquido de crédito',-t.ibs,false],
       ['DIFAL da operação',-t.difal,true],['DIFAL a cargo do vendedor',-t.sellerDifal,false],['FCP da operação',-t.fcp,true],['FCP a cargo do vendedor',-t.sellerFcp,false],['Lucro antes IRPJ/CSLL',t.profitBeforeIncomeTax,true],['IRPJ provisão',-t.irpj,false],['IRPJ adicional provisão',-t.irpjExtra,false],['CSLL provisão',-t.csll,false]]
       .filter(([label,value,note],i)=>i<2||Math.abs(value)>0.004||label==='Lucro antes IRPJ/CSLL');
     $('taxBreakdown').innerHTML=rows.map(([label,value,note])=>`<div class="summaryrow ${note?'faded':''}"><span>${esc(label)}${note?' (informativo)':''}</span><strong>${value<0?'− ':''}${brl(Math.abs(value))}</strong></div>`).join('')+`<div class="summaryrow total"><span>Lucro líquido estimado</span><strong>${brl(t.profit)}</strong></div>`;
@@ -779,10 +795,12 @@
     if(!t.eligible)warnings.push(t.uf===state.originUf?'Venda dentro da UF de origem: sem DIFAL interestadual.':!state.difalEnabled?'Simulação de DIFAL desativada.':'Perfil revenda: DIFAL não é calculado automaticamente; examine ST e ICMS próprios.');
     if(isBuyerPayer()&&t.eligible)warnings.push('DIFAL é mostrado, mas não reduz lucro do vendedor porque foi atribuído ao comprador.');
     if(t.manual)warnings.push('DIFAL substituído por valor manual neste destino.');
-    if(state.difalMethod==='double'&&t.eligible)warnings.push('DIFAL em base dupla: confirme se a UF de destino adota esse método para não contribuinte.');
+    if(state.difalMethod==='double'&&t.eligible&&state.buyerType==='noncontrib')warnings.push('DIFAL em base dupla para não contribuinte: o Convênio ICMS 236/2021 prevê base única; use base dupla só se a lei da UF de destino exigir (ex.: PA).');
+    if(safe(state.icmsPurchasePct)===0&&safe(state.icmsCredit)===0)warnings.push('Crédito de ICMS da compra não informado: o ICMS próprio está sem crédito e o lucro fica subestimado. Informe a alíquota da nota de entrada.');
+    if(t.uf==='MS'&&year===2027)warnings.push('MS: projeto do governo propõe elevar a alíquota modal de 17% para 19,5% ou 21% em 2027 (votação na ALEMS até 17/12/2026). Ajuste a alíquota na tabela se aprovado.');
     if(state.fcpEnabled)warnings.push('FCP de referência está preenchido nas 27 UFs; somente as UFs com “Incide” marcado entram no cálculo. Confirme NCM e regras da UF, inclusive FCP-ST e base apropriada.');
     if(year===2027)warnings.push(`CBS projetada em ${pct(t.effectiveCBS)}${state.cbsInPrice?' (por fora, extraída do preço)':''}, sujeita à fixação oficial; IBS ${state.ibsEnabled?'0,10%':'desativado'}. Não há PIS/Cofins nessa projeção.${state.autoCbsCredit?' Crédito de CBS/IBS estimado sobre a compra.':' Revise os créditos reais.'}`);
-    else warnings.push(`2026: PIS ${pct(state.pisPct2026)} e Cofins ${pct(state.cofinsPct2026)} para regime não cumulativo, sujeito a exceções por NCM; crédito considerado ${brl(t.pisCofinsCredit)}. ${t.test2026Note}`);
+    else warnings.push(`2026: PIS ${pct(state.pisPct2026)} e Cofins ${pct(state.cofinsPct2026)} para regime não cumulativo, sujeito a exceções por NCM; crédito considerado ${brl(t.pisCofinsCredit)}${state.autoPisCofinsCredit?` (base ${brl(t.pisCofinsCreditBase)}: mercadoria sem ICMS${state.pisCofinsFreightCredit?' + frete de venda':''})`:''}. ${t.test2026Note}`);
     setText('taxWarnings',warnings.join(' '));adaptTaxInputs();
   }
   function sortUF(rows){const x=$('ufSort').value;rows.sort((a,b)=>x==='netDesc'?b.profit-a.profit:x==='netAsc'?a.profit-b.profit:x==='difalDesc'?b.difal-a.difal:x==='difalAsc'?a.difal-b.difal:a.name.localeCompare(b.name,'pt-BR'));return rows}
@@ -790,7 +808,7 @@
     const query=$('ufSearch').value.trim().toLowerCase();
     const data=sortUF(UF.map(r=>calc(r[0],state.taxYearView)).filter(t=>t.uf.toLowerCase().includes(query)||t.name.toLowerCase().includes(query)));
     $('ufRows').innerHTML=data.map(t=>`<tr class="${t.uf===state.selectedUf?'selected':''}"><td><span class="ufbadge">${t.uf}</span>${esc(t.name)}</td><td class="num"><input class="ratefield" aria-label="ICMS interno ${esc(t.uf)}" type="number" step="0.1" min="0" max="100" data-rate="${t.uf}" value="${t.internal}"></td><td class="num"><input class="ratefield" aria-label="FCP referência ${esc(t.uf)}" type="number" step="0.1" min="0" max="20" data-fcp="${t.uf}" value="${t.fcpRate}"></td><td><label class="inline-check" title="Aplicar o FCP à venda quando o NCM estiver sujeito"><input aria-label="Incidência do FCP em ${esc(t.uf)}" type="checkbox" data-fcp-applies="${t.uf}" ${t.fcpApplies?'checked':''} ${t.fcpRate===0?'disabled':''}> ${t.fcpApplies?'Sim':'Conferir'}</label></td><td class="num">${pct(t.inter)}</td><td class="num">${t.eligible?pct(t.diff):'—'}</td><td class="num strongcell">${brl(t.difal)}${t.manual?' *':''}</td><td class="num">${brl(t.fcp)}${(!t.fcp&&t.fcpPotential>0)?` <small title="FCP potencial se aplicável: ${brl(t.fcpPotential)}">(pot. ${brl(t.fcpPotential)})</small>`:''}</td><td class="num"><input class="ratefield" title="Peso da UF na média ponderada de vendas" aria-label="Peso vendas ${esc(t.uf)}" type="number" step="0.1" min="0" max="100000" data-weight="${t.uf}" value="${safe(state.ufWeights[t.uf])}"></td><td class="num strongcell ${t.profit<0?'dangertext':'positivetext'}">${brl(t.profit)}</td><td class="num">${pct(t.margin)}</td><td><button type="button" class="button soft small" data-goto="${t.uf}" aria-label="Detalhar ${esc(t.name)}">Ver</button></td></tr>`).join('')||`<tr><td colspan="12" class="empty">Nenhum estado encontrado.</td></tr>`;
-    setText('tableFoot',`${data.length} destino(s). Ano ${state.taxYearView}. DIFAL em ${state.difalMethod==='double'?'base dupla':'base única'}. Informe Peso vendas para usar a média ponderada; pesos são normalizados. A alíquota FCP preenchida é referência para mercadorias eventualmente sujeitas; só entra no lucro quando marcada para a UF e elegível na operação. DIFAL com *: ajuste manual.`);
+    setText('tableFoot',`${data.length} destino(s). Ano ${state.taxYearView}. DIFAL em ${state.difalMethod==='double'?'base dupla':'base única'}. Informe Peso vendas para usar a média ponderada; pesos são normalizados. Alíquotas internas conferidas em 27/11/2026 (MS pode subir em 2027). A alíquota FCP preenchida é referência para mercadorias eventualmente sujeitas; só entra no lucro quando marcada para a UF e elegível na operação. DIFAL com *: ajuste manual.`);
   }
   function historyMatches(item,q){if(!q)return true;const s=item.snapshot||{};return[s.product,s.originUf,s.selectedUf,s.ncm].some(v=>String(v||'').toLowerCase().includes(q))}
   function renderHistory(){
