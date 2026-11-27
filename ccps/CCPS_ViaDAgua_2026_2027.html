@@ -262,7 +262,8 @@
           <div class="field"><label for="simpleNcm">NCM <span class="hint">opcional, mais preciso</span></label><input data-key="ncm" id="simpleNcm" placeholder="Ex.: 8481.30.00" inputmode="numeric" maxlength="12"></div>
           <div class="field"><label for="simpleCategory">Categoria tributária</label><select data-key="taxCategory" id="simpleCategory" data-cat-list></select></div>
           <div class="ncm-search" id="ncmSearch" aria-live="polite"></div>
-          <label class="inline-check ncm-toggle"><input type="checkbox" data-key="ncmOnline"> Procurar o NCM automaticamente ao digitar</label>
+          <div class="ncm-search" id="ncmWeb" aria-live="polite"></div>
+          <label class="inline-check ncm-toggle"><input type="checkbox" data-key="ncmOnline"> Procurar o NCM automaticamente ao digitar (na tabela oficial e, se não achar o código exato, na internet)</label>
         </div>
         <div class="simple-input-grid">
           <div class="field"><label for="simpleSale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" id="simpleSale" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="noteSale"></div><div class="field-note" id="noteSale"></div></div>
@@ -447,11 +448,12 @@
       <div class="help-card"><h3>10. Onde ficam os dados?</h3><p>O histórico e as alterações ficam no armazenamento local do navegador, quando disponível. Não há sincronização entre dispositivos. Exporte um backup (JSON) para preservar ou levar os dados a outro computador, e o histórico em CSV para planilhas. O arquivo funciona offline.</p></div>
       <div class="help-card"><h3>11. Preciso do Replit ou de servidor?</h3><p>Não. Este HTML contém a interface e os cálculos. Abra o arquivo diretamente no Chrome, Edge, Firefox ou outro navegador moderno, inclusive no celular. Os links externos para fontes e Mercado Livre precisam de internet.</p></div>
       <div class="help-card"><h3>12. Tributação pela descrição do produto</h3><p>No modo simplificado, digite a descrição (ex.: “Arroz 5 kg”, “Válvula de retenção 50 mm”). O app reconhece a categoria por palavras-chave ou, com mais precisão, pelo NCM, e aplica: redução da CBS/IBS (zero para Cesta Básica Nacional, hortifruti e ovos; 60% para os Anexos IV, V, VII, VIII e IX; imunidade para livros), PIS/Cofins zero ou monofásico, ICMS de cesta básica (até 7%, e isenção de arroz, feijão e farinhas em SC até 31/12/2026) e aviso de Imposto Seletivo. Se errar, escolha a categoria manualmente e confira o NCM nos anexos da LC 214/2025.</p></div>
-      <div class="help-card"><h3>13. NCM automático com dados oficiais da Receita</h3><p>O arquivo traz embutidas a tabela NCM completa e as regras oficiais da Calculadora de Tributos da Receita Federal/Serpro (código aberto, licença MIT): qual NCM está em qual anexo da LC 214/2025, com qual cClassTrib e qual redução. Ao digitar a descrição, o app procura o NCM dentro dos capítulos da categoria reconhecida, aplica o código (ou o grupo, quando há várias opções) e você confirma tocando no código completo. Tudo roda no seu aparelho, sem internet e sem enviar dados. Itens de anexo que valem só para um produto específico (ex.: dispositivos médicos) só são aplicados se a descrição confirmar. NCM digitado por você nunca é sobrescrito.</p></div>
+      <div class="help-card"><h3>13. NCM automático com dados oficiais da Receita</h3><p>O arquivo traz embutidas a tabela NCM completa e as regras oficiais da Calculadora de Tributos da Receita Federal/Serpro (código aberto, licença MIT): qual NCM está em qual anexo da LC 214/2025, com qual cClassTrib e qual redução. Ao digitar a descrição, o app procura o NCM dentro dos capítulos da categoria reconhecida, aplica o código (ou o grupo, quando há várias opções) e você confirma tocando no código completo. Tudo roda no seu aparelho, sem internet e sem enviar dados. Itens de anexo que valem só para um produto específico (ex.: dispositivos médicos) só são aplicados se a descrição confirmar. NCM digitado por você nunca é sobrescrito. Se a tabela não achar o código exato, o app procura na internet: busca “descrição + NCM” no DuckDuckGo, lê as páginas encontradas e mostra os códigos citados, com os sites de origem. Só a descrição do produto é enviada. Sites de lojas às vezes têm NCM errado: prefira o código citado pelo fabricante ou o da sua nota de compra.</p></div>
       <div class="help-card"><h3>14. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 7, 6, 5 e 4</h3><small>27/11/2026</small></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 9 a 4</h3><small>27/11/2026</small></div>
       <ul class="changelog">
+        <li><strong>v9 · NCM pela internet:</strong> quando a tabela oficial não acha o código exato, o app procura “descrição + NCM” na internet (DuckDuckGo, lido pelo Jina Reader, grátis e sem cadastro), lê as páginas dos primeiros resultados, conta em quantos sites cada NCM aparece e só sugere códigos que existem na tabela oficial. Também há o botão “Procurar o NCM deste produto na internet”.</li>
         <li><strong>v8 · dados oficiais da Receita Federal embutidos:</strong> tabela NCM completa (15.157 códigos) e o enquadramento oficial NCM → anexos da LC 214/2025 → cClassTrib → % de redução, extraídos da Calculadora de Tributos que a Receita publicou em código aberto (v1.7.3, 26/11/2026). Funciona sem internet. Itens de anexo que valem só para um produto específico não são aplicados sem confirmação; lista oficial do Imposto Seletivo por NCM.</li>
         <li><strong>v7 · NCM automático:</strong> ao digitar a descrição, o app procura o NCM, aplica o mais provável e mostra alternativas.</li>
         <li><strong>v6 · tributação pela descrição do produto:</strong> digite a descrição (ou o NCM) e o app identifica a categoria (cesta básica, hortifruti, redução de 60%, imune, monofásico, Imposto Seletivo ou padrão), mostra CBS/IBS 2027, PIS/Cofins 2026, ICMS e Imposto Seletivo com a base legal, e já aplica tudo ao lucro e ao preço sugerido. Dá para escolher a categoria manualmente.</li>
@@ -498,7 +500,7 @@
       <div class="sectionnote">Para definir a tributação efetiva de um NCM e operação, valide com contador/SEFAZ estadual. Este programa não consulta bases fiscais em tempo real nem transmite NF-e.</div>
     </div>
   </section>
-  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 8 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
+  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 9 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -16182,7 +16184,7 @@
     else{icTxt=`${o} ${pct(or)} · inter. 7%/12%`;icSub=c.icms==='superfluo'?'Várias UFs cobram alíquota majorada + FCP: ajuste na tabela de UFs':'Venda para outra UF: 12% (Sul/Sudeste) ou 7% (demais e ES); DIFAL pela alíquota do destino'}
     const ist=prod.isText,isTxt=ist?'Incide':'Não incide',isSub=ist?`${ist}; cobrado uma vez do fabricante/importador, para você vem no custo`:'Produto fora da lista do Imposto Seletivo';
     const nd=onlyDigits(state.ncm),ndesc=nd.length>=4?ncmDescOf(nd):'',ncmLine=nd.length>=4?` NCM ${fmtNcm(nd)}${ndesc?': '+ndesc:''}.`:'';
-    const sub0=prod.manual?'Categoria escolhida manualmente.':prod.recognized?`Identificado por: ${prod.hits.slice(0,4).join(', ')}.`:String(state.product||'').trim()||String(state.ncm||'').trim()?'Descrição não reconhecida: usando a alíquota padrão. Informe o NCM ou escolha a categoria.':'Digite a descrição do produto para identificar a tributação.';
+    const sub0=prod.manual?'Categoria escolhida manualmente.':prod.recognized?`Identificado por: ${[...new Set(prod.hits)].slice(0,4).join(', ')}.`:String(state.product||'').trim()||String(state.ncm||'').trim()?'Descrição não reconhecida: usando a alíquota padrão. Informe o NCM ou escolha a categoria.':'Digite a descrição do produto para identificar a tributação.';
     const sub=sub0+ncmLine;
     return{prod,c,cbsTxt,cbsSub,pcTxt,pcSub,icTxt,icSub,isTxt,isSub,sub};
   }
@@ -16310,7 +16312,7 @@
   function applyNcm(code,auto){state.ncm=fmtNcm(code);state.ncmAuto=auto;syncField('ncm');persist();render()}
   function onProductInput(){
     if(state.ncmAuto&&state.ncm){state.ncm='';syncField('ncm')}
-    clearTimeout(ncmTimer);ncmSeq++;
+    clearTimeout(ncmTimer);ncmSeq++;webSeq++;webUi={status:'idle'};renderWebSearch();
     if(!state.ncmOnline){ncmUi={status:'off'};renderNcmSearch();return}
     const q=String(state.product||'').trim();
     if(q.length<3){ncmSeq++;ncmUi={status:'idle'};renderNcmSearch();return}
@@ -16331,6 +16333,8 @@
     if(res.length&&res[0].confident&&free)applyNcm(res[0].code,true);
     else if(res.heading&&free)applyNcm(res.heading,true);
     else renderNcmSearch();
+    // Sem código exato na tabela: procura na internet automaticamente.
+    if(!(res.length&&res[0].confident)&&state.ncmOnline)setTimeout(()=>{if(my===ncmSeq)runWebSearch()},250);
   }
   function renderNcmSearch(){
     const el=$('ncmSearch');if(!el)return;
@@ -16344,9 +16348,102 @@
     else if(u.status==='none')h=`<div class="ncm-status">Nenhum NCM encontrado para “${esc(u.q)}”. Tente descrever com outras palavras (ex.: o material ou a função) ou digite o NCM.</div>`;
     else if(u.status==='done'){
       const chosen=u.res.find(r=>r.code===cur);
-      const msg=chosen?(state.ncmAuto&&u.res[0].code===cur?'NCM encontrado e aplicado automaticamente':'NCM escolhido'):(u.heading&&cur===u.heading)?`Código ${fmtNcm(cur)}${ncmDescOf(cur)?' ('+esc(ncmDescOf(cur))+')':''} aplicado: confirme tocando no código completo abaixo`:'Escolha o NCM que corresponde ao produto';
+      const msg=webUi.applied&&webUi.applied===cur?'Tabela oficial: veja abaixo o NCM definido pela busca na internet':chosen?(state.ncmAuto&&u.res[0].code===cur?'NCM encontrado e aplicado automaticamente':'NCM escolhido'):(u.heading&&cur===u.heading)?`Código ${fmtNcm(cur)}${ncmDescOf(cur)?' ('+esc(ncmDescOf(cur))+')':''} aplicado: confirme tocando no código completo abaixo`:'Escolha o NCM que corresponde ao produto';
       h=`<div class="ncm-status">${msg} · ${esc(u.source)}</div><div class="ncm-list">`+u.res.map((r,i)=>`<button type="button" class="ncm-cand${r.code===cur?' on':''}" data-ncm="${r.code}" title="Usar este NCM"><span class="codechip">${fmtNcm(r.code)}</span><span class="ncm-txt"><strong>${esc(r.desc)}</strong>${r.path.length?`<small>${esc(r.path.slice(-2).join(' › '))}</small>`:''}</span>${i===0&&r.confident?'<span class="ncm-best">mais provável</span>':''}</button>`).join('')+'</div>';
     }
+    el.innerHTML=h;
+  }
+  // ---------- Busca de NCM na internet (DuckDuckGo lido pelo Jina Reader: grátis, sem chave, funciona no navegador) ----------
+  // Procura “descrição + NCM”, lê as páginas dos primeiros resultados e conta os códigos citados junto da palavra NCM.
+  // Cada código é conferido na tabela oficial embutida antes de ser sugerido.
+  const WEB_CACHE_KEY='ccps_ncm_web_v1';
+  let webSeq=0,webUi={status:'idle'};
+  function webCacheGet(q){try{const c=JSON.parse(localStorage.getItem(WEB_CACHE_KEY)||'{}')[q];return c&&Date.now()-c.at<15*864e5?c.res:null}catch(e){return null}}
+  function webCacheSet(q,res){try{const all=JSON.parse(localStorage.getItem(WEB_CACHE_KEY)||'{}');all[q]={at:Date.now(),res};const keys=Object.keys(all);if(keys.length>80)delete all[keys[0]];localStorage.setItem(WEB_CACHE_KEY,JSON.stringify(all))}catch(e){}}
+  async function getTextWeb(u,ms){
+    const ctl=typeof AbortController!=='undefined'?new AbortController():null,t=ctl?setTimeout(()=>ctl.abort(),ms):null;
+    try{const r=await fetch(u,ctl?{signal:ctl.signal}:{});if(!r.ok)return'';return await r.text()}catch(e){return''}finally{if(t)clearTimeout(t)}
+  }
+  const mdClean=t=>String(t).replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\*\*/g,' ').replace(/[ \t]+/g,' ');
+  async function webSearchDDG(q){
+    const md=await getTextWeb('https://r.jina.ai/https://html.duckduckgo.com/html/?q='+encodeURIComponent(q)+'&kl=br-pt',18000);
+    if(!md)return null;
+    const out=[];
+    for(const sec of md.split(/\n## \[/).slice(1)){
+      const m=sec.match(/^(.+?)\]\((https?:\/\/duckduckgo\.com\/l\/\?uddg=([^&)]+)[^)]*)\)/);
+      if(!m)continue;
+      let link='';try{link=decodeURIComponent(m[3])}catch(e){continue}
+      if(!/^https?:/.test(link))continue;
+      let host='';try{host=new URL(link).hostname.replace(/^(www|m)\./,'')}catch(e){}
+      if(!host||/duckduckgo\.com$/.test(host))continue;
+      out.push({title:mdClean(m[1]).trim(),link,host,text:mdClean(sec)});
+      if(out.length>=8)break;
+    }
+    return out;
+  }
+  async function readPageWeb(url){
+    const t=await getTextWeb('https://r.jina.ai/'+url,18000);
+    const body=t.includes('Markdown Content:')?t.split('Markdown Content:').slice(1).join(''):t;
+    return mdClean(body).slice(0,60000);
+  }
+  // Códigos citados junto de “NCM”/“classificação fiscal” valem mais; códigos no formato 0000.00.00 soltos valem menos.
+  function ncmMentions(text){
+    const found=[];const T=String(text||'');
+    const ctx=/(?:\bNCM\b|N\.\s?C\.\s?M\.?|classifica[cç][aã]o\s+fiscal|c[oó]digo\s+fiscal)[^0-9\n]{0,30}(\d{4})[.\s]?(\d{2})[.\s]?(\d{2})(?!\d)/gi;
+    let m;while((m=ctx.exec(T)))found.push({code:m[1]+m[2]+m[3],w:1});
+    const dotted=/(?<![\d.])(\d{4})\.(\d{2})\.(\d{2})(?![\d.])/g;
+    while((m=dotted.exec(T))){const c=m[1]+m[2]+m[3];if(!found.some(f=>f.code===c))found.push({code:c,w:.35})}
+    return found;
+  }
+  async function webNcmLookup(desc){
+    const q=String(desc||'').trim(),key=normText(q).trim();
+    const cached=webCacheGet(key);if(cached)return{...cached,cached:true};
+    const table=getNcmTableSync(),sc=ncmScopeFor(q),brands=['tigre','amanco','krona','fortlev','docol','deca','lorenzetti','valeplast','donsen','roper','astra','herc','viqua','blukit','censi','plastilit','japi'].filter(b=>hasWord(normText(q),b));
+    const results=await webSearchDDG(q+' NCM');
+    if(results===null)throw new Error('não consegui acessar a busca');
+    const votes=new Map();
+    const add=(code,w,host,link)=>{
+      if(!table||!table.map.has(code))return; // só códigos que existem na tabela oficial vigente
+      let v=w;if(brands.some(b=>host.includes(b)))v*=2;if(sc&&sc.scope.some(p=>code.startsWith(p)))v*=1.3;
+      const e=votes.get(code)||{code,score:0,sites:[]};e.score+=v;if(!e.sites.some(s=>s.host===host))e.sites.push({host,link});votes.set(code,e);
+    };
+    for(const r of results)for(const f of ncmMentions(r.title+' '+r.text))add(f.code,f.w,r.host,r.link);
+    // lê as páginas dos 3 primeiros resultados para achar a ficha técnica com o NCM
+    const pages=await Promise.all(results.slice(0,3).map(r=>readPageWeb(r.link).then(t=>({r,t}))));
+    for(const {r,t} of pages)for(const f of ncmMentions(t))add(f.code,f.w*1.6,r.host,r.link);
+    const list=[...votes.values()].sort((a,b)=>b.score-a.score).slice(0,5).map(e=>({...e,desc:ncmDescOf(e.code),score:Math.round(e.score*100)/100}));
+    const res={q,list,searched:results.length,read:pages.filter(p=>p.t).length};
+    if(results.length)webCacheSet(key,res);
+    return res;
+  }
+  async function runWebSearch(force){
+    const q=String(state.product||'').trim(),my=++webSeq;
+    if(q.length<4){webUi={status:'idle'};renderWebSearch();return}
+    webUi={status:'loading',q};renderWebSearch();
+    try{
+      const res=await webNcmLookup(q);
+      if(my!==webSeq||String(state.product||'').trim()!==q)return;
+      webUi={status:res.list.length?'done':'none',q,res};
+      const top=res.list[0],second=res.list[1];
+      const sure=top&&top.score>=2&&top.sites.length>=1&&(!second||top.score>=second.score*1.6);
+      const cur=onlyDigits(state.ncm),free=!cur||state.ncmAuto;
+      // A internet só substitui o NCM automático quando é mais específica (código completo) ou quando o local não tinha certeza.
+      if(sure&&free&&(cur.length<8||!(ncmUi.res&&ncmUi.res[0]&&ncmUi.res[0].confident&&ncmUi.res[0].code===cur))){webUi.applied=top.code;applyNcm(top.code,true);return}
+      renderWebSearch();
+    }catch(e){if(my!==webSeq)return;webUi={status:'error',q,msg:e.message};renderWebSearch()}
+  }
+  function renderWebSearch(){
+    const el=$('ncmWeb');if(!el)return;
+    const u=webUi,cur=onlyDigits(state.ncm);let h='';
+    const q=String(state.product||'').trim();
+    const btn=`<button type="button" class="button soft small" data-web-search ${q.length<4?'disabled':''}>🌐 Procurar o NCM deste produto na internet</button>`;
+    if(u.status==='loading')h=`<div class="ncm-status"><span class="ncm-spin" aria-hidden="true"></span>Procurando “${esc(u.q)} NCM” na internet e lendo as páginas encontradas…</div>`;
+    else if(u.status==='error')h=`<div class="ncm-status warn">Não consegui acessar a internet agora (${esc(u.msg)}). ${btn}</div>`;
+    else if(u.status==='none')h=`<div class="ncm-status">Nenhum site mostrou o NCM de “${esc(u.q)}” (${u.res.searched} resultados${u.res.read?`, ${u.res.read} páginas lidas`:''}). Tente incluir a marca e o modelo, ou confira na nota de compra. ${btn}</div>`;
+    else if(u.status==='done'){
+      const top=u.res.list[0];
+      h=`<div class="ncm-status">${u.applied&&u.applied===cur?'NCM encontrado na internet e aplicado':'NCMs citados na internet para este produto'}${u.res.cached?' (resultado salvo)':''}: toque para usar.</div><div class="ncm-list">`+u.res.list.map(r=>`<button type="button" class="ncm-cand${r.code===cur?' on':''}" data-ncm="${r.code}"><span class="codechip">${fmtNcm(r.code)}</span><span class="ncm-txt"><strong>${esc(r.desc||'Código não encontrado na tabela')}</strong><small>Citado em: ${r.sites.slice(0,3).map(s=>esc(s.host)).join(', ')}${r.sites.length>3?` e mais ${r.sites.length-3}`:''}</small></span>${r===top&&u.res.list.length>0?'<span class="ncm-best">mais citado</span>':''}</button>`).join('')+`</div><div class="ncm-status" style="margin-top:6px">${btn}</div>`;
+    }else h=`<div class="ncm-status">${btn} <span class="tiny">Envia só a descrição do produto para a busca (DuckDuckGo/Jina).</span></div>`;
     el.innerHTML=h;
   }
   function updateSimple(a26,a27){
@@ -16438,7 +16535,7 @@
   }
   function render(){
     const a26=avgScenario(2026),a27=avgScenario(2027);
-    solveAll();updateTargets();renderPtax();renderNcmSearch();
+    solveAll();updateTargets();renderPtax();renderNcmSearch();renderWebSearch();
     updateHome(a26,a27);updateSimple(a26,a27);updateCommission();updateTax();updateTable();renderHistory();
   }
   function tab(name,scroll=true){
@@ -16503,6 +16600,7 @@
   $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
   $('ncmSearch').addEventListener('click',e=>{const c=e.target.closest('[data-ncm]');if(c){applyNcm(c.dataset.ncm,true);notify(`NCM ${fmtNcm(c.dataset.ncm)} aplicado.`);return}if(e.target.closest('[data-ncm-retry]'))runNcmSearch()});
   if(state.ncmOnline&&String(state.product||'').trim().length>=3&&(!onlyDigits(state.ncm)||state.ncmAuto))setTimeout(runNcmSearch,400);
+  $('ncmWeb').addEventListener('click',e=>{const c=e.target.closest('[data-ncm]');if(c){applyNcm(c.dataset.ncm,true);webUi.applied=c.dataset.ncm;renderWebSearch();notify(`NCM ${fmtNcm(c.dataset.ncm)} aplicado.`);return}if(e.target.closest('[data-web-search]')){try{const all=JSON.parse(localStorage.getItem(WEB_CACHE_KEY)||'{}');delete all[normText(state.product).trim()];localStorage.setItem(WEB_CACHE_KEY,JSON.stringify(all))}catch(err){}runWebSearch(true)}});
   window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
   window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{state=normalize(JSON.parse(e.newValue));fillFields();render()}catch(err){}}});
 
