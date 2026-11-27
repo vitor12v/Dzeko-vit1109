@@ -15890,6 +15890,8 @@
     let cat=manual||auto.cat;const t=auto.text,code=onlyDigits(S.ncm),off=manual?null:officialFor(code);
     let official=null,offNote='',isText=cat.is||'';
     if(off){
+      // Código residual (“Outros/Outras”): o item do anexo só vale se a descrição confirmar o produto (ex.: 2202.99.00 = bebida láctea, não energético).
+      if(off.auto&&code.length===8){getNcmTableSync();const ld=ncmDescOf(code);if(/^outr[oa]s?\b/i.test(ld)&&ANEXO_CAT[off.auto[2]]!==auto.cat.id){off={...off,spec:[off.auto,...off.spec],auto:null}}}
       if(off.auto&&!['absorvente','livros'].includes(cat.id)){
         const r=off.auto,b=CAT_BY_ID[ANEXO_CAT[r[2]]]||CAT_BY_ID.padrao;
         cat={...b,red:r[4]/100,tag:r[4]>=100?(r[2]==='I'?'Cesta básica':'Alíquota zero'):`Redução ${r[4]}%`,cls:r[4]>=100?'green':'blue',
