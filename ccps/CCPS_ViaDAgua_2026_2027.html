@@ -96,6 +96,21 @@
 .simple-desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
 .simple-desc .span2{grid-column:1/-1}
 @media(max-width:420px){.ptax-grid,.simple-desc{grid-template-columns:1fr}}
+.ncm-search{grid-column:1/-1;margin-top:-2px}
+.ncm-status{font-size:12px;color:#5e7291;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ncm-status.warn{color:#9a5b12}
+.ncm-spin{width:13px;height:13px;border:2px solid #c9d8ee;border-top-color:#2f5aa8;border-radius:50%;display:inline-block;animation:ncmspin .8s linear infinite}
+@keyframes ncmspin{to{transform:rotate(360deg)}}
+.ncm-list{display:grid;gap:6px;margin-top:8px}
+.ncm-cand{display:flex;align-items:flex-start;gap:9px;text-align:left;background:#fff;border:1px solid #dde7f4;border-radius:10px;padding:8px 10px;color:#1d3558;width:100%}
+.ncm-cand:hover{background:#f3f8ff}
+.ncm-cand.on{border-color:#2f6fe0;background:#eef4ff;box-shadow:0 0 0 2px #dbe7ff}
+.ncm-cand .codechip{flex:0 0 auto;font-weight:800}
+.ncm-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.ncm-txt strong{font-size:12px;font-weight:800;overflow-wrap:anywhere}
+.ncm-txt small{font-size:11px;color:#71839e;overflow-wrap:anywhere}
+.ncm-best{flex:0 0 auto;font-size:10px;font-weight:900;color:#127b57;background:#e3f6ec;border-radius:6px;padding:3px 6px}
+.ncm-toggle{grid-column:1/-1;font-size:12px}
 /* v4 · preço para a meta, composição dos impostos, destino no modo simplificado */
 .field-note{font-size:11px;color:#7a8aa3;margin-top:5px;min-height:15px;font-variant-numeric:tabular-nums}
 .field-note.warn{color:#b0402f}
@@ -246,6 +261,8 @@
           <div class="field span2"><label for="simpleProduct">Descrição do produto <span class="hint">identifica a tributação</span></label><input data-key="product" id="simpleProduct" placeholder="Ex.: Válvula de retenção 50 mm PVC, Arroz 5 kg, Iogurte natural" autocomplete="off"></div>
           <div class="field"><label for="simpleNcm">NCM <span class="hint">opcional, mais preciso</span></label><input data-key="ncm" id="simpleNcm" placeholder="Ex.: 8481.30.00" inputmode="numeric" maxlength="12"></div>
           <div class="field"><label for="simpleCategory">Categoria tributária</label><select data-key="taxCategory" id="simpleCategory" data-cat-list></select></div>
+          <div class="ncm-search" id="ncmSearch" aria-live="polite"></div>
+          <label class="inline-check ncm-toggle"><input type="checkbox" data-key="ncmOnline"> Procurar o NCM na internet automaticamente ao digitar</label>
         </div>
         <div class="simple-input-grid">
           <div class="field"><label for="simpleSale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" id="simpleSale" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="noteSale"></div><div class="field-note" id="noteSale"></div></div>
@@ -430,10 +447,12 @@
       <div class="help-card"><h3>10. Onde ficam os dados?</h3><p>O histórico e as alterações ficam no armazenamento local do navegador, quando disponível. Não há sincronização entre dispositivos. Exporte um backup (JSON) para preservar ou levar os dados a outro computador, e o histórico em CSV para planilhas. O arquivo funciona offline.</p></div>
       <div class="help-card"><h3>11. Preciso do Replit ou de servidor?</h3><p>Não. Este HTML contém a interface e os cálculos. Abra o arquivo diretamente no Chrome, Edge, Firefox ou outro navegador moderno, inclusive no celular. Os links externos para fontes e Mercado Livre precisam de internet.</p></div>
       <div class="help-card"><h3>12. Tributação pela descrição do produto</h3><p>No modo simplificado, digite a descrição (ex.: “Arroz 5 kg”, “Válvula de retenção 50 mm”). O app reconhece a categoria por palavras-chave ou, com mais precisão, pelo NCM, e aplica: redução da CBS/IBS (zero para Cesta Básica Nacional, hortifruti e ovos; 60% para os Anexos IV, V, VII, VIII e IX; imunidade para livros), PIS/Cofins zero ou monofásico, ICMS de cesta básica (até 7%, e isenção de arroz, feijão e farinhas em SC até 31/12/2026) e aviso de Imposto Seletivo. Se errar, escolha a categoria manualmente e confira o NCM nos anexos da LC 214/2025.</p></div>
-      <div class="help-card"><h3>13. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
+      <div class="help-card"><h3>13. NCM automático pela internet</h3><p>Ao digitar a descrição, o app baixa uma vez a tabela oficial de NCM pela BrasilAPI (serviço público gratuito, sem cadastro), guarda no navegador por 30 dias e procura o código. Se houver um candidato claro, ele é aplicado; se vários forem da mesma posição, a posição é aplicada e você toca no código completo. Sua descrição não é enviada, porque a busca roda no seu navegador; só se a tabela completa falhar, as palavras principais vão para a busca da BrasilAPI. NCM digitado por você nunca é sobrescrito. Para desligar, desmarque a opção no modo simplificado.</p></div>
+      <div class="help-card"><h3>14. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 6, 5 e 4</h3><small>27/11/2026</small></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 7, 6, 5 e 4</h3><small>27/11/2026</small></div>
       <ul class="changelog">
+        <li><strong>v7 · NCM pela internet:</strong> ao digitar a descrição, o app consulta a tabela oficial de NCM (BrasilAPI), aplica o código mais provável e mostra alternativas para você escolher. Com o NCM, a categoria tributária é definida pelo código. Sem internet, vale o reconhecimento local.</li>
         <li><strong>v6 · tributação pela descrição do produto:</strong> digite a descrição (ou o NCM) e o app identifica a categoria (cesta básica, hortifruti, redução de 60%, imune, monofásico, Imposto Seletivo ou padrão), mostra CBS/IBS 2027, PIS/Cofins 2026, ICMS e Imposto Seletivo com a base legal, e já aplica tudo ao lucro e ao preço sugerido. Dá para escolher a categoria manualmente.</li>
         <li><strong>v5 · conferência da legislação (27/11/2026):</strong> CBS/IBS “por fora” como padrão legal; créditos de PIS/Cofins (mercadoria sem ICMS da compra + frete de venda) e crédito amplo de CBS/IBS ativados por padrão; DIFAL de não contribuinte em base única (Conv. 236/2021); prazo do Senado para a CBS; avisos de 2027 (MS pode subir o ICMS, combustíveis, CBS/IBS na base do ICMS). Alíquotas de ICMS das 27 UFs conferidas.</li>
         <li><strong>Preço para a meta</strong> em 2026 e 2027, preço mínimo sem prejuízo e custo máximo de compra, com botão para aplicar o preço.</li>
@@ -458,6 +477,8 @@
         <a target="_blank" rel="noopener noreferrer" href="https://www.legisweb.com.br/noticia/?id=33339">SC — isenção de ICMS de arroz, feijão e farinhas até 31/12/2026 (Lei 19.837/2026) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://agenciagov.ebc.com.br/noticias/202611/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria">MP 1.399/2026 — alíquotas do Imposto Seletivo para 2027 ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://buscadorncm.com.br/reforma/medicamentos">Medicamentos após a LC 227/2026 (60% e lista de alíquota zero) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://brasilapi.com.br/docs#tag/NCM">BrasilAPI — tabela NCM usada na busca automática ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://portalunico.siscomex.gov.br/classif/#/sumario?perfil=publico">Siscomex — classificação fiscal oficial (NCM) para conferência ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.confaz.fazenda.gov.br/legislacao/convenios/2021/CV236_21">Confaz — Convênio ICMS 236/2021 (DIFAL a não contribuinte, base única) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm">Lei 10.833/2003 — créditos de Cofins (art. 3º, I e IX) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://portal.fazenda.rj.gov.br/pagamentos/aliquotas-internas/">Sefaz-RJ — alíquota geral 20% + 2% FECP ↗</a>
@@ -476,7 +497,7 @@
       <div class="sectionnote">Para definir a tributação efetiva de um NCM e operação, valide com contador/SEFAZ estadual. Este programa não consulta bases fiscais em tempo real nem transmite NF-e.</div>
     </div>
   </section>
-  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 6 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
+  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 7 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -510,7 +531,7 @@
   };
   const DEFAULT = {
     product:'',sale:100,purchase:50,freight:10,tariff:13,otherCosts:0,packaging:0,ads:0,returnProvision:0,financialCosts:0,
-    commissionPct:0,commissionFixed:0,targetMargin:22,schema:5,taxCategory:'auto',
+    commissionPct:0,commissionFixed:0,targetMargin:22,schema:5,taxCategory:'auto',ncmOnline:true,ncmAuto:false,
     homeAvgMode:'equal',taxYearView:'2027',selectedUf:'SP',taxRegime:'real',ncm:'',
     ...TAX_DEFAULTS,
     ufWeights:{},rates:{},fcpRates:{},fcpApplies:{...FCP_WIDE},manualDifal:{},history:[]
@@ -553,7 +574,7 @@
     {id:'hortifruti',tag:'Alíquota zero',cls:'green',label:'Hortícolas, frutas e ovos (in natura)',red:1,pc:'zero',icms:'isento',
       kw:['alface','tomate','tomates','batata','batatas','cebola','cebolas','alho','cenoura','beterraba','abobrinha','abobora','chuchu','pepino','pimentao','berinjela','couve','repolho','brocolis','couve flor','espinafre','rucula','agriao','cheiro verde','salsinha','cebolinha','coentro','quiabo','vagem','jilo','banana','bananas','maca','macas','laranja','laranjas','limao','mamao','melancia','melao','uva','uvas','abacaxi','manga','morango','morangos','pera','pessego','abacate','goiaba','maracuja','tangerina','mexerica','bergamota','kiwi','ameixa','caqui','fruta','frutas','verdura','verduras','legume','legumes','hortalica','hortalicas','hortifruti','ovo','ovos','duzia de ovos'],
       ex:['extrato','molho','polpa','suco','doce','geleia','desidratad','chips','palha','frita','congelad','conserva','pascoa','chocolate','hospitalar','camisa','camiseta','blusa','jaqueta','pao','bolo','torta','sabor','aroma','essencia','shampoo','sabonete','creme','farinha','oleo','semente','muda','mudas'],
-      ncm:['07','08','0407'],
+      ncm:['0701','0702','0703','0704','0705','0706','0707','0708','0709','0803','0804','0805','0806','0807','0808','0809','0810','0407'],
       law:'Alíquota zero de CBS/IBS (LC 214/2025, art. 148 e Anexo XV)',note:'In natura: CBS/IBS zero, PIS/Cofins zero (Lei 10.865/2004, art. 28, III) e ICMS isento (Conv. ICM 44/75). Industrializados (polpa, suco, conserva) seguem outra regra.'},
     {id:'alimentos60',tag:'Redução 60%',cls:'blue',label:'Alimentos com redução de 60% (Anexo VII)',red:.6,pc:'normal',icms:'modal',
       kw:['iogurte','iogurtes','leite fermentado','bebida lactea','composto lacteo','mel','suco natural','suco integral','polpa de fruta','polpa de frutas','pao de forma','extrato de tomate','camarao','camaroes','lula','polvo','mexilhao','ostra','ostras','marisco','mariscos','molusco','caranguejo','siri'],
@@ -643,6 +664,8 @@
       const excluded=(c.ex||[]).some(w=>t.includes(' '+w));
       if(!excluded)for(const k of c.kw)if(hasWord(t,k)){score+=k.length+(k.includes(' ')?6:0);hits.push(k)}
       if(code.length>=2){const p=(c.ncm||[]).filter(x=>code.startsWith(x)).sort((a,b)=>b.length-a.length)[0];if(p){score+=40+p.length*5;hits.unshift('NCM '+p)}}
+      // Com NCM completo, benefício (redução, alíquota zero, monofásico, Imposto Seletivo) só vale se o próprio NCM confirmar.
+      if(code.length>=8&&!hits.some(h=>h.startsWith('NCM '))&&(c.red>0||c.pc!=='normal'||c.is))score=0;
       if(score>0&&(!best||score>best.score))best={cat:c,score,hits};
     }
     const r=best||{cat:CAT_BY_ID.padrao,score:0,hits:[]};
@@ -927,7 +950,9 @@
     else if(c.icms==='cesta'){const sc=o==='SC'&&prod.scExempt;icTxt=`${o} ${sc?'0% em 2026 · ':''}${pct(Math.min(or,7))}`;icSub=(sc?'Isento em SC até 31/12/2026 (Lei 19.837/2026); depois 7%. ':'')+'Interestadual 7%/12%; destino com carga até 7% (Conv. ICMS 128/94)'}
     else{icTxt=`${o} ${pct(or)} · inter. 7%/12%`;icSub=c.icms==='superfluo'?'Várias UFs cobram alíquota majorada + FCP: ajuste na tabela de UFs':'Venda para outra UF: 12% (Sul/Sudeste) ou 7% (demais e ES); DIFAL pela alíquota do destino'}
     const isTxt=c.is?'Incide':'Não incide',isSub=c.is?`${c.is}; cobrado uma vez do fabricante/importador, para você vem no custo`:'Produto fora da lista do Imposto Seletivo';
-    const sub=prod.manual?'Categoria escolhida manualmente.':prod.recognized?`Identificado por: ${prod.hits.slice(0,4).join(', ')}.`:String(state.product||'').trim()||String(state.ncm||'').trim()?'Descrição não reconhecida: usando a alíquota padrão. Informe o NCM ou escolha a categoria.':'Digite a descrição do produto para identificar a tributação.';
+    const nd=onlyDigits(state.ncm),ndesc=nd.length>=4?ncmDescOf(nd):'',ncmLine=nd.length>=4?` NCM ${fmtNcm(nd)}${ndesc?': '+ndesc:''}.`:'';
+    const sub0=prod.manual?'Categoria escolhida manualmente.':prod.recognized?`Identificado por: ${prod.hits.slice(0,4).join(', ')}.`:String(state.product||'').trim()||String(state.ncm||'').trim()?'Descrição não reconhecida: usando a alíquota padrão. Informe o NCM ou escolha a categoria.':'Digite a descrição do produto para identificar a tributação.';
+    const sub=sub0+ncmLine;
     return{prod,c,cbsTxt,cbsSub,pcTxt,pcSub,icTxt,icSub,isTxt,isSub,sub};
   }
   function renderPtax(){
@@ -936,6 +961,137 @@
     const html=`<div class="ptax-head"><span class="status ${c.cls}">${esc(c.tag)}</span><strong>${esc(c.label)}</strong></div><div class="ptax-sub">${esc(x.sub)}</div><div class="ptax-grid">${tile('CBS/IBS 2027',x.cbsTxt,x.cbsSub)}${tile('PIS/Cofins 2026',x.pcTxt,x.pcSub)}${tile('ICMS',x.icTxt,x.icSub)}${tile('Imposto Seletivo',x.isTxt,x.isSub)}</div><div class="ptax-law"><strong>Base legal:</strong> ${esc(c.law)}. ${esc(c.note)}</div>`;
     for(const id of ['simplePtax','taxPtax']){const el=$(id);if(el)el.innerHTML=html}
     setText('homeProductTax',`Tributação: ${c.tag} · ${c.label} · CBS/IBS 2027: ${x.cbsTxt} · PIS/Cofins 2026: ${x.pcTxt}`);
+  }
+  // ---------- Busca de NCM na internet (tabela NCM oficial publicada pela BrasilAPI) ----------
+  const NCM_API='https://brasilapi.com.br/api/ncm/v1';
+  const NCM_CACHE_KEY='ccps_ncm_table_v1';
+  const NCM_CACHE_DAYS=30;
+  let ncmTable=null,ncmLastTable=null,ncmLoading=null,ncmTimer=null,ncmSeq=0,ncmUi={status:'idle'};
+  const onlyDigits=s=>String(s||'').replace(/\D/g,'');
+  const fmtNcm=d=>{d=onlyDigits(d);return d.length===8?`${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}`:d.length===4?`${d.slice(0,2)}.${d.slice(2)}`:d};
+  const cleanNcmDesc=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/^[\s\-–—]+/,'').replace(/:\s*$/,'').trim();
+  function buildNcmTable(list,source){
+    const map=new Map();
+    for(const it of list){
+      const c=onlyDigits(it&&(it.codigo??it.code??it.ncm??it[0])),d=cleanNcmDesc(it&&(it.descricao??it.description??it.desc??it[1]));
+      if(c&&d&&!map.has(c))map.set(c,d);
+    }
+    const leaves=[];
+    for(const [c,d] of map){
+      if(c.length!==8)continue;
+      const anc=[];for(const k of [2,4,5,6,7]){const p=c.slice(0,k);if(map.has(p)&&!anc.includes(map.get(p)))anc.push(map.get(p))}
+      const near=[];for(const k of [5,6,7]){const p=c.slice(0,k);if(map.has(p))near.push(map.get(p))}
+      leaves.push({code:c,desc:d,path:anc,leafW:normText(d).trim().split(' '),nearW:normText(near.join(' ')).trim().split(' '),pathW:normText(anc.join(' ')).trim().split(' ')});
+    }
+    return{map,leaves,source};
+  }
+  async function fetchJson(url,ms){
+    const ctl=typeof AbortController!=='undefined'?new AbortController():null,timer=ctl?setTimeout(()=>ctl.abort(),ms):null;
+    try{const r=await fetch(url,ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+    catch(e){throw new Error(e&&e.name==='AbortError'?'tempo esgotado':(e&&e.message)||'falha de rede')}
+    finally{if(timer)clearTimeout(timer)}
+  }
+  async function loadNcmTable(){
+    if(ncmTable)return ncmTable;
+    if(ncmLoading)return ncmLoading;
+    ncmLoading=(async()=>{
+      try{const c=JSON.parse(localStorage.getItem(NCM_CACHE_KEY)||'null');if(c&&Array.isArray(c.rows)&&c.rows.length>1000&&Date.now()-c.at<NCM_CACHE_DAYS*864e5){ncmTable=buildNcmTable(c.rows,'tabela salva neste navegador');return ncmTable}}catch(e){}
+      const list=await fetchJson(NCM_API,30000);
+      if(!Array.isArray(list)||list.length<100)throw new Error('resposta inesperada do serviço');
+      ncmTable=buildNcmTable(list,'tabela NCM baixada da internet (BrasilAPI)');
+      try{localStorage.setItem(NCM_CACHE_KEY,JSON.stringify({at:Date.now(),rows:[...ncmTable.map]}))}catch(e){}
+      return ncmTable;
+    })();
+    try{return await ncmLoading}catch(e){ncmLoading=null;throw e}
+  }
+  // Plano B: busca pontual no serviço (sem a tabela completa), pelas palavras principais.
+  async function searchNcmOnline(tokens){
+    const all=[];
+    for(const t of tokens.slice(0,3)){try{const r=await fetchJson(`${NCM_API}?search=${encodeURIComponent(t)}`,15000);if(Array.isArray(r))all.push(...r)}catch(e){if(!all.length&&t===tokens[0])throw e}}
+    return buildNcmTable(all,'busca pontual na internet (BrasilAPI)');
+  }
+  const NCM_STOP=new Set(['de','da','do','das','dos','para','com','sem','em','e','o','a','os','as','um','uma','no','na','nos','nas','por','kg','g','gr','ml','l','lt','mm','cm','m','un','und','unid','pct','cx','tipo','marca','modelo','cor','branco','branca','preto','preta','azul','novo','nova','original','kit','par','pacote','litro','litros','gramas','polegada','pol','pc','pcs','peca','pecas','unidade','unidades','super','premium','extra','grande','pequeno','medio','barra','rolo','rolos','caixa','com','90','45']);
+  const NCM_SYN={joelho:['cotovelo','acessorio'],cotovelo:['acessorio'],luva:['acessorio','uniao'],uniao:['acessorio'],conexao:['acessorio'],conexoes:['acessorio'],te:['acessorio'],tee:['acessorio'],adaptador:['acessorio'],niple:['acessorio'],flange:['acessorio'],cano:['tubo'],canos:['tubo'],mangueira:['tubo'],registro:['valvula','torneira'],pvc:['plastico','vinila'],cpvc:['plastico','vinila'],ppr:['plastico','propileno'],sifao:['plastico','sanitario'],ralo:['plastico','sanitario'],chuveiro:['ducha','aquecedor'],shampoo:['xampu'],xampu:['xampu'],sabonete:['sabao','sabonete'],refrigerante:['bebida','agua'],remedio:['medicamento'],remedios:['medicamento'],tenis:['calcado'],sapato:['calcado'],celular:['telefone'],notebook:['computador','processamento'],furadeira:['ferramenta','perfurar'],parafuso:['parafuso'],cola:['adesivo','cola'],torneira:['torneira'],boia:['valvula','torneira'],descarga:['valvula','autoclismo'],iogurte:['iogurte','fermentado']};
+  const NCM_PHRASE=[['caixa d agua',['reservatorio','plastico']],['caixa dagua',['reservatorio','plastico']],['veda rosca',['fita','politetrafluoroetileno']],['papel higienico',['papel','higienico']],['creme dental',['dentifricio']],['pasta de dente',['dentifricio']],['escova de dente',['escova','dentes']],['valvula de retencao',['retencao']],['valvula de descarga',['valvula']]];
+  const stemOf=w=>{const s=w.replace(/(coes|soes)$/,'cao').replace(/(oes|aes)$/,'ao').replace(/(ais)$/,'al').replace(/(eis)$/,'el').replace(/(ns)$/,'m').replace(/(es|s)$/,'');return s.length>=3?s:w};
+  function ncmTokens(q){
+    const t=normText(q),words=t.trim().split(' ').filter(w=>w&&!NCM_STOP.has(w)&&!/\d/.test(w)&&(w.length>=3||NCM_SYN[w]));
+    const toks=[];const add=(w,weight,orig,src)=>{const st=stemOf(w),pre=st.length<4?st:st.slice(0,Math.max(4,Math.min(st.length,6)));if(!toks.some(x=>x.pre===pre))toks.push({w,pre,weight,orig,src})};
+    // A primeira palavra costuma ser o que o produto é (ex.: “Joelho 90 PVC”): pesa mais, e seus sinônimos também.
+    words.forEach((w,i)=>add(w,i===0?1.5:1,true,w));
+    words.forEach((w,i)=>{for(const s of NCM_SYN[w]||[])add(s,i===0?.9:.35,false,w)});
+    for(const [ph,syn] of NCM_PHRASE)if(t.includes(' '+ph+' '))for(const s of syn)add(s,.9,false,ph.split(' ')[0]);
+    return toks;
+  }
+  function rankNcm(table,q){
+    const toks=ncmTokens(q),srcs=[...new Set(toks.filter(x=>x.orig).map(x=>x.src))];
+    if(!srcs.length||!table||!table.leaves.length)return[];
+    const hit=(words,pre)=>words.some(w=>w.startsWith(pre));
+    const out=[];
+    for(const L of table.leaves){
+      let s=0;const cov={};
+      let nearHit=false;
+      for(const t of toks){let c=0;if(hit(L.leafW,t.pre)){s+=3*t.weight;c=1}else if(hit(L.nearW,t.pre)){s+=2.6*t.weight;c=.9;nearHit=true}else if(hit(L.pathW,t.pre)){s+=1.5*t.weight;c=.8}if(c&&t.src)cov[t.src]=Math.max(cov[t.src]||0,c)}
+      if(s<=0)continue;
+      const coverage=Object.values(cov).reduce((a,b)=>a+b,0)/srcs.length;
+      s*=(.45+coverage);
+      if(/^outr[oa]s?\b/i.test(L.desc)&&!nearHit)s-=.4;
+      out.push({code:L.code,desc:L.desc,path:L.path,score:s,coverage});
+    }
+    out.sort((a,b)=>b.score-a.score||a.code.localeCompare(b.code));
+    const top=out.slice(0,5);
+    if(top[0]){
+      const g=top[1]?top[0].score/top[1].score:2;
+      top[0].confident=top[0].coverage>=.4&&top[0].score>=1.2&&g>=1.12;
+      // Se os candidatos mais fortes caem na mesma posição (4 dígitos), a tributação já está definida por ela.
+      const strong=top.filter(r=>r.score>=top[0].score*.8),h=top[0].code.slice(0,4);
+      top.heading=!top[0].confident&&top[0].coverage>=.4&&strong.every(r=>r.code.slice(0,4)===h)?h:'';
+    }
+    return top;
+  }
+  function ncmDescOf(code){const d=onlyDigits(code),t=ncmTable||ncmLastTable;return t&&t.map.has(d)?t.map.get(d):''}
+  function syncField(key){document.querySelectorAll(`[data-key="${key}"]`).forEach(el=>{if(el.type==='checkbox')el.checked=!!state[key];else if(document.activeElement!==el)el.value=state[key]??''})}
+  function applyNcm(code,auto){state.ncm=fmtNcm(code);state.ncmAuto=auto;syncField('ncm');persist();render()}
+  function onProductInput(){
+    if(state.ncmAuto&&state.ncm){state.ncm='';syncField('ncm')}
+    clearTimeout(ncmTimer);ncmSeq++;
+    if(!state.ncmOnline){ncmUi={status:'off'};renderNcmSearch();return}
+    const q=String(state.product||'').trim();
+    if(q.length<3){ncmSeq++;ncmUi={status:'idle'};renderNcmSearch();return}
+    ncmUi={status:'waiting',q};renderNcmSearch();
+    ncmTimer=setTimeout(runNcmSearch,700);
+  }
+  async function runNcmSearch(){
+    const q=String(state.product||'').trim(),my=++ncmSeq;
+    if(q.length<3||!state.ncmOnline){ncmUi={status:state.ncmOnline?'idle':'off'};renderNcmSearch();return}
+    ncmUi={status:'loading',q,first:!ncmTable};renderNcmSearch();
+    let table;
+    try{table=await loadNcmTable()}
+    catch(e){try{table=await searchNcmOnline(ncmTokens(q).filter(t=>t.orig).map(t=>t.w))}catch(e2){if(my!==ncmSeq)return;ncmUi={status:'error',q,msg:e2.message||e.message};renderNcmSearch();return}}
+    if(my!==ncmSeq||String(state.product||'').trim()!==q)return;
+    ncmLastTable=table;
+    const res=rankNcm(table,q),free=!onlyDigits(state.ncm)||state.ncmAuto;
+    ncmUi={status:res.length?'done':'none',q,res,source:table.source,heading:res.heading};
+    if(res.length&&res[0].confident&&free)applyNcm(res[0].code,true);
+    else if(res.heading&&free)applyNcm(res.heading,true);
+    else renderNcmSearch();
+  }
+  function renderNcmSearch(){
+    const el=$('ncmSearch');if(!el)return;
+    const u=ncmUi,cur=onlyDigits(state.ncm);
+    let h='';
+    if(!state.ncmOnline||u.status==='off')h='<div class="ncm-status">Busca na internet desligada: a tributação vem do reconhecimento local da descrição.</div>';
+    else if(u.status==='idle')h='<div class="ncm-status">Digite a descrição: o NCM é procurado na tabela oficial pela internet.</div>';
+    else if(u.status==='waiting')h='<div class="ncm-status">Aguardando você terminar de digitar…</div>';
+    else if(u.status==='loading')h=`<div class="ncm-status"><span class="ncm-spin" aria-hidden="true"></span>${u.first?'Baixando a tabela oficial de NCM (só na primeira vez, alguns segundos)…':'Procurando o NCM…'}</div>`;
+    else if(u.status==='error')h=`<div class="ncm-status warn">Não consegui consultar a internet (${esc(u.msg)}). A tributação segue pelo reconhecimento local. <button type="button" class="button alt small" data-ncm-retry>Tentar de novo</button></div>`;
+    else if(u.status==='none')h=`<div class="ncm-status">Nenhum NCM encontrado para “${esc(u.q)}”. Tente descrever com outras palavras (ex.: o material ou a função) ou digite o NCM.</div>`;
+    else if(u.status==='done'){
+      const chosen=u.res.find(r=>r.code===cur);
+      const msg=chosen?(state.ncmAuto&&u.res[0].code===cur?'NCM encontrado e aplicado automaticamente':'NCM escolhido'):(u.heading&&cur===u.heading)?`Posição ${fmtNcm(cur)} (${esc(ncmDescOf(cur))}) aplicada: a tributação já fica definida. Toque no código completo para mais precisão`:'Escolha o NCM que corresponde ao produto';
+      h=`<div class="ncm-status">${msg} · ${esc(u.source)}</div><div class="ncm-list">`+u.res.map((r,i)=>`<button type="button" class="ncm-cand${r.code===cur?' on':''}" data-ncm="${r.code}" title="Usar este NCM"><span class="codechip">${fmtNcm(r.code)}</span><span class="ncm-txt"><strong>${esc(r.desc)}</strong>${r.path.length?`<small>${esc(r.path.slice(-2).join(' › '))}</small>`:''}</span>${i===0&&r.confident?'<span class="ncm-best">mais provável</span>':''}</button>`).join('')+'</div>';
+    }
+    el.innerHTML=h;
   }
   function updateSimple(a26,a27){
     const d=core();
@@ -1026,7 +1182,7 @@
   }
   function render(){
     const a26=avgScenario(2026),a27=avgScenario(2027);
-    solveAll();updateTargets();renderPtax();
+    solveAll();updateTargets();renderPtax();renderNcmSearch();
     updateHome(a26,a27);updateSimple(a26,a27);updateCommission();updateTax();updateTable();renderHistory();
   }
   function tab(name,scroll=true){
@@ -1063,6 +1219,8 @@
   function scheduleRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;render()})}
   document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{
     const key=el.dataset.key,val=el.type==='checkbox'?el.checked:el.value;state[key]=val;
+    if(key==='ncm')state.ncmAuto=false;
+    if(key==='product'||key==='ncmOnline')setTimeout(onProductInput,0);
     // Valores compartilhados entre Modo Simplificado, Visão Geral, Comissões e Tributação: sincroniza sem perder foco.
     document.querySelectorAll('[data-key]').forEach(other=>{if(other!==el&&other.dataset.key===key){if(other.type==='checkbox')other.checked=!!val;else other.value=val}});
     persist();scheduleRender();
@@ -1087,6 +1245,8 @@
   $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!isObj(parsed.state))throw new Error('arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize(parsed.state);selectUFs();fillCats();fillFields();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
   $('historyList').addEventListener('click',e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-delete]');if(load){const item=state.history.find(h=>h.id===load.dataset.load);if(!item)return;const keepHistory=state.history;state=normalize({...clone(item.snapshot),history:keepHistory});fillFields();persist();render();tab('simple');notify('Simulação carregada.')}if(del){const item=state.history.find(h=>h.id===del.dataset.delete);if(!confirm(`Excluir a simulação “${item?.snapshot?.product||'Produto sem nome'}”?`))return;state.history=state.history.filter(h=>h.id!==del.dataset.delete);persist();renderHistory();notify('Registro excluído.')}});
   $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
+  $('ncmSearch').addEventListener('click',e=>{const c=e.target.closest('[data-ncm]');if(c){applyNcm(c.dataset.ncm,true);notify(`NCM ${fmtNcm(c.dataset.ncm)} aplicado.`);return}if(e.target.closest('[data-ncm-retry]'))runNcmSearch()});
+  if(state.ncmOnline&&String(state.product||'').trim().length>=3&&(!onlyDigits(state.ncm)||state.ncmAuto))setTimeout(runNcmSearch,400);
   window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
   window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{state=normalize(JSON.parse(e.newValue));fillFields();render()}catch(err){}}});
 
