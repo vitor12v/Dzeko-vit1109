@@ -82,6 +82,20 @@
 @media(max-width:420px){.simple-input-grid{gap:10px}.simple-input-grid .field label{font-size:11px}.simple-input-grid .field input{font-size:19px;padding-left:35px}.simple-input-grid .field .prefix:before{left:8px;font-size:12px}.simple-outcomes{grid-template-columns:1fr}.simple-outcome .simple-money{font-size:32px}.simple-summary{grid-template-columns:1fr 1fr;gap:9px}.simple-summary .simple-summary-num{font-size:17px}}
 @media print{.simple-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.simple-input-grid input{border:1px solid #ccc!important}}
 
+.ptax{border:1px solid #dce8f6;border-radius:14px;background:#fbfdff;padding:14px;margin-top:16px}
+.ptax-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ptax-head strong{font-size:13px;color:#1d3558}
+.ptax-sub{font-size:11px;color:#6b7e9b;margin:5px 0 10px}
+.ptax-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ptax-tile{background:#fff;border:1px solid #e3ebf6;border-radius:10px;padding:9px 11px;min-width:0}
+.ptax-tile .k{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:900;color:#8394ac}
+.ptax-tile .v{font-size:13px;font-weight:800;color:#1b3353;margin-top:3px;overflow-wrap:anywhere}
+.ptax-tile .d{font-size:11px;color:#6b7e9b;margin-top:2px}
+.ptax-law{font-size:11px;color:#5e7291;margin-top:10px;line-height:1.5}
+.status.neutral{background:#eaf0f9;color:#52677e}
+.simple-desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+.simple-desc .span2{grid-column:1/-1}
+@media(max-width:420px){.ptax-grid,.simple-desc{grid-template-columns:1fr}}
 /* v4 · preço para a meta, composição dos impostos, destino no modo simplificado */
 .field-note{font-size:11px;color:#7a8aa3;margin-top:5px;min-height:15px;font-variant-numeric:tabular-nums}
 .field-note.warn{color:#b0402f}
@@ -155,7 +169,7 @@
     <div class="grid split">
       <div class="card"><div class="cardhead"><h3>Dados do produto</h3><small>Valores em R$</small></div>
         <div class="formgrid">
-          <div class="field span2"><label for="product">Nome do produto ou SKU</label><input data-key="product" id="product" placeholder="Ex.: Válvula retenção 50 mm Tigre"></div>
+          <div class="field span2"><label for="product">Nome do produto ou SKU</label><input data-key="product" id="product" placeholder="Ex.: Válvula retenção 50 mm Tigre"><div class="field-note" id="homeProductTax"></div></div>
           <div class="field"><label for="sale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" type="number" min="0" step="0.01" id="sale"></div></div>
           <div class="field"><label for="purchase">Custo de compra</label><div class="prefix" data-prefix="R$"><input data-key="purchase" type="number" min="0" step="0.01" id="purchase"></div></div>
           <div class="field"><label for="freight">Frete Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="freight" type="number" min="0" step="0.01" id="freight"></div></div>
@@ -227,13 +241,19 @@
     <div class="simple-workspace">
       <div class="simple-inputs">
         <h3 class="simple-card-title">01 <span style="color:#7c90af">/</span> Informe os valores</h3>
-        <p class="simple-card-sub">Apenas quatro campos editáveis. Valores por produto / venda.</p>
+        <p class="simple-card-sub">Descreva o produto para identificar a tributação e informe os quatro valores por venda.</p>
+        <div class="simple-desc">
+          <div class="field span2"><label for="simpleProduct">Descrição do produto <span class="hint">identifica a tributação</span></label><input data-key="product" id="simpleProduct" placeholder="Ex.: Válvula de retenção 50 mm PVC, Arroz 5 kg, Iogurte natural" autocomplete="off"></div>
+          <div class="field"><label for="simpleNcm">NCM <span class="hint">opcional, mais preciso</span></label><input data-key="ncm" id="simpleNcm" placeholder="Ex.: 8481.30.00" inputmode="numeric" maxlength="12"></div>
+          <div class="field"><label for="simpleCategory">Categoria tributária</label><select data-key="taxCategory" id="simpleCategory" data-cat-list></select></div>
+        </div>
         <div class="simple-input-grid">
           <div class="field"><label for="simpleSale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" id="simpleSale" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="noteSale"></div><div class="field-note" id="noteSale"></div></div>
           <div class="field"><label for="simplePurchase">Custo do produto</label><div class="prefix" data-prefix="R$"><input data-key="purchase" id="simplePurchase" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="notePurchase"></div><div class="field-note" id="notePurchase"></div></div>
           <div class="field"><label for="simpleTariff">Tarifa do Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="tariff" id="simpleTariff" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="noteTariff"></div><div class="field-note" id="noteTariff"></div></div>
           <div class="field"><label for="simpleFreight">Frete</label><div class="prefix" data-prefix="R$"><input data-key="freight" id="simpleFreight" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="noteFreight"></div><div class="field-note" id="noteFreight"></div></div>
         </div>
+        <div class="ptax" id="simplePtax" aria-live="polite"></div>
         <div class="simple-hint"><span aria-hidden="true">●</span><div><strong>Impostos e parâmetros automáticos.</strong> Esta página utiliza o Lucro Real, as alíquotas, o DIFAL/FCP, as comissões e os demais custos configurados na versão completa. Nada disso precisa ser digitado aqui.<br><span id="simpleConfigLine" class="tiny"></span></div></div>
       </div>
       <div class="simple-results" aria-live="polite" aria-atomic="false">
@@ -320,12 +340,14 @@
           <div class="field"><label for="selectedUf">UF de destino</label><select id="selectedUf" data-key="selectedUf"></select></div>
           <div class="field"><label for="taxRegime">Regime tributário</label><select id="taxRegime" data-key="taxRegime" disabled><option value="real">Lucro Real (confirmado)</option></select></div>
           <div class="field"><label for="buyerType">Perfil do destinatário</label><select id="buyerType" data-key="buyerType"><option value="noncontrib">Consumidor final não contribuinte</option><option value="contrib">Consumidor final contribuinte</option><option value="resale">Revenda / operação comercial</option></select></div>
-          <div class="field"><label for="ncm">NCM (informativo)</label><input data-key="ncm" id="ncm" placeholder="Ex.: 3917.40.90" inputmode="numeric" maxlength="12"></div>
+          <div class="field"><label for="ncm">NCM <span class="hint">define a tributação</span></label><input data-key="ncm" id="ncm" placeholder="Ex.: 3917.40.90" inputmode="numeric" maxlength="12"></div>
+          <div class="field"><label for="taxCategoryTax">Categoria tributária do produto</label><select data-key="taxCategory" id="taxCategoryTax" data-cat-list></select></div>
           <div class="field"><label for="imported">Origem da mercadoria</label><select id="imported" data-key="imported"><option value="national">Nacional / regra comum</option><option value="imported">Importado sujeito a 4%</option></select></div>
           <div class="field"><label for="difalPayer">DIFAL: custo de quem?</label><select id="difalPayer" data-key="difalPayer"><option value="auto">Automático conforme comprador</option><option value="seller">Vendedor</option><option value="buyer">Comprador / não descontar</option></select></div>
           <div class="field"><label for="difalBase">Base DIFAL personalizada <span class="hint">0 = preço de venda</span></label><div class="prefix" data-prefix="R$"><input id="difalBase" type="number" data-key="difalBase" min="0" step="0.01"></div></div>
           <div class="field span2"><label for="difalMethod">Método de cálculo do DIFAL</label><select id="difalMethod" data-key="difalMethod"><option value="single">Base única · regra para não contribuinte (Conv. ICMS 236/2021)</option><option value="double">Base dupla · ICMS “por dentro” do destino (só se a UF exigir, ex.: PA)</option></select></div>
         </div>
+        <div class="ptax" id="taxPtax" style="margin:4px 0 6px"></div>
         <label class="checkline"><input id="difalEnabled" data-key="difalEnabled" type="checkbox"><span><strong>Simular DIFAL nas vendas a consumidor final entre estados.</strong><br>Para operações do Simples Nacional, confirme a incidência aplicável com a contabilidade.</span></label>
         <label class="checkline"><input id="fcpEnabled" data-key="fcpEnabled" type="checkbox"><span><strong>Considerar FCP/FECP adicional</strong> quando exigido para o NCM. Referências de todas as UFs já preenchidas. Marque “incide” em cada UF apenas após conferir NCM/legislação; RJ/SE começam como cenário estimado.</span></label>
         <div class="divider"></div>
@@ -359,7 +381,7 @@
         <label class="checkline"><input type="checkbox" data-key="autoCbsCredit"><span><strong>2027: crédito amplo de CBS/IBS</strong> sobre a mercadoria (sem o ICMS da compra), frete, tarifa ML, embalagem e Ads, que passam a ter CBS/IBS destacados. Somado aos créditos informados. Pressupõe fornecedores no regime regular; compras de optantes do Simples geram crédito menor.</span></label>
         <div class="formgrid"><div class="field"><label for="icmsPurchasePct">ICMS destacado na compra <span class="hint">0 = não estimar</span></label><div class="suffix"><input id="icmsPurchasePct" data-key="icmsPurchasePct" type="number" min="0" max="100" step="0.01"></div></div><div class="field"><label>&nbsp;</label><div class="tiny">Crédito de ICMS = custo × alíquota da nota de entrada (ex.: 12% de outro estado, 17% interno SC), somado ao crédito em R$ e limitado ao débito da venda.</div></div></div>
         <div class="sectionnote"><strong>2026:</strong> PIS de 1,65% e Cofins de 7,6% são alíquotas gerais não cumulativas, sujeitas a exceções. Informe os créditos realmente aproveitáveis ou ative a estimativa automática acima; sem isso, a simulação não considera crédito pela compra. CBS de teste (0,9%) e IBS de teste (0,1%) em 2026 não são somados novamente ao líquido por haver mecanismos de compensação/dispensa aplicáveis; valide o enquadramento. <strong>2027:</strong> PIS/Cofins saem, entram CBS/IBS projetados. O IPI informado não entra em 2027 salvo quando você marcar a hipótese legal específica.
-        </div><div class="sectionnote">Por padrão, o débito do ICMS próprio é estimado pela alíquota modal interna ou interestadual aplicável à UF; pode divergir do NCM/CFOP, benefícios e base fiscal. Informe crédito ICMS ou substitua a taxa manualmente. ICMS-ST e IPI entram somente quando informados; não são inferidos pelo CNPJ. Evite ICMS-ST, FCP-ST ou tarifas duplicadas. CBS de 11,3% é a referência calculada pelo TCU em 28/10/2026; o Senado tem até 15/12/2026 para fixá-la por resolução e, sem resolução, vale o cálculo do TCU. Cobrança em 2027: 11,3% − 0,1 = 11,2% de CBS + 0,1% de IBS. Em 2027 o ICMS próprio é calculado sobre o preço cheio, como exigem SP, MG, PR e outras Sefaz (CBS/IBS na base do ICMS; tema em disputa judicial). O modelo não substitui escrituração fiscal.</div>
+        </div><div class="sectionnote">Por padrão, o débito do ICMS próprio é estimado pela alíquota modal interna ou interestadual aplicável à UF; pode divergir do NCM/CFOP, benefícios e base fiscal. Informe crédito ICMS ou substitua a taxa manualmente. ICMS-ST e IPI entram somente quando informados; não são inferidos pelo CNPJ. Evite ICMS-ST, FCP-ST ou tarifas duplicadas. CBS de 11,3% é a referência calculada pelo TCU em 28/10/2026; o Senado tem até 15/12/2026 para fixá-la por resolução e, se não o fizer até 22/12/2026, vale o cálculo do TCU. Cobrança em 2027: 11,3% − 0,1 = 11,2% de CBS + 0,1% de IBS. Em 2027 o ICMS próprio é calculado sobre o preço cheio, como exigem SP, MG, PR e outras Sefaz (CBS/IBS na base do ICMS; tema em disputa judicial). O modelo não substitui escrituração fiscal.</div>
         <div class="divider"></div>
         <div class="cardhead" style="margin-bottom:12px"><h3>Lucro Real · provisão IRPJ e CSLL</h3><small>Sobre lucro estimado, não faturamento</small></div>
         <label class="checkline"><input id="irCsllEnabled" data-key="irCsllEnabled" type="checkbox"><span><strong>Provisionar IRPJ e CSLL sobre o resultado positivo desta venda</strong>. Não equivale à apuração fiscal da empresa, que depende de ajustes, compensações e lucro total do período.</span></label>
@@ -407,10 +429,12 @@
       <div class="help-card"><h3>9. Lucro Real confirmado</h3><p>Para o CNPJ informado o regime foi fixado em Lucro Real. A provisão de IRPJ 15% e CSLL 9% usa lucro unitário estimado e pode diferir bastante da apuração ajustada por trimestre ou ano; aloque o adicional de 10% só com orientação da contabilidade.</p></div>
       <div class="help-card"><h3>10. Onde ficam os dados?</h3><p>O histórico e as alterações ficam no armazenamento local do navegador, quando disponível. Não há sincronização entre dispositivos. Exporte um backup (JSON) para preservar ou levar os dados a outro computador, e o histórico em CSV para planilhas. O arquivo funciona offline.</p></div>
       <div class="help-card"><h3>11. Preciso do Replit ou de servidor?</h3><p>Não. Este HTML contém a interface e os cálculos. Abra o arquivo diretamente no Chrome, Edge, Firefox ou outro navegador moderno, inclusive no celular. Os links externos para fontes e Mercado Livre precisam de internet.</p></div>
-      <div class="help-card"><h3>12. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
+      <div class="help-card"><h3>12. Tributação pela descrição do produto</h3><p>No modo simplificado, digite a descrição (ex.: “Arroz 5 kg”, “Válvula de retenção 50 mm”). O app reconhece a categoria por palavras-chave ou, com mais precisão, pelo NCM, e aplica: redução da CBS/IBS (zero para Cesta Básica Nacional, hortifruti e ovos; 60% para os Anexos IV, V, VII, VIII e IX; imunidade para livros), PIS/Cofins zero ou monofásico, ICMS de cesta básica (até 7%, e isenção de arroz, feijão e farinhas em SC até 31/12/2026) e aviso de Imposto Seletivo. Se errar, escolha a categoria manualmente e confira o NCM nos anexos da LC 214/2025.</p></div>
+      <div class="help-card"><h3>13. Atalhos úteis</h3><p>Abra direto em uma aba acrescentando ao endereço <span class="codechip">#simple</span>, <span class="codechip">#home</span>, <span class="codechip">#tax</span>, <span class="codechip">#history</span> ou <span class="codechip">#help</span>. O app lembra a última aba usada. “Imprimir / PDF” imprime somente a aba aberta.</p></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 5 e 4</h3><small>27/11/2026</small></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Novidades das versões 6, 5 e 4</h3><small>27/11/2026</small></div>
       <ul class="changelog">
+        <li><strong>v6 · tributação pela descrição do produto:</strong> digite a descrição (ou o NCM) e o app identifica a categoria (cesta básica, hortifruti, redução de 60%, imune, monofásico, Imposto Seletivo ou padrão), mostra CBS/IBS 2027, PIS/Cofins 2026, ICMS e Imposto Seletivo com a base legal, e já aplica tudo ao lucro e ao preço sugerido. Dá para escolher a categoria manualmente.</li>
         <li><strong>v5 · conferência da legislação (27/11/2026):</strong> CBS/IBS “por fora” como padrão legal; créditos de PIS/Cofins (mercadoria sem ICMS da compra + frete de venda) e crédito amplo de CBS/IBS ativados por padrão; DIFAL de não contribuinte em base única (Conv. 236/2021); prazo do Senado para a CBS; avisos de 2027 (MS pode subir o ICMS, combustíveis, CBS/IBS na base do ICMS). Alíquotas de ICMS das 27 UFs conferidas.</li>
         <li><strong>Preço para a meta</strong> em 2026 e 2027, preço mínimo sem prejuízo e custo máximo de compra, com botão para aplicar o preço.</li>
         <li><strong>Meta de margem editável</strong>, refletida em selos, textos, indicadores e preços sugeridos.</li>
@@ -428,6 +452,12 @@
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Lei Complementar 214/2025 — texto no Planalto (base de cálculo e créditos da CBS/IBS) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo">TCU — referência CBS de 11,3%, 28/10/2026 ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm">LC 214/2025 compilada — art. 12, § 2º (base da CBS/IBS) e arts. 343 a 348 (transição) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://modeloinicial.com.br/lei/LCP-214-2025/anexo-produtos-destinados-a-alimentacao-humana-submetidos-a-reducao-zero-aliquotas-ibs-da-cbs-@AI">LC 214/2025, Anexo I — Cesta Básica Nacional (alíquota zero) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://modeloinicial.com.br/lei/LCP-214-2025/anexo-vii-alimentos-destinados-ao-consumo-humano-submetidos-a-reducao-60-sessenta-cento-aliquotas-ibs-da-cbs-@AVII">LC 214/2025, Anexo VII — alimentos com redução de 60% ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www2.camara.leg.br/legin/fed/lei/2004/lei-10925-23-julho-2004-533112-normaatualizada-pl.pdf">Lei 10.925/2004 — PIS/Cofins zero na cesta básica e insumos agropecuários ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.legisweb.com.br/noticia/?id=33339">SC — isenção de ICMS de arroz, feijão e farinhas até 31/12/2026 (Lei 19.837/2026) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://agenciagov.ebc.com.br/noticias/202611/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria">MP 1.399/2026 — alíquotas do Imposto Seletivo para 2027 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://buscadorncm.com.br/reforma/medicamentos">Medicamentos após a LC 227/2026 (60% e lista de alíquota zero) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.confaz.fazenda.gov.br/legislacao/convenios/2021/CV236_21">Confaz — Convênio ICMS 236/2021 (DIFAL a não contribuinte, base única) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm">Lei 10.833/2003 — créditos de Cofins (art. 3º, I e IX) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://portal.fazenda.rj.gov.br/pagamentos/aliquotas-internas/">Sefaz-RJ — alíquota geral 20% + 2% FECP ↗</a>
@@ -446,7 +476,7 @@
       <div class="sectionnote">Para definir a tributação efetiva de um NCM e operação, valide com contador/SEFAZ estadual. Este programa não consulta bases fiscais em tempo real nem transmite NF-e.</div>
     </div>
   </section>
-  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 5 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
+  <div class="footer"><span>CCPS · Via D’Água · Lucro Real · Líquido 2026 × 2027 · versão 6 · 27/11/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -480,7 +510,7 @@
   };
   const DEFAULT = {
     product:'',sale:100,purchase:50,freight:10,tariff:13,otherCosts:0,packaging:0,ads:0,returnProvision:0,financialCosts:0,
-    commissionPct:0,commissionFixed:0,targetMargin:22,schema:5,
+    commissionPct:0,commissionFixed:0,targetMargin:22,schema:5,taxCategory:'auto',
     homeAvgMode:'equal',taxYearView:'2027',selectedUf:'SP',taxRegime:'real',ncm:'',
     ...TAX_DEFAULTS,
     ufWeights:{},rates:{},fcpRates:{},fcpApplies:{...FCP_WIDE},manualDifal:{},history:[]
@@ -503,6 +533,141 @@
   const ufName = u=>(UF.find(x=>x[0]===u)||['',u])[1];
   const isObj = o => o&&typeof o==='object'&&!Array.isArray(o);
 
+  // ---------- Enquadramento tributário do produto pela descrição/NCM (offline) ----------
+  // red: redução das alíquotas de CBS/IBS (0 = padrão, 0.6 = 60%, 1 = alíquota zero/imunidade).
+  // pc (PIS/Cofins 2026): normal = 9,25% não cumulativo; zero = alíquota zero; mono = monofásico (revenda com alíquota zero).
+  // icms: modal | cesta (carga reduzida, Conv. ICMS 128/94) | isento (hortifrutigranjeiros in natura, Conv. ICM 44/75) | imune | superfluo.
+  // kw: palavras inteiras ou expressões (sem acento); ex: termos que, se presentes, descartam a categoria; ncm: prefixos.
+  const CATS=[
+    {id:'padrao',tag:'Padrão',cls:'neutral',label:'Demais mercadorias · alíquota padrão',red:0,pc:'normal',icms:'modal',kw:[],ncm:[],
+      law:'Alíquota de referência da CBS/IBS (LC 214/2025, arts. 14 e 345)',note:'Produto fora das listas de redução: CBS/IBS cheios em 2027 e PIS/Cofins não cumulativos em 2026.'},
+    {id:'hidraulica',tag:'Padrão',cls:'neutral',label:'Material hidráulico e de construção (tubos, conexões, válvulas, registros)',red:0,pc:'normal',icms:'modal',
+      kw:['tubo','tubos','cano','canos','conexao','conexoes','joelho','joelhos','cotovelo','luva','luvas','te','tee','adaptador','flange','valvula','valvulas','registro','registros','torneira','torneiras','sifao','ralo','ralos','caixa d agua','caixa dagua','mangueira','boia','engate','niple','bucha de reducao','uniao','curva','plug','abracadeira','veda rosca','fita veda rosca','hidrometro','bomba d agua','bomba submersa','filtro de agua','refil','pvc','cpvc','ppr','pex','esgoto','hidraulico','hidraulica','descarga','valvula de descarga','caixa acoplada','misturador','chuveiro','ducha','reservatorio','cisterna','calha','retencao','pe de crivo','esfera','gaveta','solda','soldavel','roscavel','tigre','amanco','krona','fortlev','docol','deca','lorenzetti'],
+      ncm:['3917','3922','3925','3926','7306','7307','7324','7412','7419','8413','8421','8481','6910'],
+      law:'Sem redução: alíquota de referência (LC 214/2025)',note:'Tubos, válvulas e conexões não estão em nenhum anexo de redução da reforma: CBS/IBS cheios a partir de 2027; PIS/Cofins não cumulativos em 2026; ICMS pela alíquota geral.'},
+    {id:'cesta',tag:'Cesta básica',cls:'green',label:'Cesta Básica Nacional de Alimentos',red:1,pc:'zero',icms:'cesta',
+      kw:['arroz','feijao','feijoes','leite','leite em po','leite integral','leite desnatado','leite semidesnatado','formula infantil','manteiga','margarina','cafe','cafe em po','cafe torrado','cafe soluvel','oleo de soja','farinha de mandioca','farinha de milho','fuba','flocao','farinha de trigo','farinha de arroz','acucar','acucar cristal','acucar refinado','macarrao','espaguete','massa alimenticia','pao frances','aveia','farinha de aveia','sal','sal refinado','erva mate','carne','carnes','carne bovina','carne suina','carne moida','picanha','alcatra','patinho','acem','costela','file mignon','contra file','frango','peito de frango','coxa de frango','sobrecoxa','asa de frango','peixe','tilapia','pescada','merluza','mussarela','mucarela','queijo mussarela','queijo minas','queijo prato','queijo coalho','queijo de coalho','ricota','requeijao','provolone','parmesao','queijo do reino','mandioca','aipim','macaxeira','inhame','batata doce','coco','cocos'],
+      ex:['condensad','achocolat','biscoit','bolach','cafeteir','maquina','moedor','panela','pote','porta','salgad','corrida','acrilica','plastica','vedacao','racao','petisco','sabor','motor','lubrificant','salmao','atum','bacalhau','hadoque','saithe','ovas','fermentad','lacte','sabonete','creme','tempero','temperad','empanad','linguic','salsich','hamburg','nugget','defumad','enlatad','lata','chocolate','bolo','sorvete','foie'],
+      ncm:['1006','0713','0401','0402','04051','15171','0901','2101','1507','11062','1101','1102','1103','1104','1701','1902','0903','2501','0201','0202','0203','0204','0206','0207','0302','0303','0304','0406','0714','0801'],
+      law:'Alíquota zero de CBS/IBS · Cesta Básica Nacional (LC 214/2025, art. 125 e Anexo I)',note:'Alíquota zero de IBS/CBS e PIS/Cofins. Confirme se o NCM e a apresentação exata constam do Anexo I (ex.: só certos tipos de queijo; peixes excluem salmão, atum e bacalhau).'},
+    {id:'hortifruti',tag:'Alíquota zero',cls:'green',label:'Hortícolas, frutas e ovos (in natura)',red:1,pc:'zero',icms:'isento',
+      kw:['alface','tomate','tomates','batata','batatas','cebola','cebolas','alho','cenoura','beterraba','abobrinha','abobora','chuchu','pepino','pimentao','berinjela','couve','repolho','brocolis','couve flor','espinafre','rucula','agriao','cheiro verde','salsinha','cebolinha','coentro','quiabo','vagem','jilo','banana','bananas','maca','macas','laranja','laranjas','limao','mamao','melancia','melao','uva','uvas','abacaxi','manga','morango','morangos','pera','pessego','abacate','goiaba','maracuja','tangerina','mexerica','bergamota','kiwi','ameixa','caqui','fruta','frutas','verdura','verduras','legume','legumes','hortalica','hortalicas','hortifruti','ovo','ovos','duzia de ovos'],
+      ex:['extrato','molho','polpa','suco','doce','geleia','desidratad','chips','palha','frita','congelad','conserva','pascoa','chocolate','hospitalar','camisa','camiseta','blusa','jaqueta','pao','bolo','torta','sabor','aroma','essencia','shampoo','sabonete','creme','farinha','oleo','semente','muda','mudas'],
+      ncm:['07','08','0407'],
+      law:'Alíquota zero de CBS/IBS (LC 214/2025, art. 148 e Anexo XV)',note:'In natura: CBS/IBS zero, PIS/Cofins zero (Lei 10.865/2004, art. 28, III) e ICMS isento (Conv. ICM 44/75). Industrializados (polpa, suco, conserva) seguem outra regra.'},
+    {id:'alimentos60',tag:'Redução 60%',cls:'blue',label:'Alimentos com redução de 60% (Anexo VII)',red:.6,pc:'normal',icms:'modal',
+      kw:['iogurte','iogurtes','leite fermentado','bebida lactea','composto lacteo','mel','suco natural','suco integral','polpa de fruta','polpa de frutas','pao de forma','extrato de tomate','camarao','camaroes','lula','polvo','mexilhao','ostra','ostras','marisco','mariscos','molusco','caranguejo','siri'],
+      ex:['lagosta','lagostim','shampoo','sabonete','creme','vela'],
+      ncm:['04032','04039','0409','0306','0307','2009','19059010','2002'],
+      law:'Redução de 60% da CBS/IBS (LC 214/2025, art. 135 e Anexo VII)',note:'Sucos e polpas só sem açúcar e sem conservantes. Confirme o NCM no Anexo VII.'},
+    {id:'higiene60',tag:'Redução 60%',cls:'blue',label:'Higiene pessoal e limpeza de baixa renda (Anexo VIII)',red:.6,pc:'normal',icms:'modal',
+      kw:['sabonete','sabonetes','sabonete em barra','creme dental','pasta de dente','pasta de dentes','escova de dente','escova de dentes','escova dental','papel higienico','agua sanitaria','sabao em barra','fralda','fraldas','fralda descartavel'],
+      pcZero:['sabonete','sabonetes','sabonete em barra','creme dental','pasta de dente','pasta de dentes','escova de dente','escova de dentes','escova dental','papel higienico'],
+      ex:['liquido','intimo','facial','esfoliante','eletrica','geriatrica'],
+      ncm:['340111','3306','960321','481810','282890','340119','9619'],
+      law:'Redução de 60% da CBS/IBS (LC 214/2025, art. 136 e Anexo VIII)',note:'Sabonete em barra, creme dental, escova de dentes e papel higiênico também têm PIS/Cofins zero em 2026 (Lei 10.925/2004); água sanitária, sabão em barra e fraldas pagam PIS/Cofins normal.'},
+    {id:'absorvente',tag:'Alíquota zero',cls:'green',label:'Saúde menstrual (absorventes e coletores)',red:1,pc:'normal',icms:'modal',
+      kw:['absorvente','absorventes','absorvente higienico','absorvente interno','coletor menstrual','calcinha absorvente','protetor diario'],
+      ncm:['961900'],
+      law:'Alíquota zero de CBS/IBS (LC 214/2025, art. 147)',note:'Produtos de cuidados básicos à saúde menstrual: CBS/IBS zero a partir de 2027.'},
+    {id:'medicamento',tag:'Redução 60%',cls:'blue',label:'Medicamentos registrados na Anvisa',red:.6,pc:'mono',icms:'modal',
+      kw:['remedio','remedios','medicamento','medicamentos','comprimido','comprimidos','xarope','pomada','antibiotico','dipirona','paracetamol','ibuprofeno','amoxicilina','losartana','omeprazol','insulina','vacina','soro fisiologico','colirio','antialergico','analgesico','anti inflamatorio','antiinflamatorio','generico'],
+      ex:['suplemento','whey','vitamina','veterinari','organizador','porta comprimido','porta remedio'],
+      ncm:['3003','3004','3002'],
+      law:'Redução de 60% (LC 214/2025, art. 133); alíquota zero se o medicamento estiver na lista periódica do art. 146 (LC 227/2026)',note:'PIS/Cofins monofásico em 2026 (revenda com alíquota zero, Lei 10.147/2000). ICMS geralmente por substituição tributária.'},
+    {id:'medico',tag:'Redução 60%',cls:'blue',label:'Dispositivos médicos (Anexo IV)',red:.6,pc:'normal',icms:'modal',
+      kw:['seringa','seringas','agulha','agulhas','cateter','sonda','termometro','aparelho de pressao','medidor de pressao','esfigmomanometro','oximetro','glicosimetro','tiras de glicemia','luva cirurgica','luvas cirurgicas','luva de procedimento','luvas de procedimento','mascara cirurgica','gaze','atadura','esparadrapo','curativo','nebulizador','inalador','bolsa de colostomia','protese','ortese'],
+      ncm:['9018','9019','9021','3005','9025'],
+      law:'Redução de 60% da CBS/IBS (LC 214/2025, art. 131 e Anexo IV), exige registro na Anvisa',note:'Alíquota zero quando adquiridos pela administração pública ou entidades de saúde (Anexo XII).'},
+    {id:'acessibilidade',tag:'Redução 60%',cls:'blue',label:'Dispositivos de acessibilidade para pessoa com deficiência',red:.6,pc:'normal',icms:'modal',
+      kw:['cadeira de rodas','muleta','muletas','andador','bengala','aparelho auditivo','protese auditiva','cadeira de banho','cadeira higienica'],
+      ncm:['8713','902140'],
+      law:'Redução de 60% da CBS/IBS (LC 214/2025, art. 132 e Anexo V); alíquota zero nos itens do Anexo XIII',note:'Alguns itens também têm PIS/Cofins zero (Lei 10.865/2004): confira o NCM.'},
+    {id:'agro',tag:'Redução 60%',cls:'blue',label:'Insumos agropecuários (Anexo IX)',red:.6,pc:'zero',icms:'modal',
+      kw:['adubo','adubos','fertilizante','fertilizantes','ureia','npk','calcario','semente','sementes','muda','mudas','defensivo','defensivos','herbicida','inseticida agricola','fungicida','agrotoxico','corretivo de solo','inoculante'],
+      ex:['girassol','chia','linhaca','abobora','gergelim','petisco','pet'],
+      ncm:['31','3808','1209'],
+      law:'Redução de 60% da CBS/IBS (LC 214/2025, art. 138 e Anexo IX), exige registro no MAPA quando aplicável',note:'PIS/Cofins zero em 2026 (Lei 10.925/2004, art. 1º). ICMS com benefícios específicos em várias UFs.'},
+    {id:'livros',tag:'Imune',cls:'green',label:'Livros, jornais e periódicos',red:1,pc:'zero',icms:'imune',
+      kw:['livro','livros','revista','revistas','jornal','jornais','gibi','gibis','historia em quadrinhos','ebook','e book'],
+      ex:['porta livro','estante','suporte para','marcador de','luminaria'],
+      ncm:['4901','4902','4903','4904'],
+      law:'Imunidade constitucional (CF, art. 150, VI, d) mantida para CBS/IBS',note:'Imunes de ICMS e CBS/IBS; PIS/Cofins zero em 2026 (Lei 10.865/2004, art. 28, VI).'},
+    {id:'acucaradas',tag:'Imposto Seletivo',cls:'red',label:'Bebidas açucaradas (refrigerantes, energéticos)',red:0,pc:'mono',icms:'modal',is:'2,6% (MP 1.399/2026)',
+      kw:['refrigerante','refrigerantes','energetico','energeticos','bebida energetica','cha gelado','isotonico','refresco','nectar'],
+      ex:['zero acucar','sem acucar','diet'],
+      ncm:['2202'],
+      law:'Alíquota padrão de CBS/IBS + Imposto Seletivo (cobrado uma única vez do fabricante/importador, a partir de 02/02/2027)',note:'Para o revendedor o Imposto Seletivo já vem embutido no custo de compra. PIS/Cofins: bebidas frias com revenda a alíquota zero.'},
+    {id:'alcool',tag:'Imposto Seletivo',cls:'red',label:'Bebidas alcoólicas',red:0,pc:'normal',icms:'superfluo',is:'cerveja 4,2%; destilados até 24% (MP 1.399/2026)',
+      kw:['cerveja','cervejas','chopp','chope','vinho','vinhos','espumante','cachaca','vodka','whisky','uisque','gin','rum','licor','tequila','conhaque','bebida alcoolica','sake'],
+      pcMono:['cerveja','cervejas','chopp','chope'],
+      ex:['taca','copo','abridor','saca rolha','adega','vinagre','balde'],
+      ncm:['2203','2204','2205','2206','2208'],
+      law:'Alíquota padrão de CBS/IBS + Imposto Seletivo (fabricante/importador, a partir de 02/02/2027)',note:'Várias UFs aplicam ICMS majorado + FCP a bebidas alcoólicas: ajuste a alíquota na tabela de UFs. Cerveja e chope: PIS/Cofins com revenda a alíquota zero.'},
+    {id:'tabaco',tag:'Imposto Seletivo',cls:'red',label:'Cigarros e produtos fumígenos',red:0,pc:'mono',icms:'superfluo',is:'cigarros e fumígenos (MP 1.399/2026)',
+      kw:['cigarro','cigarros','charuto','charutos','cigarrilha','fumo','tabaco','palheiro','narguile','essencia de narguile'],
+      ex:['isqueiro','cinzeiro','piteira','eletronico'],
+      ncm:['2402','2403'],
+      law:'Alíquota padrão de CBS/IBS + Imposto Seletivo (fabricante/importador)',note:'ICMS majorado + FCP em várias UFs. PIS/Cofins recolhido pelo fabricante (revenda sem débito).'},
+    {id:'veiculos',tag:'Imposto Seletivo',cls:'red',label:'Veículos, embarcações e aeronaves',red:0,pc:'mono',icms:'modal',is:'conforme atributos do veículo (MP 1.399/2026)',
+      kw:['carro','automovel','motocicleta','moto','caminhonete','picape','jet ski','lancha','barco','embarcacao','quadriciclo'],
+      ex:['miniatura','brinquedo','controle remoto','capa','tapete','suporte','capacete','carregador','bateria','pneu','camara','peca','pecas','eletrica','bicicleta','de mao','inflavel'],
+      ncm:['8703','8711','8903'],
+      law:'Alíquota padrão de CBS/IBS + Imposto Seletivo (fabricante/importador)',note:'Caminhões ficam fora do Imposto Seletivo. PIS/Cofins monofásico (revenda a alíquota zero).'},
+    {id:'autopecas',tag:'Monofásico',cls:'neutral',label:'Autopeças e pneus',red:0,pc:'mono',icms:'modal',
+      kw:['pneu','pneus','camara de ar','autopeca','autopecas','pastilha de freio','disco de freio','amortecedor','amortecedores','filtro de oleo','filtro de ar','vela de ignicao','bateria automotiva','bateria de carro','correia dentada','embreagem','radiador','retrovisor','farol','lanterna traseira','palheta','limpador de para brisa'],
+      ncm:['4011','4013','8708','8511','8507'],
+      law:'Alíquota padrão de CBS/IBS (LC 214/2025)',note:'PIS/Cofins monofásico em 2026 (Lei 10.485/2002): revenda com alíquota zero. ICMS normalmente por substituição tributária.'},
+    {id:'perfumaria',tag:'Monofásico',cls:'neutral',label:'Perfumaria, cosméticos e higiene (exceto itens do Anexo VIII)',red:0,pc:'mono',icms:'modal',
+      kw:['perfume','perfumes','colonia','shampoo','xampu','condicionador','desodorante','maquiagem','batom','base liquida','rimel','mascara de cilios','esmalte','creme hidratante','hidratante','protetor solar','sabonete liquido','sabonete intimo','creme de barbear','espuma de barbear','tintura de cabelo','enxaguante bucal','fio dental','talco','creme para pentear','gel de cabelo'],
+      ncm:['3303','3304','3305','3306','3307','340130'],
+      law:'Alíquota padrão de CBS/IBS (LC 214/2025)',note:'PIS/Cofins monofásico em 2026 (Lei 10.147/2000): revenda com alíquota zero. Algumas UFs têm ICMS majorado para perfumes e cosméticos.'},
+    {id:'alimentopadrao',tag:'Padrão',cls:'neutral',label:'Alimentos fora das listas de redução',red:0,pc:'normal',icms:'modal',
+      kw:['biscoito','biscoitos','bolacha','bolachas','chocolate','chocolates','salgadinho','salgadinhos','bala','balas','pirulito','sorvete','achocolatado','leite condensado','salsicha','presunto','mortadela','salame','atum','salmao','bacalhau','gelatina','refresco em po','tempero pronto','maionese','ketchup','mostarda'],
+      ncm:['1806','1905','2105','1601','1604'],
+      law:'Alíquota padrão de CBS/IBS (LC 214/2025)',note:'Alimento que não está nos Anexos I, VII ou XV: CBS/IBS cheios. Confira o NCM; alguns têm PIS/Cofins zero ou ICMS reduzido em certas UFs.'}
+  ];
+  const CAT_BY_ID=Object.fromEntries(CATS.map(c=>[c.id,c]));
+  const SC_EXEMPT_KW=['arroz','feijao','feijoes','farinha de trigo','farinha de milho','fuba','farinha de mandioca','farinha de arroz'];
+  const normText=s=>' '+String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
+  const hasWord=(t,k)=>t.includes(' '+k+' ');
+  const classifyMemo=new Map();
+  function classifyProduct(desc,ncm){
+    const key=String(desc||'')+'|'+String(ncm||'');
+    if(classifyMemo.has(key))return classifyMemo.get(key);
+    const t=normText(desc),code=String(ncm||'').replace(/\D/g,'');
+    let best=null;
+    for(const c of CATS){
+      if(c.id==='padrao')continue;
+      let score=0;const hits=[];
+      const excluded=(c.ex||[]).some(w=>t.includes(' '+w));
+      if(!excluded)for(const k of c.kw)if(hasWord(t,k)){score+=k.length+(k.includes(' ')?6:0);hits.push(k)}
+      if(code.length>=2){const p=(c.ncm||[]).filter(x=>code.startsWith(x)).sort((a,b)=>b.length-a.length)[0];if(p){score+=40+p.length*5;hits.unshift('NCM '+p)}}
+      if(score>0&&(!best||score>best.score))best={cat:c,score,hits};
+    }
+    const r=best||{cat:CAT_BY_ID.padrao,score:0,hits:[]};
+    r.text=t;
+    if(classifyMemo.size>500)classifyMemo.clear();
+    classifyMemo.set(key,r);
+    return r;
+  }
+  function productTax(S=state){
+    const auto=classifyProduct(S.product,S.ncm),manual=S.taxCategory&&S.taxCategory!=='auto'&&CAT_BY_ID[S.taxCategory];
+    const cat=manual||auto.cat,t=auto.text;
+    let pc=cat.pc;
+    if(cat.pcZero&&cat.pcZero.some(k=>hasWord(t,k)))pc='zero';
+    if(cat.pcMono&&cat.pcMono.some(k=>hasWord(t,k)))pc='mono';
+    const scExempt=cat.id==='cesta'&&SC_EXEMPT_KW.some(k=>hasWord(t,k));
+    return{cat,pc,scExempt,manual:Boolean(manual),hits:manual?[]:auto.hits,recognized:Boolean(manual)||auto.score>0};
+  }
+  // ICMS interno do produto em uma UF: isento/imune = 0; cesta básica = carga até 7% (Conv. ICMS 128/94);
+  // SC: arroz, feijão e farinhas isentos até 31/12/2026 (Lei 19.837/2026) nas vendas internas.
+  function icmsInternalFor(rate,prod,uf,year,S=state){
+    const k=prod.cat.icms;
+    if(k==='isento'||k==='imune')return 0;
+    if(k==='cesta'){if(uf==='SC'&&prod.scExempt&&Number(year)===2026)return 0;return Math.min(rate,7)}
+    return rate;
+  }
   function normalize(src){
     const s={...clone(DEFAULT),...(isObj(src)?src:{})};
     for(const k of ['rates','fcpRates','manualDifal','ufWeights'])if(!isObj(s[k]))s[k]={};
@@ -513,6 +678,7 @@
     if(!UF_CODES.has(s.selectedUf))s.selectedUf='SP';
     if(!['equal','selected','weighted'].includes(s.homeAvgMode))s.homeAvgMode='equal';
     if(!['single','double'].includes(s.difalMethod))s.difalMethod='single';
+    if(s.taxCategory!=='auto'&&!CAT_BY_ID[s.taxCategory])s.taxCategory='auto';
     s.taxYearView=String(s.taxYearView)==='2026'?'2026':'2027';
     // v5: correções legais (CBS/IBS por fora; créditos de PIS/Cofins e CBS/IBS) aplicadas a dados salvos antes da conferência.
     if(!(isObj(src)&&n(src.schema)>=5)){s.cbsInPrice=true;s.autoPisCofinsCredit=true;s.pisCofinsFreightCredit=true;s.autoCbsCredit=true}
@@ -558,8 +724,10 @@
 
   function calc(uf,year=2027,S=state){
     year=Number(year)===2026?2026:2027;
-    const base=core(S),same=S.originUf===uf,internal=internalRate(uf,S),fcpRate=fcpRateOf(uf,S),
-      inter=interstate(S.originUf,uf,S),diff=Math.max(0,internal-inter);
+    const base=core(S),same=S.originUf===uf,prod=productTax(S),pcat=prod.cat,red=pcat.red;
+    const internal=icmsInternalFor(internalRate(uf,S),prod,uf,year,S),
+      fcpRate=pcat.icms==='modal'||pcat.icms==='superfluo'?fcpRateOf(uf,S):0,
+      inter=pcat.icms==='isento'||pcat.icms==='imune'?0:interstate(S.originUf,uf,S),diff=Math.max(0,internal-inter);
     const opValue=safe(S.difalBase)>0?safe(S.difalBase):base.sale;
     const eligible=Boolean(S.difalEnabled)&&!same&&S.buyerType!=='resale';
     const fcpApplies=Boolean(S.fcpApplies&&S.fcpApplies[uf]);
@@ -575,7 +743,7 @@
     const buyerPays=isBuyerPayer(S);
     const sellerDifal=buyerPays?0:difal,sellerFcp=buyerPays?0:fcp;
     const simple=S.taxRegime==='simples',das=simple?base.sale*safe(S.dasPct)/100:0;
-    const icmsPct=S.icmsOwnMode==='auto'?(same?internal:inter):safe(S.icmsOwnPct);
+    const icmsPct=S.icmsOwnMode==='auto'?(same?internal:inter):(pcat.icms==='isento'||pcat.icms==='imune'?0:safe(S.icmsOwnPct));
     const icmsDebit=simple?0:base.sale*icmsPct/100;
     const icmsCreditAuto=base.purchase*safe(S.icmsPurchasePct)/100;
     // Lei 14.592/2023: o ICMS destacado na compra não gera crédito de PIS/Cofins; na CBS/IBS o ICMS também fica fora da base.
@@ -589,8 +757,10 @@
     // Base de PIS/Cofins (2026) e CBS/IBS (2027): preço, sem o ICMS próprio destacado quando a exclusão está ativa.
     const contribBase=Math.max(0,base.sale-(S.excludeIcmsBase?icmsDebit:0));
     const pisCofinsRate=safe(S.pisPct2026)+safe(S.cofinsPct2026);
-    const pisGross=year===2026&&!simple?contribBase*safe(S.pisPct2026)/100:0;
-    const cofinsGross=year===2026&&!simple?contribBase*safe(S.cofinsPct2026)/100:0;
+    // PIS/Cofins conforme o produto: alíquota zero ou monofásico (revenda) não geram débito nem crédito na compra.
+    const pcNormal=prod.pc==='normal';
+    const pisGross=year===2026&&!simple&&pcNormal?contribBase*safe(S.pisPct2026)/100:0;
+    const cofinsGross=year===2026&&!simple&&pcNormal?contribBase*safe(S.cofinsPct2026)/100:0;
     const pisCofinsCreditBase=S.autoPisCofinsCredit?purchaseNet+(S.pisCofinsFreightCredit?base.freight:0):0;
     const pisCofinsAutoCredit=year===2026&&!simple?pisCofinsCreditBase*pisCofinsRate/100:0;
     const pisCofinsCredit=year===2026?Math.min(pisGross+cofinsGross,safe(S.pisCofinsCredit2026)+pisCofinsAutoCredit):0;
@@ -598,15 +768,20 @@
     // 2026 CBS/IBS de teste: compensáveis com PIS/Cofins ou dispensados nas hipóteses legais; custo incremental zero.
     const test2026Note=year===2026?'CBS 0,9% + IBS 0,1% em 2026: não somados novamente devido a compensação/dispensa nas hipóteses legais.':null;
     const regularCBS=year===2027&&(!simple||S.cbsMode==='regular');
-    const effectiveCBS=regularCBS?Math.max(0,safe(S.cbsReference)-(S.cbsReduction?.1:0)):0;
-    const ibsRate=regularCBS&&S.ibsEnabled?0.1:0;
+    const fullCBS=regularCBS?Math.max(0,safe(S.cbsReference)-(S.cbsReduction?.1:0)):0;
+    const fullIBS=regularCBS&&S.ibsEnabled?0.1:0;
+    // Redução do produto (cesta básica, 60%, imunidade) aplicada às alíquotas da CBS e do IBS.
+    const effectiveCBS=fullCBS*(1-red),ibsRate=fullIBS*(1-red);
     const embed=S.cbsInPrice?1+(effectiveCBS+ibsRate)/100:1;
+    const svcEmbed=S.cbsInPrice?1+(fullCBS+fullIBS)/100:1;
     const cbsGross=regularCBS?contribBase/embed*effectiveCBS/100:0;
     const ibsGross=regularCBS?contribBase/embed*ibsRate/100:0;
     // Crédito amplo (LC 214/2025): mercadoria, frete, tarifa do marketplace, embalagem e publicidade adquiridos com CBS/IBS.
-    const cbsCreditBase=S.autoCbsCredit?purchaseNet+base.freight+base.tariff+base.packaging+base.ads:0;
-    const cbsAutoCredit=regularCBS?cbsCreditBase/embed*effectiveCBS/100:0;
-    const ibsAutoCredit=regularCBS?cbsCreditBase/embed*ibsRate/100:0;
+    // A mercadoria comprada carrega a mesma redução do produto; serviços (frete, tarifa, Ads) e embalagem pagam alíquota cheia.
+    const purchCredBase=S.autoCbsCredit?purchaseNet:0,svcCredBase=S.autoCbsCredit?base.freight+base.tariff+base.packaging+base.ads:0;
+    const cbsCreditBase=purchCredBase+svcCredBase;
+    const cbsAutoCredit=regularCBS?purchCredBase/embed*effectiveCBS/100+svcCredBase/svcEmbed*fullCBS/100:0;
+    const ibsAutoCredit=regularCBS?purchCredBase/embed*ibsRate/100+svcCredBase/svcEmbed*fullIBS/100:0;
     const cbsCredit=Math.min(cbsGross,safe(S.cbsCredit)+cbsAutoCredit);
     const ibsCredit=Math.min(ibsGross,safe(S.ibsCredit)+ibsAutoCredit);
     const cbs=cbsGross-cbsCredit,ibs=ibsGross-ibsCredit;
@@ -621,7 +796,7 @@
     const taxes=ownTaxes+sellerDifal+sellerFcp;
     const profit=profitBeforeIncomeTax-irpj-irpjExtra-csll;
     const margin=base.sale?profit/base.sale*100:0;
-    return{year,uf,name:ufName(uf),internal,fcpRate,fcpPotential,fcpApplies,inter,diff,opValue,difalBase,difal,fcp,eligible,manual,
+    return{year,uf,name:ufName(uf),prod,red,fullCBS,fullIBS,internal,fcpRate,fcpPotential,fcpApplies,inter,diff,opValue,difalBase,difal,fcp,eligible,manual,
       sellerDifal,sellerFcp,das,icmsPct,icmsDebit,icmsCredit,icmsCreditAuto,icmsOwn,icmsSt,ipi,selective,otherTax,contribBase,
       pisGross,cofinsGross,pisCofinsCreditBase,cbsCreditBase,pisCofinsAutoCredit,pisCofinsCredit,pisCofins,test2026Note,effectiveCBS,ibsRate,cbsGross,ibsGross,cbsAutoCredit,ibsAutoCredit,cbsCredit,ibsCredit,cbs,ibs,
       ownSalesTaxes,profitBeforeIncomeTax,taxableProxy,irpj,irpjExtra,csll,ownTaxes,taxes,profit,margin,base};
@@ -733,6 +908,35 @@
     const total=Math.max(d.sale,items.reduce((s,x)=>s+x.value,0),.01);
     $('costBar').innerHTML=items.map(i=>`<div class="bar-seg" style="width:${i.value/total*100}%;background:${i.color}"></div>`).join('');
   }
+  function fillCats(){
+    const html='<option value="auto">Automática (pela descrição/NCM)</option>'+CATS.map(c=>`<option value="${c.id}">${esc(c.tag)} · ${esc(c.label)}</option>`).join('');
+    document.querySelectorAll('select[data-cat-list]').forEach(sel=>{sel.innerHTML=html});
+  }
+  function ptaxInfo(){
+    const prod=productTax(),c=prod.cat,red=c.red;
+    const fullC=Math.max(0,safe(state.cbsReference)-(state.cbsReduction?.1:0)),fullI=state.ibsEnabled?0.1:0;
+    const cbsTxt=red>=1?(c.icms==='imune'?'Imune':'Alíquota zero'):`CBS ${pct(fullC*(1-red))} + IBS ${pct(fullI*(1-red))}`;
+    const cbsSub=red>=1?'CBS e IBS reduzidos a zero':red>0?`Redução de ${Math.round(red*100)}% sobre CBS ${pct(fullC)} + IBS ${pct(fullI)}`:'Alíquota cheia (referência TCU 11,3% − 0,1)';
+    const pcRate=safe(state.pisPct2026)+safe(state.cofinsPct2026);
+    const pcTxt=prod.pc==='normal'?`${pct(pcRate)} não cumulativo`:prod.pc==='zero'?'Alíquota zero':'Monofásico · revenda 0%';
+    const pcSub=prod.pc==='normal'?`PIS ${pct(state.pisPct2026)} + Cofins ${pct(state.cofinsPct2026)}, com crédito na compra`:prod.pc==='zero'?'Sem débito e sem crédito na compra':'Tributado no fabricante/importador';
+    const o=state.originUf,or=internalRate(o);
+    let icTxt,icSub;
+    if(c.icms==='isento'){icTxt='Isento';icSub='Saídas in natura (Conv. ICM 44/75)'}
+    else if(c.icms==='imune'){icTxt='Imune';icSub='CF, art. 150, VI, d'}
+    else if(c.icms==='cesta'){const sc=o==='SC'&&prod.scExempt;icTxt=`${o} ${sc?'0% em 2026 · ':''}${pct(Math.min(or,7))}`;icSub=(sc?'Isento em SC até 31/12/2026 (Lei 19.837/2026); depois 7%. ':'')+'Interestadual 7%/12%; destino com carga até 7% (Conv. ICMS 128/94)'}
+    else{icTxt=`${o} ${pct(or)} · inter. 7%/12%`;icSub=c.icms==='superfluo'?'Várias UFs cobram alíquota majorada + FCP: ajuste na tabela de UFs':'Venda para outra UF: 12% (Sul/Sudeste) ou 7% (demais e ES); DIFAL pela alíquota do destino'}
+    const isTxt=c.is?'Incide':'Não incide',isSub=c.is?`${c.is}; cobrado uma vez do fabricante/importador, para você vem no custo`:'Produto fora da lista do Imposto Seletivo';
+    const sub=prod.manual?'Categoria escolhida manualmente.':prod.recognized?`Identificado por: ${prod.hits.slice(0,4).join(', ')}.`:String(state.product||'').trim()||String(state.ncm||'').trim()?'Descrição não reconhecida: usando a alíquota padrão. Informe o NCM ou escolha a categoria.':'Digite a descrição do produto para identificar a tributação.';
+    return{prod,c,cbsTxt,cbsSub,pcTxt,pcSub,icTxt,icSub,isTxt,isSub,sub};
+  }
+  function renderPtax(){
+    const x=ptaxInfo(),c=x.c;
+    const tile=(k,v,d)=>`<div class="ptax-tile"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`;
+    const html=`<div class="ptax-head"><span class="status ${c.cls}">${esc(c.tag)}</span><strong>${esc(c.label)}</strong></div><div class="ptax-sub">${esc(x.sub)}</div><div class="ptax-grid">${tile('CBS/IBS 2027',x.cbsTxt,x.cbsSub)}${tile('PIS/Cofins 2026',x.pcTxt,x.pcSub)}${tile('ICMS',x.icTxt,x.icSub)}${tile('Imposto Seletivo',x.isTxt,x.isSub)}</div><div class="ptax-law"><strong>Base legal:</strong> ${esc(c.law)}. ${esc(c.note)}</div>`;
+    for(const id of ['simplePtax','taxPtax']){const el=$(id);if(el)el.innerHTML=html}
+    setText('homeProductTax',`Tributação: ${c.tag} · ${c.label} · CBS/IBS 2027: ${x.cbsTxt} · PIS/Cofins 2026: ${x.pcTxt}`);
+  }
   function updateSimple(a26,a27){
     const d=core();
     $('simpleEmpty').classList.toggle('hide',d.sale>0);
@@ -822,7 +1026,7 @@
   }
   function render(){
     const a26=avgScenario(2026),a27=avgScenario(2027);
-    solveAll();updateTargets();
+    solveAll();updateTargets();renderPtax();
     updateHome(a26,a27);updateSimple(a26,a27);updateCommission();updateTax();updateTable();renderHistory();
   }
   function tab(name,scroll=true){
@@ -846,13 +1050,13 @@
   function copySummary(){
     const t=calc(state.selectedUf,state.taxYearView),d=core(),a26=avgScenario(2026),a27=avgScenario(2027);
     const tp=v=>v===null?'inviável':brl(v);
-    const content=`CCPS · ${state.product||'Produto sem nome'}\nVenda: ${brl(d.sale)}\nCompra: ${brl(d.purchase)}\nFrete ML: ${brl(d.freight)}\nTarifa ML: ${brl(d.tariff)}\nOutros custos (total): ${brl(d.others)}\nEmbalagem: ${brl(d.packaging)}\nPublicidade: ${brl(d.ads)}\nProvisão devoluções: ${brl(d.returns)}\nDespesas financeiras: ${brl(d.financial)}\nMargem operacional (sem comissões/tributos): ${pct(d.margin)}\nComissões: ${brl(d.commission.total)}\nOrigem: ${state.originUf} · Destino: ${state.selectedUf}\nDIFAL estimado: ${brl(t.difal)} (${state.difalMethod==='double'?'base dupla':'base única'})\nFCP estimado: ${brl(t.fcp)}\nIRPJ provisão: ${brl(t.irpj)}\nCSLL provisão: ${brl(t.csll)}\nTributos atribuídos ao vendedor: ${brl(t.taxes)}\nLucro líquido simulado: ${brl(t.profit)}\nMargem líquida simulada para UF de destino ${t.uf} em ${state.taxYearView}: ${pct(t.margin)}\n\nVisão Geral (${a26.modeDescription}):\n2026 líquido ${brl(a26.profit)} | margem ${pct(a26.margin)} | impostos ${brl(a26.taxes)}\n2027 líquido ${brl(a27.profit)} | margem ${pct(a27.margin)} | impostos ${brl(a27.taxes)}\n\nMeta de margem líquida: ${pct(target())}\nPreço para a meta 2026: ${tp(solved.t2026)}\nPreço para a meta 2027: ${tp(solved.t2027)}\nPreço mínimo sem prejuízo: ${tp(solved.zero)}\n\nSimulação gerencial; conferir legislação e NCM.`;
+    const content=`CCPS · ${state.product||'Produto sem nome'}\nVenda: ${brl(d.sale)}\nCompra: ${brl(d.purchase)}\nFrete ML: ${brl(d.freight)}\nTarifa ML: ${brl(d.tariff)}\nOutros custos (total): ${brl(d.others)}\nEmbalagem: ${brl(d.packaging)}\nPublicidade: ${brl(d.ads)}\nProvisão devoluções: ${brl(d.returns)}\nDespesas financeiras: ${brl(d.financial)}\nMargem operacional (sem comissões/tributos): ${pct(d.margin)}\nComissões: ${brl(d.commission.total)}\nOrigem: ${state.originUf} · Destino: ${state.selectedUf}\nDIFAL estimado: ${brl(t.difal)} (${state.difalMethod==='double'?'base dupla':'base única'})\nFCP estimado: ${brl(t.fcp)}\nIRPJ provisão: ${brl(t.irpj)}\nCSLL provisão: ${brl(t.csll)}\nTributos atribuídos ao vendedor: ${brl(t.taxes)}\nLucro líquido simulado: ${brl(t.profit)}\nMargem líquida simulada para UF de destino ${t.uf} em ${state.taxYearView}: ${pct(t.margin)}\n\nVisão Geral (${a26.modeDescription}):\n2026 líquido ${brl(a26.profit)} | margem ${pct(a26.margin)} | impostos ${brl(a26.taxes)}\n2027 líquido ${brl(a27.profit)} | margem ${pct(a27.margin)} | impostos ${brl(a27.taxes)}\n\nTributação do produto: ${ptaxInfo().c.tag} · ${ptaxInfo().c.label}\nCBS/IBS 2027: ${ptaxInfo().cbsTxt} | PIS/Cofins 2026: ${ptaxInfo().pcTxt} | ICMS: ${ptaxInfo().icTxt} | Imposto Seletivo: ${ptaxInfo().isTxt}\n\nMeta de margem líquida: ${pct(target())}\nPreço para a meta 2026: ${tp(solved.t2026)}\nPreço para a meta 2027: ${tp(solved.t2027)}\nPreço mínimo sem prejuízo: ${tp(solved.zero)}\n\nSimulação gerencial; conferir legislação e NCM.`;
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(content).then(()=>notify('Resumo copiado.'),()=>fallbackCopy(content));else fallbackCopy(content);
   }
   function fallbackCopy(content){const input=document.createElement('textarea');input.value=content;input.setAttribute('readonly','');input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}input.remove();notify(ok?'Resumo copiado.':'Não foi possível copiar automaticamente.')}
 
   // ---------- Eventos ----------
-  selectUFs();fillFields();
+  selectUFs();fillCats();fillFields();
   document.querySelectorAll('.navbutton').forEach(b=>b.setAttribute('type','button'));
   $('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(btn)tab(btn.dataset.tab)});
   let renderQueued=false;
@@ -880,7 +1084,7 @@
   $('btnResetTax').addEventListener('click',()=>{if(!confirm('Voltar PIS/Cofins, CBS/IBS, ICMS, DIFAL, créditos e IRPJ/CSLL aos valores padrão? Alíquotas por UF, pesos, valores do produto e histórico são mantidos.'))return;Object.assign(state,clone(TAX_DEFAULTS));fillFields();persist();render();notify('Parâmetros tributários restaurados.')});
   $('btnExportBackup').addEventListener('click',()=>{download('CCPS_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'CCPS',version:VERSION,exportedAt:new Date().toISOString(),state},null,2),'application/json');notify('Backup gerado.')});
   $('btnImportBackup').addEventListener('click',()=>$('fileBackup').click());
-  $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!isObj(parsed.state))throw new Error('arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize(parsed.state);selectUFs();fillFields();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
+  $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!isObj(parsed.state))throw new Error('arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize(parsed.state);selectUFs();fillCats();fillFields();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
   $('historyList').addEventListener('click',e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-delete]');if(load){const item=state.history.find(h=>h.id===load.dataset.load);if(!item)return;const keepHistory=state.history;state=normalize({...clone(item.snapshot),history:keepHistory});fillFields();persist();render();tab('simple');notify('Simulação carregada.')}if(del){const item=state.history.find(h=>h.id===del.dataset.delete);if(!confirm(`Excluir a simulação “${item?.snapshot?.product||'Produto sem nome'}”?`))return;state.history=state.history.filter(h=>h.id!==del.dataset.delete);persist();renderHistory();notify('Registro excluído.')}});
   $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
   window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
