@@ -15907,6 +15907,7 @@
       if(off.is===true)isText=cat.is||'incide (NCM na lista oficial do Imposto Seletivo)';
       else if(off.is===false)isText='';
     }
+    if(cat.is&&!isText)cat={...cat,tag:'Padrão',cls:'neutral',law:'Alíquota padrão de CBS/IBS; NCM fora da lista oficial do Imposto Seletivo'};
     let pc=cat.pc;
     if(cat.pcZero&&cat.pcZero.some(k=>hasWord(t,k)))pc='zero';
     if(cat.pcMono&&cat.pcMono.some(k=>hasWord(t,k)))pc='mono';
