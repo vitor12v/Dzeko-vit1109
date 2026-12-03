@@ -403,25 +403,19 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
     <div class="best-hero">
       <div class="simple-overline">CCPS • Radar de categoria</div>
       <h2>O que mais vende na categoria</h2>
-      <p>Os 20 líderes da categoria, com preço e quanto sobraria para você.</p>
+      <p>Digite o produto: a categoria é encontrada sozinha.</p>
       <div class="steps"><span>1 · Categoria</span><span>2 · Trazer os mais vendidos</span><span>3 · Seu custo em cada item</span><span>4 · Estudar o melhor</span></div>
     </div>
     <div class="grid split" style="margin-top:16px">
-      <div class="card"><div class="cardhead"><h3>1 · Categoria</h3><small id="bestCatLabel">Nenhuma categoria</small></div>
-        <div class="formgrid">
-          <div class="field span2"><label for="bestTerm">Material ou palavra-chave</label><input id="bestTerm" data-best="term" placeholder="Ex.: registro esfera pvc"></div>
-          <div class="field"><label for="bestCatId">ID da categoria <span class="hint">ex.: MLB1500</span></label><input id="bestCatId" data-best="categoryId" placeholder="MLB…" autocomplete="off"></div>
-          <div class="field"><label for="bestCatName">Nome da categoria</label><input id="bestCatName" data-best="categoryName" placeholder="Preenchido ao detectar"></div>
-        </div>
-        <div class="linkrow"><button type="button" class="button soft small" id="btnDetectCat">⌖ Detectar categoria (internet)</button><button type="button" class="button soft small" id="btnOpenBest">★ Abrir “Mais vendidos” no ML</button><button type="button" class="button soft small" id="btnOpenSearch">⌕ Buscar termo no ML</button><button type="button" class="button alt small" id="btnUseStudyName">Usar nome do estudo</button></div>
-        <div class="chips" id="catChoices" style="margin-top:12px"></div>
-        <div class="tiny" id="catPath" style="margin-top:8px"></div>
-        <div class="sectionnote">A detecção de categoria usa a API pública do Mercado Livre e precisa de internet. Sem conexão, abra a página “Mais vendidos”, navegue até a categoria e copie o código MLB… do endereço da página.</div>
-      </div>
-      <div class="card"><div class="cardhead"><h3>2 · Trazer os mais vendidos</h3><span class="authstatus" id="authStatus"><i></i>Sem conexão com a conta</span></div>
-        <div class="btnrow" style="margin-top:0"><button type="button" class="button" id="btnFetchBest">★ Buscar os 20 mais vendidos (API)</button></div>
-        <div class="safeline" title="Somente leitura · 1 consulta por vez (0,4 s) · até 25/min e 250/dia · pausa de 15 min se o ML pedir · resultados recentes reaproveitados">🛡 Modo seguro · <span id="safeMeter"></span></div>
+      <div class="card"><div class="cardhead"><h3>O que você quer vender?</h3><small id="bestCatLabel"></small></div>
+        <div class="inputgroup" style="flex-wrap:nowrap"><input id="bestTerm" data-best="term" class="wizinput" style="font-size:15px;min-height:46px" placeholder="Ex.: registro esfera pvc 50mm" autocomplete="off"><button type="button" class="button" id="btnBestGo" style="min-height:46px">★ Ver mais vendidos</button></div>
+        <div class="linkrow"><button type="button" class="button alt small" id="btnUseStudyName">Usar o material do estudo</button><button type="button" class="button alt small" id="btnOpenBest">Abrir no Mercado Livre ↗</button></div>
         <div class="apilog hide" id="bestLog"></div>
+        <div id="catBox" class="hide" style="margin-top:12px"><div class="tiny" id="catPath"></div><div class="tiny" style="margin:8px 0 6px">Não é essa? Escolha outra:</div><div class="chips" id="catChoices"></div></div>
+      </div>
+      <div class="card"><div class="cardhead"><h3>Conta do Mercado Livre</h3><span class="authstatus" id="authStatus"><i></i>Sem conexão com a conta</span></div>
+        <div class="tiny" style="margin-bottom:4px">Conectada, a lista dos mais vendidos e os vendedores aparecem sozinhos. Sem conectar, você ainda pode colar a lista.</div>
+        <div class="safeline" title="Somente leitura · 1 consulta por vez (0,4 s) · até 25/min e 250/dia · pausa de 15 min se o ML pedir · resultados recentes reaproveitados">🛡 Modo seguro · <span id="safeMeter"></span></div>
         <details class="adv" id="connectBox"><summary>Conectar minha conta do Mercado Livre · 3 passos</summary><div class="advbody">
           <div class="wizstep"><div class="wiznum">1</div><div><strong>Crie uma aplicação gratuita (só uma vez)</strong>
             <div class="tiny">Use uma <strong>conta do ML separada</strong> da sua loja · nome sem “Mercado/Livre” (ex.: CCPS Precificação) · permissões: só <strong>read</strong> e <strong>offline_access</strong> · em “URL de redirecionamento” cole o endereço abaixo.</div>
@@ -450,12 +444,12 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>3 · Ranking da categoria</h3><div class="smalltext" id="bestSource">Nenhum item carregado.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnBestCSV">↓ Exportar CSV</button><button type="button" class="button soft small" id="btnBestToComp">Todos como concorrentes do estudo</button></div></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Mais vendidos</h3><div class="smalltext" id="bestSource"></div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnBestCSV">↓ Exportar CSV</button><button type="button" class="button soft small" id="btnBestToComp">Todos como concorrentes do estudo</button></div></div>
       <p class="tiny" style="margin-top:-6px">Digite <strong>seu custo</strong> nos itens que você consegue fornecer.</p>
       <div class="tablewrap"><table class="table best-table" aria-label="Mais vendidos da categoria"><thead><tr><th>Pos.</th><th>Produto</th><th class="num">Preço (R$)</th><th class="num">Vendidos</th><th>Full</th><th class="num">Seu custo (R$)</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th></th></tr></thead><tbody id="bestRows"></tbody></table></div>
     </div>
 
-    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>4 · Raio-X da categoria</h3><small id="bestXrayNote"></small></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Raio-X da categoria</h3><small id="bestXrayNote"></small></div>
       <div class="statsgrid" id="bestStats"></div>
       <div class="sectionlabel">Palavras que mais aparecem nos títulos dos líderes</div>
       <div class="chips" id="bestWords"><span class="tiny">Carregue o ranking para ver as palavras.</span></div>
@@ -1224,21 +1218,25 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
       break}
     if(r.status===401&&a.refreshToken&&!retried){await refreshToken();return mlGet(path,needToken,true)}
     if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.error||''}catch(e){}
-      if(r.status===404&&/highlights/.test(path))throw new Error('Esta categoria não tem lista de mais vendidos. Escolha uma subcategoria mais específica (categoria “folha”).');
+      if(r.status===404&&/highlights/.test(path))throw new Error('Esta categoria não tem lista de mais vendidos. Escolha outra categoria logo abaixo ou descreva o produto de forma mais específica.');
       throw new Error(`API respondeu ${r.status}${m?': '+m:''}`)}
     const data=await r.json();apiCache.set(path,{at:Date.now(),data});return data}
-  async function detectCategory(){const q=String(B().term||S().name||'').trim();if(!q){notify('Digite o material ou palavra-chave.');$('bestTerm').focus();return}
-    blog('Detectando categoria para “'+q+'”…',true);
+  async function bestGo(){const q=String(B().term||'').trim();if(!q){notify('Digite o produto que você quer vender.');$('bestTerm').focus();return}
+    if(B().categoryId&&B().catTerm===q){blog('',true);return fetchBest()}
+    const ok=await detectCategory();if(ok)await fetchBest()}
+  async function detectCategory(){const q=String(B().term||S().name||'').trim();if(!q){notify('Digite o produto que você quer vender.');$('bestTerm').focus();return false}
+    blog('Procurando a categoria de “'+q+'”…',true);
     try{const list=await mlGet('/sites/MLB/domain_discovery/search?limit=6&q='+encodeURIComponent(q));
-      if(!Array.isArray(list)||!list.length){blog('Nenhuma categoria sugerida. Tente outra palavra-chave.');return}
-      B().choices=list.map(x=>({id:x.category_id,name:x.category_name,domain:x.domain_name}));blog(`${list.length} sugestão(ões) encontrada(s). Escolha uma.`);
-      await chooseCategory(B().choices[0]);}
-    catch(e){blog('Erro: '+e.message)}}
+      if(!Array.isArray(list)||!list.length){blog('Não encontrei a categoria. Tente descrever o produto de outro jeito (ex.: “registro esfera pvc”).');return false}
+      const seen=new Set();B().choices=list.map(x=>({id:x.category_id,name:x.category_name,domain:x.domain_name})).filter(c=>!seen.has(c.id)&&seen.add(c.id));B().catTerm=q;
+      await chooseCategory(B().choices[0]);blog(`Categoria: ${B().categoryName}.`);return true}
+    catch(e){blog('Erro: '+e.message);return false}}
   async function chooseCategory(c){if(!c)return;Object.assign(B(),{categoryId:c.id,categoryName:c.name,categoryPath:''});fillBest();persist();renderBest();
     try{const cat=await mlGet('/categories/'+encodeURIComponent(c.id));B().categoryPath=(cat.path_from_root||[]).map(x=>x.name).join(' › ');if(cat.name)B().categoryName=cat.name;persist();fillBest();renderBest()}catch(e){}}
-  async function fetchBest(){const id=String(B().categoryId||'').trim().toUpperCase();if(!/^MLB\d+$/.test(id)){notify('Informe ou detecte o ID da categoria (MLB…).');$('bestCatId').focus();return}
-    const btn=$('btnFetchBest');if(B().categoryId===B().lastFetchCat&&B().fetchedAt&&B().source.startsWith('API')&&Date.now()-new Date(B().fetchedAt).getTime()<SAFE.cacheMs&&!confirm('Esta categoria já foi buscada há pouco. Buscar de novo? (modo seguro: evite consultas repetidas)'))return;
-    btn.disabled=true;blog(`Buscando mais vendidos de ${id}…`,true);
+  async function fetchBest(){const id=String(B().categoryId||'').trim().toUpperCase();if(!/^MLB\d+$/.test(id)){notify('Digite o produto e clique em “Ver mais vendidos”.');$('bestTerm').focus();return}
+    if(!hasToken()){blog(`Categoria: ${B().categoryName||'encontrada'}. Para trazer a lista sozinha, conecte sua conta do Mercado Livre (ao lado). Sem conectar: clique em “Abrir no Mercado Livre”, copie a página e cole em “Colar a lista”.`);return}
+    const btn=$('btnBestGo');if(B().categoryId===B().lastFetchCat&&B().fetchedAt&&B().source.startsWith('API')&&Date.now()-new Date(B().fetchedAt).getTime()<SAFE.cacheMs&&!confirm('Esta categoria já foi buscada há pouco. Buscar de novo? (modo seguro: evite consultas repetidas)'))return;
+    btn.disabled=true;blog(`Buscando os mais vendidos de ${B().categoryName||'categoria'}…`,true);
     try{
       const h=await mlGet('/highlights/MLB/category/'+id,true);const content=(h.content||[]).slice(0,20);
       if(!content.length){blog('A API não retornou itens para esta categoria.');return}
@@ -1254,7 +1252,7 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
         catch(e){it.title=it.title||it.id}}));
       for(const it of items){if(!it.url&&it.type==='ITEM')it.url=`https://produto.mercadolivre.com.br/${it.id.replace(/^MLB/,'MLB-')}`}
       const old=B().items||[];for(const it of items){const prev=old.find(o=>o.id&&o.id===it.id);if(prev)it.cost=prev.cost}
-      Object.assign(B(),{items,source:'API oficial do Mercado Livre',fetchedAt:new Date().toISOString(),lastFetchCat:id});persist();renderBest();blog('Pronto. Preços sem valor podem ser digitados na tabela.');notify('Mais vendidos carregados.');
+      Object.assign(B(),{items,source:'API oficial do Mercado Livre',fetchedAt:new Date().toISOString(),lastFetchCat:id});persist();renderBest();blog(`✓ ${items.length} mais vendidos de ${B().categoryName||'categoria'}. Preços sem valor podem ser digitados na tabela.`);notify('Mais vendidos carregados.');
     }catch(e){blog('Erro: '+e.message)}finally{btn.disabled=false}}
   // Leitura da lista colada da página "Mais vendidos" (ou linhas título | preço | vendidos)
   function parseBestPaste(text){
@@ -1284,14 +1282,14 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
   const STOP=new Set('de da do das dos para com sem e em a o as os um uma por no na nos nas kit und un unid unidade unidades pç pc pcs peça peças cor original novo nova tipo modelo the and com/sem'.split(' '));
   function renderBestRows(){const items=B().items||[];
     $('bestRows').innerHTML=items.length?items.map((it,i)=>{const e=bestEval(it),T=target();const cls=e?(e.a27.margin<0?'dangertext':e.a27.margin>=T?'positivetext':''):'';
-      return `<tr><td><span class="posbadge ${it.pos<=3?'top3':''}">${it.pos||i+1}º</span></td><td class="btitle"><input data-bi="${i}" data-bf="title" value="${esc(it.title)}" style="min-width:230px">${it.url?`<a class="tiny" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">ver anúncio ↗</a>`:''}${it.id?` <span class="codechip">${esc(it.id)}</span>`:''}</td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="price" value="${esc(it.price)}"></td><td class="num"><input type="number" min="0" step="1" data-bi="${i}" data-bf="sold" value="${esc(it.sold)}" placeholder="—"></td><td><input type="checkbox" data-bi="${i}" data-bf="full" ${it.full?'checked':''} style="width:16px;min-width:0;min-height:0" aria-label="Full"></td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="cost" value="${esc(it.cost)}" placeholder="seu custo"></td><td class="num strongcell ${cls}" data-bout="net${i}">${e?brl(e.a27.profit):'—'}</td><td class="num ${cls}" data-bout="mg${i}">${e?pct(e.a27.margin):'—'}</td><td><div class="inputgroup" style="flex-wrap:nowrap"><button type="button" class="button small" data-bstudy="${i}">Estudar →</button><button type="button" class="button alt small" data-bcomp="${i}" title="Adicionar como concorrente do estudo atual">＋ Conc.</button><button type="button" class="button danger small" data-bdel="${i}" aria-label="Remover">×</button></div></td></tr>`}).join('')
-      :`<tr><td colspan="9" class="empty"><strong>Nenhum item no ranking</strong>Busque pela API, cole a lista da página “Mais vendidos” do ML ou adicione itens manualmente.</td></tr>`}
+      return `<tr><td><span class="posbadge ${it.pos<=3?'top3':''}">${it.pos||i+1}º</span></td><td class="btitle"><input data-bi="${i}" data-bf="title" value="${esc(it.title)}" style="min-width:230px">${it.url?`<a class="tiny" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">ver anúncio ↗</a>`:''}</td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="price" value="${esc(it.price)}"></td><td class="num"><input type="number" min="0" step="1" data-bi="${i}" data-bf="sold" value="${esc(it.sold)}" placeholder="—"></td><td><input type="checkbox" data-bi="${i}" data-bf="full" ${it.full?'checked':''} style="width:16px;min-width:0;min-height:0" aria-label="Full"></td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="cost" value="${esc(it.cost)}" placeholder="seu custo"></td><td class="num strongcell ${cls}" data-bout="net${i}">${e?brl(e.a27.profit):'—'}</td><td class="num ${cls}" data-bout="mg${i}">${e?pct(e.a27.margin):'—'}</td><td><div class="inputgroup" style="flex-wrap:nowrap"><button type="button" class="button small" data-bstudy="${i}">Estudar →</button><button type="button" class="button alt small" data-bcomp="${i}" title="Adicionar como concorrente do estudo atual">＋ Conc.</button><button type="button" class="button danger small" data-bdel="${i}" aria-label="Remover">×</button></div></td></tr>`}).join('')
+      :`<tr><td colspan="9" class="empty"><strong>Nenhum item ainda</strong>Digite o produto acima e clique em “Ver mais vendidos”.</td></tr>`}
   function renderBestOutputs(){const items=B().items||[];items.forEach((it,i)=>{const e=bestEval(it),T=target(),cls=e?(e.a27.margin<0?'dangertext':e.a27.margin>=T?'positivetext':''):'';const a=document.querySelector(`[data-bout="net${i}"]`),b=document.querySelector(`[data-bout="mg${i}"]`);if(a){a.textContent=e?brl(e.a27.profit):'—';a.className='num strongcell '+cls}if(b){b.textContent=e?pct(e.a27.margin):'—';b.className='num '+cls}})}
   function renderBestXray(){const b=B(),items=(b.items||[]).filter(x=>safe(x.price)>0),prices=items.map(x=>safe(x.price)).sort((a,c)=>a-c),T=target();
-    setText('bestCatLabel',b.categoryId?`${b.categoryName||'Categoria'} · ${b.categoryId}`:'Nenhuma categoria');
-    setText('catPath',b.categoryPath?'Caminho: '+b.categoryPath:'');
-    $('catChoices').innerHTML=(b.choices||[]).map((c,i)=>`<button type="button" class="chip ${c.id===b.categoryId?'on':''}" data-catchoice="${i}">${esc(c.name)} <small>${esc(c.id)}</small></button>`).join('');
-    setText('bestSource',b.items?.length?`${b.items.length} item(ns) · fonte: ${b.source||'manual'}${b.fetchedAt?' · '+new Date(b.fetchedAt).toLocaleString('pt-BR'):''}${b.categoryId?` · ${b.categoryName||''} (${b.categoryId})`:''}`:'Nenhum item carregado.');
+    setText('bestCatLabel',b.categoryName||'');$('catBox').classList.toggle('hide',!b.categoryId);
+    setText('catPath',b.categoryId?'Categoria: '+(b.categoryPath||b.categoryName):'');
+    $('catChoices').innerHTML=(b.choices||[]).map((c,i)=>`<button type="button" class="chip ${c.id===b.categoryId?'on':''}" data-catchoice="${i}">${esc(c.name)}</button>`).join('');
+    setText('bestSource',b.items?.length?`${b.items.length} item(ns) · fonte: ${b.source||'manual'}${b.fetchedAt?' · '+new Date(b.fetchedAt).toLocaleString('pt-BR'):''}${b.categoryName?` · ${b.categoryName}`:''}`:'Nenhum item carregado.');
     const top5=items.filter(x=>(x.pos||99)<=5).map(x=>safe(x.price)).sort((a,c)=>a-c),rest=items.filter(x=>(x.pos||99)>5).map(x=>safe(x.price)).sort((a,c)=>a-c);
     const med=quantile(prices,.5),m5=quantile(top5,.5),mr=quantile(rest,.5),under=items.length?items.filter(x=>safe(x.price)<79).length/items.length:0,full=items.length?items.filter(x=>x.full).length/items.length:0;
     const stat=(l,v)=>`<div><div class="small-label">${l}</div><div class="stv">${v}</div></div>`,f=v=>v==null?'—':brl(v);
@@ -1303,7 +1301,7 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
     $('bestWords').innerHTML=words.length?words.map(([k,c])=>`<span class="chip wordchip">${esc(label[k])} <small>${c}×</small></span>`).join(''):'<span class="tiny">Carregue o ranking para ver as palavras.</span>';
     // recomendações
     const ins=[],add=(c,t)=>ins.push({c,t});
-    if(!items.length)add('info','Traga os mais vendidos pela API ou cole a lista da página “Mais vendidos” do Mercado Livre para analisar a categoria.');
+    if(!items.length)add('info','Digite o produto e clique em “Ver mais vendidos”.');
     else{
       if(prices.length>=3)add('info',`Metade dos líderes vende entre ${f(quantile(prices,.25))} e ${f(quantile(prices,.75))}: é a faixa de preço que o comprador desta categoria aceita.`);
       if(m5!=null&&mr!=null){const g=100*(m5/mr-1);add(Math.abs(g)<8?'info':g<0?'warn':'good',Math.abs(g)<8?`Top 5 e demais têm preços parecidos (mediana ${f(m5)} vs ${f(mr)}): reputação, Full e anúncio pesam mais que preço.`:g<0?`O top 5 vende ${pct(-g)} mais barato que o restante (${f(m5)} vs ${f(mr)}): nesta categoria o preço decide.`:`O top 5 cobra ${pct(g)} a mais que o restante (${f(m5)} vs ${f(mr)}): marca/qualidade vencem preço.`)}
@@ -1323,15 +1321,14 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
   function renderBest(){renderBestRows();renderBestXray();renderAuth()}
   function bestAsComp(it){return{title:it.title||'',price:safe(it.price)||'',sold:safe(it.sold)||'',type:'classic',full:!!it.full,free:false,url:it.url||''}}
   function bindBest(){
-    document.querySelectorAll('[data-best]').forEach(el=>el.addEventListener('input',()=>{B()[el.dataset.best]=el.dataset.best==='categoryId'?el.value.trim().toUpperCase():el.value;persist();renderBestXray()}));
+    document.querySelectorAll('[data-best]').forEach(el=>el.addEventListener('input',()=>{B()[el.dataset.best]=el.value;persist()}));
     document.querySelectorAll('[data-auth]').forEach(el=>el.addEventListener('change',()=>{const a=getAuth();a[el.dataset.auth]=el.value.trim();setAuth(a)}));
     $('mlRemember').addEventListener('change',e=>{const a=getAuth();a.rememberSecret=e.target.checked;setAuth(a);notify(e.target.checked?'A Secret Key será lembrada neste navegador.':'A Secret Key será esquecida ao fechar o navegador.')});
     $('mlCode').addEventListener('input',renderAuth);
-    $('btnDetectCat').addEventListener('click',detectCategory);$('btnFetchBest').addEventListener('click',fetchBest);
-    $('catChoices').addEventListener('click',e=>{const c=e.target.closest('[data-catchoice]');if(c)chooseCategory(B().choices[+c.dataset.catchoice])});
-    $('btnOpenBest').addEventListener('click',()=>{const id=String(B().categoryId||'').trim().toUpperCase();window.open(/^MLB\d+$/.test(id)?`https://www.mercadolivre.com.br/mais-vendidos/${id}`:'https://www.mercadolivre.com.br/mais-vendidos','_blank','noopener,noreferrer')});
-    $('btnOpenSearch').addEventListener('click',()=>{const q=String(B().term||'').trim();if(!q){notify('Digite o material ou palavra-chave.');return}window.open('https://lista.mercadolivre.com.br/'+slugML(q),'_blank','noopener,noreferrer')});
-    $('btnUseStudyName').addEventListener('click',()=>{if(!S().name){notify('O estudo atual ainda não tem nome.');return}B().term=S().name;fillBest();persist();notify('Termo copiado do estudo.')});
+    $('btnBestGo').addEventListener('click',bestGo);$('bestTerm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bestGo()}});
+    $('catChoices').addEventListener('click',async e=>{const c=e.target.closest('[data-catchoice]');if(!c)return;await chooseCategory(B().choices[+c.dataset.catchoice]);await fetchBest()});
+    $('btnOpenBest').addEventListener('click',()=>{const id=String(B().categoryId||'').trim().toUpperCase(),q=String(B().term||'').trim();window.open(/^MLB\d+$/.test(id)?`https://www.mercadolivre.com.br/mais-vendidos/${id}`:q?'https://lista.mercadolivre.com.br/'+slugML(q):'https://www.mercadolivre.com.br/mais-vendidos','_blank','noopener,noreferrer')});
+    $('btnUseStudyName').addEventListener('click',()=>{if(!S().name){notify('O estudo atual ainda não tem nome.');return}B().term=S().name;fillBest();persist();bestGo()});
     $('btnAuthorize').addEventListener('click',()=>{const a=getAuth();a.appId=$('mlAppId').value.trim();a.secret=$('mlSecret').value.trim()||a.secret;a.redirectUri=$('mlRedirect').value.trim()||DEFAULT_REDIRECT;setAuth(a);if(!a.appId){notify('Informe o App ID da sua aplicação.');$('mlAppId').focus();return}if(!a.secret){notify('Informe a Secret Key.');$('mlSecret').focus();return}window.open(`https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=${encodeURIComponent(a.appId)}&redirect_uri=${encodeURIComponent(a.redirectUri)}`,'_blank','noopener,noreferrer')});
     const doExchange=async()=>{const a=getAuth();a.redirectUri=a.redirectUri||DEFAULT_REDIRECT;const code=$('mlCode').value.trim().replace(/^.*[?&]code=/,'').replace(/[&#].*$/,'');if(!a.appId||!a.secret||!code){notify('Preencha App ID, Secret Key e cole o endereço com o code.');return}
       blog('Conectando…',true);try{await oauthToken({grant_type:'authorization_code',code,redirect_uri:a.redirectUri});$('mlCode').value='';blog('✓ Conta conectada. Já pode pesquisar.');notify('Mercado Livre conectado.');$('connectBox').open=false}catch(e){blog('Erro: '+e.message+' — confira App ID, Secret, URL de redirecionamento (igual à da aplicação) e gere um novo code: ele vale poucos minutos e só pode ser usado uma vez.')}};
@@ -1355,9 +1352,9 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
           name:it.title,cost:it.cost||0,category:[B().categoryName,B().categoryId].filter(Boolean).join(' · '),demand:(it.pos||99)<=5?'high':'medium',competitors:B().items.filter(x=>safe(x.price)>0).map(bestAsComp)});
         fillStudy();persist();render();tab('study');notify('Estudo criado com os líderes da categoria como concorrentes.')}});
     $('btnBestToComp').addEventListener('click',()=>{const list=B().items.filter(x=>safe(x.price)>0);if(!list.length){notify('Nenhum item com preço no ranking.');return}S().competitors.push(...list.map(bestAsComp));persist();renderComps();updateStudy();notify(`${list.length} concorrente(s) adicionados ao estudo atual.`)});
-    $('btnBestCSV').addEventListener('click',()=>{const items=B().items||[];if(!items.length){notify('Ranking vazio.');return}const cols=['Posição','ID','Produto','Preço (R$)','Vendidos','Full','Seu custo (R$)','Líquido 2027 (R$)','Margem 2027 (%)','Link'];
-      const rows=items.map(it=>{const e=bestEval(it);return[it.pos,it.id,it.title,safe(it.price),it.sold,it.full?'SIM':'NÃO',it.cost===''?'':safe(it.cost),e?e.a27.profit:'',e?e.a27.margin:'',it.url]});
-      const csv='﻿'+[cols,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v??'')).join(';')).join('\r\n');download(`CCPS_mais_vendidos_${B().categoryId||'categoria'}.csv`,csv,'text/csv;charset=utf-8');notify('Ranking exportado.')});
+    $('btnBestCSV').addEventListener('click',()=>{const items=B().items||[];if(!items.length){notify('Ranking vazio.');return}const cols=['Posição','Produto','Preço (R$)','Vendidos','Full','Seu custo (R$)','Líquido 2027 (R$)','Margem 2027 (%)','Link'];
+      const rows=items.map(it=>{const e=bestEval(it);return[it.pos,it.title,safe(it.price),it.sold,it.full?'SIM':'NÃO',it.cost===''?'':safe(it.cost),e?e.a27.profit:'',e?e.a27.margin:'',it.url]});
+      const csv='﻿'+[cols,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v??'')).join(';')).join('\r\n');download(`CCPS_mais_vendidos_${slugML(B().categoryName||'categoria')}.csv`,csv,'text/csv;charset=utf-8');notify('Ranking exportado.')});
   }
   /* ===================== PESQUISA AUTOMÁTICA NO ESTUDO ===================== */
   let autoTimer=null,autoSeq=0,autoBusy=false,autoShowAll=false;
@@ -1391,8 +1388,11 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
     else{out.needToken=true;out.error=res.error||''}
     if(stale())return bail();
     // nomes dos vendedores (API pública de usuários)
-    const ids=[...new Set(out.listings.filter(l=>l.sellerId&&!l.seller).map(l=>l.sellerId))].slice(0,8);
-    await Promise.all(ids.map(async id=>{const u=await tryGet('/users/'+id);if(u.ok)for(const l of out.listings)if(l.sellerId===id)l.seller=u.data.nickname||''}));
+    // quem vende: apelido, medalha, reputação, vendas e cidade (API pública de usuários)
+    const ids=[...new Set(out.listings.filter(l=>l.sellerId).map(l=>l.sellerId))].slice(0,10);
+    await Promise.all(ids.map(async id=>{const u=await tryGet('/users/'+id);if(!u.ok)return;const d=u.data||{},rep=d.seller_reputation||{};
+      const info={nick:d.nickname||'',medal:{platinum:'MercadoLíder Platinum',gold:'MercadoLíder Gold',silver:'MercadoLíder'}[rep.power_seller_status]||'',level:String(rep.level_id||''),sales:n(rep.transactions?.completed)||null,city:d.address?.city||'',uf:String(d.address?.state||'').replace(/^BR-/,''),url:d.permalink||''};
+      for(const l of out.listings)if(l.sellerId===id){if(info.nick)l.seller=info.nick;l.rep=info}}));
     // 3) mais vendidos da categoria (com token) para marcar posições
     if(out.categoryId&&hasToken()){const h=await tryGet('/highlights/MLB/category/'+out.categoryId,true);if(h.ok){const pos={};for(const c of h.data.content||[])pos[c.id]=c.position;for(const l of out.listings){l.rank=pos[l.id]||pos[l.catalogId]||null}}}
     // 4) tarifa oficial da categoria no preço típico
@@ -1407,7 +1407,7 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
     if(out.listings.length)notify(`${out.listings.length} anúncios encontrados e usados como concorrentes.`);
   }
   function syncAutoComps(s=S()){const manual=s.competitors.filter(c=>!c.auto);const auto=(s.auto?.listings||[]).filter(l=>l.use!==false&&safe(l.price)>0).map(l=>({title:`${l.title}${l.seller?' · '+l.seller:''}`,price:l.price,sold:l.sold,type:l.type,full:!!l.full,free:!!l.free,url:l.url||'',auto:true}));s.competitors=[...manual,...auto]}
-  function sellerGroups(list){const g={};for(const l of list){const k=l.seller||l.official||(l.sellerId?('ID '+l.sellerId):'Vendedor não identificado');const x=g[k]||(g[k]={name:k,count:0,min:Infinity,max:0,full:0,official:l.official||'',rank:null,prem:0});x.count++;x.min=Math.min(x.min,safe(l.price));x.max=Math.max(x.max,safe(l.price));if(l.full)x.full++;if(l.type==='premium')x.prem++;if(l.rank&&(!x.rank||l.rank<x.rank))x.rank=l.rank;if(l.official)x.official=l.official}
+  function sellerGroups(list){const g={};for(const l of list){const k=l.seller||l.official||(l.sellerId?('ID '+l.sellerId):'Vendedor não identificado');const x=g[k]||(g[k]={name:k,count:0,min:Infinity,max:0,full:0,official:l.official||'',rank:null,prem:0,rep:null});if(l.rep&&!x.rep)x.rep=l.rep;x.count++;x.min=Math.min(x.min,safe(l.price));x.max=Math.max(x.max,safe(l.price));if(l.full)x.full++;if(l.type==='premium')x.prem++;if(l.rank&&(!x.rank||l.rank<x.rank))x.rank=l.rank;if(l.official)x.official=l.official}
     return Object.values(g).sort((a,b)=>(a.rank||99)-(b.rank||99)||b.count-a.count||a.min-b.min)}
   function renderAuto(){const el=$('autoPanel');if(!el)return;const s=S(),a=s.auto,on=state.autoSearch!==false;
     const head=`<div class="autohead"><div class="autostatus">${autoBusy?'<span class="spin"></span>':''}${esc(a?.status||(a?.listings?.length?`Encontrado no Mercado Livre · ${a.listings.length} anúncios · ${a.source}`:a?.categoryId?'Categoria e tarifa encontradas':'Pesquisa automática no Mercado Livre'))}</div><div class="inputgroup"><span class="lbadge full" title="Consultas só ao clicar, com ritmo limitado e somente leitura">🛡 modo seguro</span><button type="button" class="button small" id="btnAutoNow">⌕ Pesquisar no ML</button>${a?.at?'<button type="button" class="button alt small" id="btnAutoRefresh">⟳ Atualizar</button>':''}</div></div>`;
@@ -1415,8 +1415,8 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
     const list=a.listings||[],prices=list.filter(l=>l.use!==false).map(l=>safe(l.price)).filter(v=>v>0).sort((x,y)=>x-y),med=quantile(prices,.5),an=lastStudy;
     const leader=[...list].filter(l=>l.rank).sort((x,y)=>x.rank-y.rank)[0];
     let h=`<div class="autopanel">${head}`;
-    if(a.categoryId)h+=`<div class="tiny" style="margin-top:6px">Categoria: <strong>${esc(a.categoryPath||a.categoryName)}</strong> <span class="codechip">${esc(a.categoryId)}</span>${a.fees?` · Tarifa: Clássico <strong>${pct(a.fees.classic?.pct)}</strong>${a.fees.premium?` · Premium <strong>${pct(a.fees.premium.pct)}</strong>`:''}`:''}</div>`;
-    if(a.error&&!list.length)h+=`<div class="sectionnote" style="margin-top:8px">${a.needToken?`<strong>Para listar os anúncios e os concorrentes automaticamente, conecte sua conta do Mercado Livre</strong> (a busca de anúncios da API exige token). A categoria${a.fees?' e a tarifa já foram preenchidas':' já foi encontrada'}. <button type="button" class="button soft small" id="btnGoConnect">Conectar conta →</button> <button type="button" class="button alt small" data-mllink="search">Abrir busca no ML ↗</button>`:`Não foi possível pesquisar: ${esc(a.error)}. Sem internet ou API indisponível: use “Buscar no Mercado Livre” e registre os concorrentes abaixo.`}</div>`;
+    if(a.categoryId)h+=`<div class="tiny" style="margin-top:6px">Categoria: <strong>${esc(a.categoryPath||a.categoryName)}</strong> ${a.fees?` · Tarifa: Clássico <strong>${pct(a.fees.classic?.pct)}</strong>${a.fees.premium?` · Premium <strong>${pct(a.fees.premium.pct)}</strong>`:''}`:''}</div>`;
+    if(a.error&&!list.length)h+=`<div class="sectionnote" style="margin-top:8px">${a.needToken?`<strong>Para ver os anúncios e quem está vendendo, conecte sua conta do Mercado Livre</strong> (uma vez só). A categoria${a.fees?' e a tarifa já foram preenchidas':' já foi encontrada'}. <button type="button" class="button soft small" id="btnGoConnect">Conectar conta →</button> <button type="button" class="button alt small" data-mllink="search">Abrir busca no ML ↗</button>`:`Não foi possível pesquisar: ${esc(a.error)}. Sem internet ou API indisponível: use “Buscar no Mercado Livre” e registre os concorrentes abaixo.`}</div>`;
     if(list.length){
       h+=`<div class="autosum"><div><div class="small-label">Preço de venda praticado</div><div class="av">${med!=null?brl(med):'—'}</div><div class="as">mediana de ${prices.length} anúncios · ${prices.length?`${brl(prices[0])} a ${brl(prices[prices.length-1])}`:''}</div></div>
         <div><div class="small-label">Preço p/ sua meta (2027)</div><div class="av">${an?.p27!=null?brl(an.p27):safe(s.cost)>0?'Inatingível':'Informe o custo'}</div><div class="as">${an?.p27!=null&&med?`${an.p27<=med?'abaixo':'acima'} da mediana em ${pct(Math.abs(100*(an.p27/med-1)))}`:'com tarifa, frete e tributos'}</div></div>
@@ -1425,7 +1425,8 @@ details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-not
       h+=`<div class="lcards">${shown.map((l,i)=>`<div class="lcard ${l.use===false?'off':''}">${l.thumb?`<img src="${esc(l.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">▦</div>'}<div class="lbadges">${l.rank?`<span class="lbadge top">★ ${l.rank}º mais vendido</span>`:''}${l.full?'<span class="lbadge full">FULL</span>':''}${l.type==='premium'?'<span class="lbadge prem">Premium</span>':''}${l.free?'<span class="lbadge">Frete grátis</span>':''}${l.original&&l.original>l.price?`<span class="lbadge off">−${Math.round(100*(1-l.price/l.original))}%</span>`:''}</div><div class="lt" title="${esc(l.title)}">${esc(l.title)}</div><div class="lp">${brl(l.price)}</div><div class="ls">${esc(l.official||l.seller||'Vendedor não identificado')}${l.sold?` · ${safe(l.sold).toLocaleString('pt-BR')} vend.`:''}</div><div class="lfoot"><label><input type="checkbox" data-luse="${i}" ${l.use!==false?'checked':''}> concorrente</label>${l.url?`<a class="tiny" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">ver ↗</a>`:''}</div></div>`).join('')}</div>`;
       if(list.length>4)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="button alt small" id="btnAutoMore">${autoShowAll?'Mostrar menos':`Ver todos os ${list.length} anúncios`}</button></div>`;
       const sg=sellerGroups(list.filter(l=>l.use!==false));
-      h+=`<details class="adv"><summary>Concorrentes que vendem este item · ${sg.length} vendedores</summary><div class="advbody"><div class="tablewrap"><table class="table sellers" aria-label="Vendedores concorrentes"><thead><tr><th>Vendedor</th><th class="num">Anúncios</th><th class="num">Menor preço</th><th class="num">Maior preço</th><th>Full</th><th>Premium</th><th>Destaque</th></tr></thead><tbody>${sg.slice(0,15).map(g=>`<tr><td><strong>${esc(g.name)}</strong>${g.official&&g.official!==g.name?` <span class="lbadge">${esc(g.official)}</span>`:g.official?' <span class="lbadge">Loja oficial</span>':''}</td><td class="num">${g.count}</td><td class="num strongcell">${brl(g.min)}</td><td class="num">${brl(g.max)}</td><td>${g.full?`<span class="lbadge full">${g.full}/${g.count}</span>`:'—'}</td><td>${g.prem?`${g.prem}/${g.count}`:'—'}</td><td>${g.rank?`<span class="lbadge top">★ ${g.rank}º mais vendido</span>`:''}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+      const repCol={'5_green':['#0f9468','verde'],'4_light_green':['#7cc24a','verde-claro'],'3_yellow':['#e0b32b','amarela'],'2_orange':['#ee8a2a','laranja'],'1_red':['#cb4758','vermelha']};
+      h+=`<div class="sectionlabel" style="margin-top:16px">Quem está vendendo · ${sg.length} vendedor(es)</div><div class="tablewrap"><table class="table sellers" aria-label="Quem está vendendo"><thead><tr><th>Vendedor</th><th>Reputação</th><th class="num">Vendas</th><th>Local</th><th class="num">Anúncios</th><th class="num">Menor preço</th><th>Full</th><th></th></tr></thead><tbody>${sg.slice(0,15).map(g=>{const r=g.rep||{},rc=repCol[r.level];return `<tr><td><strong>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(g.name)}</a>`:esc(g.name)}</strong>${g.official?' <span class="lbadge prem">Loja oficial</span>':''}</td><td>${r.medal?`<span class="lbadge top">${esc(r.medal)}</span> `:''}${rc?`<span title="Reputação ${rc[1]}" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${rc[0]};vertical-align:middle"></span> <span class="tiny">${rc[1]}</span>`:(r.medal?'':'<span class="tiny">—</span>')}</td><td class="num">${r.sales?r.sales.toLocaleString('pt-BR'):'—'}</td><td>${r.city||r.uf?esc([r.city,r.uf].filter(Boolean).join('/')):'—'}</td><td class="num">${g.count}</td><td class="num strongcell">${brl(g.min)}</td><td>${g.full?`<span class="lbadge full">${g.full}/${g.count}</span>`:'—'}</td><td>${g.rank?`<span class="lbadge top">★ ${g.rank}º</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`;
       h+=`<div class="tiny" style="margin-top:8px">Desmarque os anúncios que não forem o mesmo material.${a.at?' · '+new Date(a.at).toLocaleString('pt-BR'):''}</div>`;
     }
     el.innerHTML=h+'</div>';
