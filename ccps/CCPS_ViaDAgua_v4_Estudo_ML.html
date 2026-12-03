@@ -159,6 +159,54 @@
 @media(max-width:780px){.study-hero{padding:22px 19px;border-radius:18px}.callouts.c3{grid-template-columns:1fr}.checkgrid{grid-template-columns:1fr}.statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.scorepart{grid-template-columns:105px 1fr 40px}.monthgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.study-kpis{grid-template-columns:1fr 1fr}.study-kpis .sval{font-size:16px}}
 @media print{.study-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.linkrow,.btnrow,.pastebox,.no-print{display:none!important}.study-layout{grid-template-columns:1fr}.study-sticky{position:static}}
+/* Mais vendidos da categoria */
+.best-hero{margin-top:26px;background:linear-gradient(120deg,#2b1a05 0%,#7a4b0c 52%,#d49a1f 100%);border-radius:24px;color:#fff;padding:27px 30px;position:relative;overflow:hidden}
+.best-hero h2{font-size:clamp(24px,3vw,38px);letter-spacing:-1.3px;line-height:1.12;margin:9px 0 10px}
+.best-hero p{margin:0;color:#fbe9c8;max-width:760px}
+.best-hero .simple-overline{color:#ffe2a6}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid #d9e3f2;background:#f6f9fe;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#33496b;cursor:pointer}
+.chip:hover{background:#e9f1ff}.chip.on{background:#265cdb;border-color:#265cdb;color:#fff}
+.chip small{color:inherit;opacity:.7;font-weight:600}
+.wordchip{cursor:default;background:#fff8e8;border-color:#f1dfaf;color:#6f5110}
+.posbadge{display:inline-grid;place-items:center;min-width:30px;height:26px;border-radius:8px;background:#fff2ca;color:#8d5c00;font-weight:900;font-size:12px}
+.posbadge.top3{background:#f2b84b;color:#3b2500}
+.best-table td{padding:7px 8px}.best-table .btitle{white-space:normal;min-width:240px;max-width:420px;line-height:1.35}
+.best-table input{width:100%;min-width:86px;padding:6px 7px;min-height:32px;border:1px solid #d7e2ee;border-radius:7px;font-size:12px;background:#fff}
+.authstatus{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.authstatus i{width:8px;height:8px;border-radius:50%;background:#cb4758;display:inline-block}.authstatus.ok i{background:#0f9468}
+.apilog{font:11px/1.5 ui-monospace,monospace;color:#5d6f88;background:#f6f9fd;border:1px solid #e3ebf6;border-radius:9px;padding:8px 10px;margin-top:10px;white-space:pre-wrap;max-height:150px;overflow:auto}
+.oauthsteps{margin:8px 0 0;padding-left:18px;font-size:12px;color:#53657e;line-height:1.7}
+.cmdbox{width:100%;min-height:70px;font:11px/1.5 ui-monospace,monospace;border:1px solid #d8e2ef;border-radius:9px;padding:8px;background:#fafcff}
+@media(max-width:780px){.best-hero{padding:22px 19px;border-radius:18px}}
+@media print{.best-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Pesquisa automática do estudo */
+.autopanel{border:1px solid #cfe6e7;background:linear-gradient(140deg,#f2fbfb,#f8fbff);border-radius:15px;padding:14px 15px;margin:12px 0 2px}
+.autohead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.autostatus{font-size:12px;font-weight:800;color:#25606a;display:flex;align-items:center;gap:8px}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #b8e0e2;border-top-color:#13878f;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.autosum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.autosum > div{background:#fff;border:1px solid #dcebee;border-radius:11px;padding:10px 11px;min-width:0}
+.autosum .small-label{font-size:10px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;color:#6b8296}
+.autosum .av{font-size:18px;font-weight:900;color:#12324f;letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.autosum .as{font-size:11px;color:#6b7c94}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:12px}
+.lcard{background:#fff;border:1px solid #dfe8f4;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px;min-width:0;position:relative;transition:.15s}
+.lcard.off{opacity:.45}
+.lcard img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px}
+.lcard .ph{height:110px;border-radius:8px;background:#f1f5fb;display:grid;place-items:center;color:#9aa8bb;font-size:26px}
+.lcard .lt{font-size:12px;line-height:1.35;color:#243a5c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}
+.lcard .lp{font-size:18px;font-weight:900;color:#102950;letter-spacing:-.4px}
+.lcard .ls{font-size:11px;color:#6b7c94;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbadges{display:flex;flex-wrap:wrap;gap:4px}
+.lbadge{font-size:9.5px;font-weight:900;border-radius:5px;padding:2px 5px;background:#eef3fa;color:#4a5f80}
+.lbadge.full{background:#dff7ea;color:#087b52}.lbadge.prem{background:#e4ebff;color:#234fc1}.lbadge.top{background:#f2b84b;color:#3b2500}.lbadge.off{background:#ffebee;color:#c13249}
+.lcard .lfoot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto}
+.lcard .lfoot label{font-size:11px;font-weight:800;color:#36537d;display:flex;gap:5px;align-items:center;cursor:pointer}
+.lcard .lfoot input{accent-color:var(--brand)}
+.sellers td{padding:7px 9px}
+@media(max-width:780px){.autosum{grid-template-columns:1fr 1fr}.lcards{grid-template-columns:repeat(2,minmax(0,1fr))}.lcard img,.lcard .ph{height:90px}}
 </style>
 </head>
 <body>
@@ -169,7 +217,8 @@
   <nav class="nav" id="navigation">
     <button class="navbutton active" data-tab="home"><span class="navicon">◈</span>Visão geral</button>
     <button class="navbutton" data-tab="simple"><span class="navicon">▣</span>Modo simplificado</button>
-    <button class="navbutton" data-tab="study"><span class="navicon">◆</span>Estudo de produto ML<span class="navnew">NOVO</span></button>
+    <button class="navbutton" data-tab="best"><span class="navicon">★</span>Mais vendidos ML<span class="navnew">NOVO</span></button>
+    <button class="navbutton" data-tab="study"><span class="navicon">◆</span>Estudo de produto ML</button>
     <button class="navbutton" data-tab="commission"><span class="navicon">◎</span>Comissões</button>
     <button class="navbutton" data-tab="tax"><span class="navicon">▦</span>Tributação & DIFAL</button>
     <button class="navbutton" data-tab="history"><span class="navicon">◷</span>Histórico</button>
@@ -327,6 +376,65 @@
     <div class="simple-simple-note">Simulação gerencial, não apuração fiscal. FCP e DIFAL dependem do NCM, destinatário e operação; a CBS/IBS de 2027 são projeções editáveis no painel completo. Na média simples, cada UF tem o mesmo peso, independentemente do volume real de vendas.</div>
   </section>
 
+  <section id="pane-best" class="pane" aria-label="Mais vendidos da categoria no Mercado Livre">
+    <div class="best-hero">
+      <div class="simple-overline">CCPS • Radar de categoria</div>
+      <h2>O que mais vende na categoria</h2>
+      <p>Descubra a categoria do material, traga os até 20 mais vendidos do Mercado Livre (pela API com sua conta ou colando a lista da página “Mais vendidos”) e veja preço, faixa dominante, palavras dos títulos e quanto sobraria para você em cada item.</p>
+      <div class="steps"><span>1 · Categoria</span><span>2 · Trazer os mais vendidos</span><span>3 · Seu custo em cada item</span><span>4 · Estudar o melhor</span></div>
+    </div>
+    <div class="grid split" style="margin-top:16px">
+      <div class="card"><div class="cardhead"><h3>1 · Categoria</h3><small id="bestCatLabel">Nenhuma categoria</small></div>
+        <div class="formgrid">
+          <div class="field span2"><label for="bestTerm">Material ou palavra-chave</label><input id="bestTerm" data-best="term" placeholder="Ex.: registro esfera pvc"></div>
+          <div class="field"><label for="bestCatId">ID da categoria <span class="hint">ex.: MLB1500</span></label><input id="bestCatId" data-best="categoryId" placeholder="MLB…" autocomplete="off"></div>
+          <div class="field"><label for="bestCatName">Nome da categoria</label><input id="bestCatName" data-best="categoryName" placeholder="Preenchido ao detectar"></div>
+        </div>
+        <div class="linkrow"><button type="button" class="button soft small" id="btnDetectCat">⌖ Detectar categoria (internet)</button><button type="button" class="button soft small" id="btnOpenBest">★ Abrir “Mais vendidos” no ML</button><button type="button" class="button soft small" id="btnOpenSearch">⌕ Buscar termo no ML</button><button type="button" class="button alt small" id="btnUseStudyName">Usar nome do estudo</button></div>
+        <div class="chips" id="catChoices" style="margin-top:12px"></div>
+        <div class="tiny" id="catPath" style="margin-top:8px"></div>
+        <div class="sectionnote">A detecção de categoria usa a API pública do Mercado Livre e precisa de internet. Sem conexão, abra a página “Mais vendidos”, navegue até a categoria e copie o código MLB… do endereço da página.</div>
+      </div>
+      <div class="card"><div class="cardhead"><h3>2 · Trazer os mais vendidos</h3><span class="authstatus" id="authStatus"><i></i>Sem conexão com a conta</span></div>
+        <div class="btnrow" style="margin-top:0"><button type="button" class="button" id="btnFetchBest">★ Buscar os 20 mais vendidos (API)</button></div>
+        <div class="apilog hide" id="bestLog"></div>
+        <details style="margin-top:14px"><summary class="smalltext" style="cursor:pointer;font-weight:800">Conectar minha conta do Mercado Livre (token de acesso)</summary>
+          <ol class="oauthsteps">
+            <li>Crie uma aplicação gratuita no <a href="https://developers.mercadolivre.com.br/devcenter" target="_blank" rel="noopener noreferrer">DevCenter do Mercado Livre ↗</a> e anote o <strong>App ID</strong>, a <strong>Secret Key</strong> e a <strong>URL de redirecionamento</strong> cadastrada.</li>
+            <li>Preencha abaixo e clique em “Autorizar”. Depois de aceitar, copie o valor <span class="codechip">code=TG-…</span> do endereço da página de retorno.</li>
+            <li>Cole o code e clique em “Gerar token”. O token dura ~6 h e é renovado sozinho com o refresh token.</li>
+          </ol>
+          <div class="formgrid" style="margin-top:10px">
+            <div class="field"><label for="mlAppId">App ID</label><input id="mlAppId" data-auth="appId" autocomplete="off"></div>
+            <div class="field"><label for="mlSecret">Secret Key</label><input id="mlSecret" data-auth="secret" type="password" autocomplete="off"></div>
+            <div class="field span2"><label for="mlRedirect">URL de redirecionamento (igual à da aplicação)</label><input id="mlRedirect" data-auth="redirectUri" placeholder="https://…"></div>
+            <div class="field span2"><label for="mlCode">Code de autorização</label><input id="mlCode" placeholder="TG-…" autocomplete="off"></div>
+          </div>
+          <div class="btnrow"><button type="button" class="button soft small" id="btnAuthorize">1 · Autorizar no ML ↗</button><button type="button" class="button soft small" id="btnExchange">2 · Gerar token</button><button type="button" class="button alt small" id="btnRefresh">Renovar token</button><button type="button" class="button danger small" id="btnLogout">Desconectar</button></div>
+          <div class="field" style="margin-top:12px"><label for="mlToken">Ou cole um access token pronto</label><input id="mlToken" type="password" placeholder="APP_USR-…" autocomplete="off"></div>
+          <div class="btnrow" style="margin-top:8px"><button type="button" class="button alt small" id="btnSaveToken">Salvar token</button></div>
+          <details style="margin-top:10px"><summary class="tiny" style="cursor:pointer">Se o navegador bloquear a geração do token (CORS)</summary><p class="tiny">Rode este comando no terminal e cole o <span class="codechip">access_token</span> retornado no campo acima:</p><textarea class="cmdbox" id="curlCmd" readonly></textarea></details>
+          <p class="tiny">As credenciais ficam somente neste navegador (fora do backup) e só são enviadas para api.mercadolibre.com.</p>
+        </details>
+        <div class="divider"></div>
+        <div class="field"><label for="bestPaste">Sem token? Cole a lista da página “Mais vendidos”</label><textarea class="pastebox" id="bestPaste" placeholder="Selecione os produtos na página de Mais vendidos do ML (Ctrl+A, Ctrl+C) e cole aqui.&#10;Também aceita uma linha por item: título | preço | vendidos"></textarea></div>
+        <div class="btnrow" style="margin-top:8px"><button type="button" class="button soft small" id="btnParseBest">Ler lista colada</button><button type="button" class="button alt small" id="btnAddBest">＋ Item manual</button><button type="button" class="button danger small" id="btnClearBest">Limpar ranking</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>3 · Ranking da categoria</h3><div class="smalltext" id="bestSource">Nenhum item carregado.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnBestCSV">↓ Exportar CSV</button><button type="button" class="button soft small" id="btnBestToComp">Todos como concorrentes do estudo</button></div></div>
+      <p class="tiny" style="margin-top:-6px">Digite <strong>seu custo</strong> de compra em cada item que você conseguiria fornecer: o líquido usa as tarifas, a logística e os percentuais do estudo atual, mais os tributos e a média de destinos configurados.</p>
+      <div class="tablewrap"><table class="table best-table" aria-label="Mais vendidos da categoria"><thead><tr><th>Pos.</th><th>Produto</th><th class="num">Preço (R$)</th><th class="num">Vendidos</th><th>Full</th><th class="num">Seu custo (R$)</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th></th></tr></thead><tbody id="bestRows"></tbody></table></div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>4 · Raio-X da categoria</h3><small id="bestXrayNote"></small></div>
+      <div class="statsgrid" id="bestStats"></div>
+      <div class="sectionlabel">Palavras que mais aparecem nos títulos dos líderes</div>
+      <div class="chips" id="bestWords"><span class="tiny">Carregue o ranking para ver as palavras.</span></div>
+      <ul class="insights" id="bestInsights"></ul>
+    </div>
+  </section>
+
   <section id="pane-study" class="pane" aria-label="Estudo de produto para vender no Mercado Livre">
     <div class="study-hero">
       <div class="simple-overline">CCPS • Estudo de material</div>
@@ -338,7 +446,8 @@
       <div>
         <div class="card"><div class="cardhead"><h3>1 · Produto, custos e anúncio</h3><small id="studyIdLabel">Novo estudo</small></div>
           <div class="formgrid">
-            <div class="field span2"><label for="stName">Material / produto</label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável"></div>
+            <div class="field span2"><label for="stName">Material / produto <span class="hint">digite e a pesquisa no ML começa sozinha</span></label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável" autocomplete="off"></div>
+            <div id="autoPanel" style="grid-column:1/-1;min-width:0"></div>
             <div class="field"><label for="stCategory">Categoria no ML</label><input id="stCategory" data-study="category" placeholder="Ex.: Construção › Hidráulica"></div>
             <div class="field"><label for="stSupplier">Fornecedor</label><input id="stSupplier" data-study="supplier" placeholder="Opcional"></div>
             <div class="field"><label for="stCost">Custo de compra por unidade</label><div class="prefix" data-prefix="R$"><input id="stCost" data-study="cost" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
@@ -510,6 +619,7 @@
 
   <section id="pane-help" class="pane"><div class="pagehead"><div><h2>Orientações e fontes</h2><p>Entenda os limites do cálculo e a transição tributária.</p></div></div>
     <div class="grid g2">
+      <div class="help-card"><h3>Mais vendidos da categoria</h3><p>Na aba “Mais vendidos ML”, detecte a categoria do material e traga os até 20 mais vendidos. A busca automática usa a API oficial do Mercado Livre, que exige um token da sua conta de desenvolvedor (gratuita). Sem token, abra a página “Mais vendidos” do ML, copie e cole a lista. Informe seu custo nos itens que você consegue fornecer para ver o lucro líquido, e clique em “Estudar” para abrir o estudo completo já com os demais líderes como concorrentes.</p></div>
       <div class="help-card"><h3>Estudo de produto no Mercado Livre</h3><p>Antes de comprar estoque, cadastre o material, o custo do fornecedor e os concorrentes que você encontrou no ML (preço, vendidos, Full, tipo de anúncio). O estudo calcula a tarifa do ML pelo percentual do anúncio, o custo fixo abaixo de R$ 79, o frete obrigatório acima de R$ 79 e todos os tributos configurados, encontra o preço mínimo e o preço da meta e dá uma nota de 0 a 100. Salve vários estudos para comparar e envie o melhor para a precificação.</p></div>
       <div class="help-card"><h3>Preço ideal automático</h3><p>A Visão geral agora calcula o preço que atinge a meta de margem líquida em 2026 e 2027, já com tarifa em %, ICMS, DIFAL/FCP, PIS/Cofins ou CBS/IBS e IRPJ/CSLL. A meta pode ser alterada no campo “Meta de margem líquida”. Atalho: Ctrl+S salva a simulação (ou o estudo, na aba de estudo).</p></div>
       <div class="help-card"><h3>Modo simplificado</h3><p>Acesse pelo menu para digitar apenas quatro valores: venda, custo do produto, tarifa ML e frete. Os dois resultados líquidos de 2026 e 2027 usam exatamente os mesmos encargos, tributos e configurações da Visão Geral. Ao alterar valores em qualquer uma das duas abas, os campos são sincronizados.</p></div>
@@ -537,6 +647,7 @@
         <a target="_blank" rel="noopener noreferrer" href="https://ajuda.contaazul.com/hc/pt-br/articles/360004967711-NF-e-o-que-%C3%A9-que-como-funciona-o-Fundo-de-Combate-%C3%A0-Pobreza-FCP">Faixas de FCP por UF para referência; conferir por produto (fonte secundária) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/simples/pt-br/assuntos/orientacao-tributaria/tributos/IRPJ">Receita Federal — IRPJ, alíquota básica e adicional ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/tributos/CSLL">Receita Federal — CSLL sobre o lucro ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://developers.mercadolivre.com.br/pt-br/mais-vendidos-no-mercado-livre">Mercado Livre Developers — API de mais vendidos (/highlights) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://vendedores.mercadolivre.com.br/">Mercado Livre — Central de Vendedores (tarifas por categoria e simulador de custos) ↗</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.mercadolivre.com.br/ajuda">Mercado Livre — Central de ajuda do vendedor (frete, Full, custos abaixo de R$ 79) ↗</a>
       </div>
@@ -573,12 +684,12 @@
     irCsllEnabled:true,irpjPct:15,csllPct:9,irpjAdditionalPct:0,fiscalBaseAdjust:0,
     rates:{},fcpRates:{},fcpApplies:{...FCP_WIDE},manualDifal:{},history:[],
     tariffPct:0,tariffFixed:0,targetMargin:22,unitsMonth:0,difalMethod:'single',pisCofinsExcludeIcms:true,cbsExcludeIcms:false,
-    study:null,studies:[]
+    study:null,studies:[],best:null,autoSearch:true
   };
   // Estudo de produto ML: valores iniciais. Tarifas são referências 2026 editáveis (variam por categoria).
   const STUDY_DEFAULT={id:'',name:'',category:'',supplier:'',cost:0,plannedPrice:0,listingType:'classic',feeClassic:12,feePremium:17,logistics:'coleta',
     fixedFeeMode:'auto',fixedFeeManual:0,freightOver79:22,freightUnder79:0,packaging:0,adsPct:0,returnsPct:0,unitsMonth:30,stockQty:50,
-    demand:'medium',resultsCount:0,title:'',notes:'',competitors:[],checklist:{}};
+    demand:'medium',resultsCount:0,title:'',notes:'',competitors:[],checklist:{},auto:null};
   // Custo fixo por unidade abaixo de R$ 79 (Flex / envio próprio), referência de mercado 2026: [limite, valor].
   const ML_FIXED_BANDS=[[19,6.25],[49,6.65],[79,7.75]];
   const CHECKLIST=[
@@ -622,6 +733,7 @@
     st.history=Array.isArray(st.history)?st.history:[];
     st.studies=Array.isArray(st.studies)?st.studies:[];
     st.study=normStudy(st.study);
+    st.best=normBest(st.best);
     return st;
   }
   function normStudy(x){const o={...clone(STUDY_DEFAULT),...(x&&typeof x==='object'?clone(x):{})};o.competitors=Array.isArray(o.competitors)?o.competitors:[];o.checklist=o.checklist&&typeof o.checklist==='object'?o.checklist:{};return o}
@@ -822,12 +934,12 @@
     setText('tableFoot',`${data.length} destino(s). Ano ${state.taxYearView}. Informe Peso vendas para usar a média ponderada; pesos são normalizados. A alíquota FCP está preenchida mas é uma referência para mercadorias eventualmente sujeitas. FCP só entra no lucro quando marcado para a UF e elegível na operação. Difal com *: ajuste manual.`)
   }
   function renderHistory(){const items=state.history||[];setText('historyCount',`(${items.length})`);$('historyList').innerHTML=items.length?items.map(item=>{const s=item.snapshot||{},stamp=new Date(item.created).toLocaleString('pt-BR');return `<div class="historyitem"><div><div class="hname">${esc(s.product||'Produto sem nome')}</div><div class="hmeta">${esc(stamp)} · ${esc(s.originUf||'SC')} → ${esc(s.selectedUf||'SP')} · Venda ${brl(s.sale||0)}</div></div><div class="top-pipe"><div><div class="hnumber">${brl(item.profit||0)}</div><div class="hmeta right">2027 · margem ${pct(item.margin||0)}${item.profit26!=null?` · 2026: ${brl(item.profit26)} (${pct(item.margin26)})`:''}</div></div><button class="button soft small" data-load="${item.id}">Carregar</button><button class="button danger small" data-delete="${item.id}" aria-label="Excluir">×</button></div></div>`}).join(''):`<div class="empty"><strong>Nenhuma simulação salva</strong>Preencha o produto e clique em “Salvar simulação” no topo.</div>`}
-  function render(){updateHome();updateSimple();updateCommission();updateTax();updateTable();renderHistory();updateStudy();renderStudies()}
+  function render(){updateHome();updateSimple();updateCommission();updateTax();updateTable();renderHistory();updateStudy();renderStudies();renderBest()}
   function tab(name){if(!$('pane-'+name))name='home';document.querySelectorAll('.navbutton').forEach(el=>{const on=el.dataset.tab===name;el.classList.toggle('active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.pane').forEach(el=>el.classList.toggle('active',el.id==='pane-'+name));try{history.replaceState(null,'','#'+name)}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
   function download(filename,content,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   function csvCell(v){const t=String(v??'');return '"'+t.replace(/"/g,'""')+'"'}
   function exportCsv(){const columns=['UF','Estado','ICMS interno (%)','FCP referência (%)','FCP marcado como incidente','FCP potencial (R$)','Alíquota interestadual (%)','Diferença (%)','DIFAL operação (R$)','FCP operação (R$)','DIFAL vendedor (R$)','FCP vendedor (R$)','IRPJ provisão (R$)','IRPJ adicional (R$)','CSLL provisão (R$)','PIS/Cofins 2026 (R$)','CBS 2027 (R$)','IBS 2027 (R$)','Peso vendas (valor informado)','Tributos próprios (R$)','Lucro líquido estimado (R$)','Margem líquida (%)'];const rows=UF.map(u=>{const t=calc(u[0],state.taxYearView);return[t.uf,t.name,t.internal,t.fcpRate,t.fcpApplies?"SIM":"NÃO",t.fcpPotential,t.inter,t.diff,t.difal,t.fcp,t.sellerDifal,t.sellerFcp,t.irpj,t.irpjExtra,t.csll,t.pisCofins,t.cbs,t.ibs,safe(state.ufWeights?.[t.uf]),t.ownTaxes,t.profit,t.margin]});const csv='\ufeff'+[columns,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v)).join(';')).join('\r\n');download('CCPS_DIFAL_'+state.taxYearView+'_por_UF.csv',csv,'text/csv;charset=utf-8');notify('Tabela CSV exportada.')}
-  function saveHistory(){const t=avgScenario(2027),t26=avgScenario(2026);const snapshot=clone(state);delete snapshot.history;delete snapshot.studies;delete snapshot.study;state.history.unshift({id:String(Date.now())+String(Math.floor(Math.random()*10000)),created:new Date().toISOString(),profit:t.profit,margin:t.margin,profit26:t26.profit,margin26:t26.margin,snapshot});state.history=state.history.slice(0,200);persist();renderHistory();notify('Simulação salva neste navegador.')}
+  function saveHistory(){const t=avgScenario(2027),t26=avgScenario(2026);const snapshot=clone(state);delete snapshot.history;delete snapshot.studies;delete snapshot.study;delete snapshot.best;state.history.unshift({id:String(Date.now())+String(Math.floor(Math.random()*10000)),created:new Date().toISOString(),profit:t.profit,margin:t.margin,profit26:t26.profit,margin26:t26.margin,snapshot});state.history=state.history.slice(0,200);persist();renderHistory();notify('Simulação salva neste navegador.')}
   function copySummary(){const t=calc(state.selectedUf,state.taxYearView),d=core(),a26=avgScenario(2026),a27=avgScenario(2027);const content=`CCPS · ${state.product||'Produto sem nome'}\nVenda: ${brl(d.sale)}\nCompra: ${brl(d.purchase)}\nFrete ML: ${brl(d.freight)}\nTarifa ML: ${brl(d.tariff)}\nOutros custos (total): ${brl(d.others)}\nEmbalagem: ${brl(d.packaging)}\nPublicidade: ${brl(d.ads)}\nProvisão devoluções: ${brl(d.returns)}\nDespesas financeiras: ${brl(d.financial)}\nMargem operacional (sem comissões/tributos): ${pct(d.margin)}\nComissões: ${brl(d.commission.total)}\nOrigem: ${state.originUf} · Destino: ${state.selectedUf}\nDIFAL estimado: ${brl(t.difal)}\nFCP estimado: ${brl(t.fcp)}\nIRPJ provisão: ${brl(t.irpj)}\nCSLL provisão: ${brl(t.csll)}\nTributos atribuídos ao vendedor: ${brl(t.taxes)}\nLucro líquido simulado: ${brl(t.profit)}\nMargem líquida simulada para UF de destino ${t.uf} em ${state.taxYearView}: ${pct(t.margin)}\nVisão Geral (${a26.modeDescription}):\n2026 líquido ${brl(a26.profit)} | margem ${pct(a26.margin)} | impostos ${brl(a26.taxes)}\n2027 líquido ${brl(a27.profit)} | margem ${pct(a27.margin)} | impostos ${brl(a27.taxes)}\nSimulação gerencial; conferir legislação e NCM.`;
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(content).then(()=>notify('Resumo copiado.'),()=>fallbackCopy(content));else fallbackCopy(content)}
   function fallbackCopy(content){const input=document.createElement('textarea');input.value=content;document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}input.remove();notify(ok?'Resumo copiado.':'Não foi possível copiar automaticamente.')} 
@@ -864,7 +976,8 @@
     const ev=ready&&ref?studyEval(ref,s):null;
     // nota de viabilidade (0–100)
     const mRef=ev?Math.min(ev.a26.margin,ev.a27.margin):0;
-    const sMargin=ev?Math.max(0,Math.min(40,40*mRef/T)):0;
+    const noMarket=st.n===0&&planned<=0;
+    const sMargin=ev?Math.max(0,Math.min(noMarket?20:40,40*mRef/T)):0;
     const rc=safe(s.resultsCount);
     let sComp=rc>0?(rc<100?20:rc<500?16:rc<2000?12:rc<10000?7:4):st.n>0?(st.n<=5?16:st.n<=15?12:st.n<=30?9:6):10;
     if(st.fullShare>.5)sComp-=4;if(st.topSold>=5000)sComp-=3;sComp=Math.max(0,sComp);
@@ -875,7 +988,7 @@
     const roi=ev&&cost>0?100*ev.a27.profit/cost:0;
     const sRoi=roi>=50?10:roi>=30?7:roi>=15?4:roi>0?2:0;
     const score=ready?Math.round(sMargin+sComp+sDemand+sFit+sRoi):0;
-    const verdict=!ready?{t:'Preencha o custo',c:'mid'}:score>=70?{t:'Recomendado testar',c:'good'}:score>=50?{t:'Viável com ajustes',c:'mid'}:{t:'Não recomendado',c:'bad'};
+    const verdict=!ready?{t:'Preencha o custo',c:'mid'}:noMarket?{t:'Faltam dados de mercado',c:'mid'}:score>=70?{t:'Recomendado testar',c:'good'}:score>=50?{t:'Viável com ajustes',c:'mid'}:{t:'Não recomendado',c:'bad'};
     const confidence=st.n>=8?`Confiança alta · ${st.n} concorrentes registrados`:st.n>=3?`Confiança média · ${st.n} concorrentes (ideal: 8 ou mais)`:'Confiança baixa · registre concorrentes para validar o preço';
     const monthly=ev?ev.a27.profit*units:0,capital=stock*cost,monthsStock=units>0?stock/units:null,payback=monthly>0?capital/monthly:null;
     // recomendações automáticas
@@ -933,7 +1046,7 @@
     svg.innerHTML=h;
   }
   function renderComps(){const s=S();
-    $('compRows').innerHTML=s.competitors.length?s.competitors.map((c,i)=>`<tr><td>${i+1}</td><td class="c-title"><input type="text" data-ci="${i}" data-cf="title" value="${esc(c.title)}" placeholder="Título ou vendedor"></td><td class="c-num"><input type="number" min="0" step="0.01" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td class="c-num"><input type="number" min="0" step="1" data-ci="${i}" data-cf="sold" value="${esc(c.sold)}" placeholder="0"></td><td><select data-ci="${i}" data-cf="type"><option value="classic" ${c.type!=='premium'?'selected':''}>Clássico</option><option value="premium" ${c.type==='premium'?'selected':''}>Premium</option></select></td><td><input type="checkbox" data-ci="${i}" data-cf="full" ${c.full?'checked':''} aria-label="Full"></td><td><input type="checkbox" data-ci="${i}" data-cf="free" ${c.free?'checked':''} aria-label="Frete grátis"></td><td style="min-width:150px"><div class="inputgroup" style="flex-wrap:nowrap"><input type="url" data-ci="${i}" data-cf="url" value="${esc(c.url)}" placeholder="https://…">${/^https?:\/\//i.test(c.url||'')?`<a class="button alt small" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir anúncio">↗</a>`:''}</div></td><td><button type="button" class="button danger small" data-delcomp="${i}" aria-label="Remover concorrente">×</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty"><strong>Nenhum concorrente registrado</strong>Use “Buscar no Mercado Livre”, anote os anúncios equivalentes e clique em “＋ Concorrente” ou cole vários de uma vez.</td></tr>`}
+    $('compRows').innerHTML=s.competitors.length?s.competitors.map((c,i)=>`<tr><td>${i+1}${c.auto?' <span class="lbadge" title="Importado da pesquisa automática">ML</span>':''}</td><td class="c-title"><input type="text" data-ci="${i}" data-cf="title" value="${esc(c.title)}" placeholder="Título ou vendedor"></td><td class="c-num"><input type="number" min="0" step="0.01" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td class="c-num"><input type="number" min="0" step="1" data-ci="${i}" data-cf="sold" value="${esc(c.sold)}" placeholder="0"></td><td><select data-ci="${i}" data-cf="type"><option value="classic" ${c.type!=='premium'?'selected':''}>Clássico</option><option value="premium" ${c.type==='premium'?'selected':''}>Premium</option></select></td><td><input type="checkbox" data-ci="${i}" data-cf="full" ${c.full?'checked':''} aria-label="Full"></td><td><input type="checkbox" data-ci="${i}" data-cf="free" ${c.free?'checked':''} aria-label="Frete grátis"></td><td style="min-width:150px"><div class="inputgroup" style="flex-wrap:nowrap"><input type="url" data-ci="${i}" data-cf="url" value="${esc(c.url)}" placeholder="https://…">${/^https?:\/\//i.test(c.url||'')?`<a class="button alt small" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir anúncio">↗</a>`:''}</div></td><td><button type="button" class="button danger small" data-delcomp="${i}" aria-label="Remover concorrente">×</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty"><strong>Nenhum concorrente registrado</strong>Use “Buscar no Mercado Livre”, anote os anúncios equivalentes e clique em “＋ Concorrente” ou cole vários de uma vez.</td></tr>`}
   function fillStudy(){const s=S();document.querySelectorAll('[data-study]').forEach(el=>{const v=s[el.dataset.study];el.value=v??''});renderComps()}
   let lastStudy=null;
   function updateStudy(){
@@ -974,6 +1087,7 @@
     const words=t.toLowerCase().split(/\s+/).filter(w=>w.length>3),dup=words.filter((w,i)=>words.indexOf(w)!==i);if(dup.length)tips.push(`Palavra repetida: “${dup[0]}”.`);
     setText('titleTips',tips.length?tips.join(' '):'Use as palavras que o comprador digita: produto + marca + modelo + medida. Evite “promoção”, “frete grátis” e caixa alta.');
     const done=CHECKLIST.filter(([k])=>s.checklist[k]).length;setText('checkCount',`${done}/${CHECKLIST.length} itens`);
+    renderAuto();
     $('studyChecklist').innerHTML=CHECKLIST.map(([k,l])=>`<label class="checkline"><input type="checkbox" data-check="${k}" ${s.checklist[k]?'checked':''}><span>${esc(l)}</span></label>`).join('');
   }
   function studySummary(an){return{score:an.score,verdict:an.verdict.t,vcls:an.verdict.c,cost:an.cost,median:an.st.median,p27:an.p27,margin27:an.ev?an.ev.a27.margin:null,monthly:an.monthly,n:an.st.n,ref:an.ref}}
@@ -1023,7 +1137,236 @@
     wrap.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}const r=wrap.getBoundingClientRect();tip.textContent=t.dataset.tip;tip.classList.add('on');const x=Math.min(r.width-tip.offsetWidth-6,Math.max(6,e.clientX-r.left+12));tip.style.left=x+'px';tip.style.top=Math.max(4,e.clientY-r.top-34)+'px'});
     wrap.addEventListener('mouseleave',()=>tip.classList.remove('on'));
   }
-  selectUFs();fillFields();fillStudy();bindStudy();
+  /* ===================== MAIS VENDIDOS DA CATEGORIA ===================== */
+  const ML_API='https://api.mercadolibre.com',AUTH_KEY='ccps_ml_auth_v1';
+  const B=()=>state.best;
+  function getAuth(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')||{}}catch(e){return{}}}
+  function setAuth(a){try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}renderAuth()}
+  function renderAuth(){const a=getAuth(),el=$('authStatus'),ok=!!a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now());
+    el.className='authstatus'+(ok?' ok':'');el.innerHTML=`<i></i>${ok?`Conta conectada${a.expiresAt?` · expira ${new Date(a.expiresAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:''}`:a.refreshToken?'Token expirado · será renovado':'Sem token (use colar lista)'}`;
+    for(const k of ['appId','secret','redirectUri']){const i=document.querySelector(`[data-auth="${k}"]`);if(i&&document.activeElement!==i)i.value=a[k]||''}
+    $('curlCmd').value=`curl -X POST -H "accept: application/json" -H "content-type: application/x-www-form-urlencoded" "${ML_API}/oauth/token" -d "grant_type=authorization_code&client_id=${a.appId||'APP_ID'}&client_secret=${a.secret?'SUA_SECRET':'SECRET'}&code=${($('mlCode').value||'TG-...').trim()}&redirect_uri=${encodeURIComponent(a.redirectUri||'https://sua-url')}"`}
+  function blog(msg,reset){const el=$('bestLog');el.classList.remove('hide');el.textContent=(reset?'':el.textContent+'\n')+msg;el.scrollTop=el.scrollHeight}
+  async function oauthToken(params){const a=getAuth();let r;
+    try{r=await fetch(ML_API+'/oauth/token',{method:'POST',headers:{'accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:a.appId||'',client_secret:a.secret||'',...params})})}
+    catch(e){throw new Error('O navegador bloqueou a chamada (CORS/sem internet). Use o comando curl indicado e cole o access token.')}
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token)throw new Error(j.message||j.error_description||j.error||('HTTP '+r.status));
+    setAuth({...getAuth(),accessToken:j.access_token,refreshToken:j.refresh_token||a.refreshToken,expiresAt:Date.now()+(n(j.expires_in)||21600)*1000-60000});return j}
+  async function refreshToken(){const a=getAuth();if(!a.refreshToken||!a.appId||!a.secret)throw new Error('Sem refresh token/App ID/Secret para renovar.');return oauthToken({grant_type:'refresh_token',refresh_token:a.refreshToken})}
+  async function mlGet(path,needToken,retried){let a=getAuth();
+    if(a.accessToken&&a.expiresAt&&a.expiresAt<Date.now()&&a.refreshToken&&!retried){try{await refreshToken();a=getAuth()}catch(e){}}
+    const headers={accept:'application/json'};if(a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now()))headers.Authorization='Bearer '+a.accessToken;
+    else if(needToken)throw new Error('Esta consulta exige token da sua conta do Mercado Livre. Conecte a conta abaixo ou cole a lista da página “Mais vendidos”.');
+    let r;try{r=await fetch(ML_API+path,{headers})}catch(e){throw new Error('Sem acesso à API do Mercado Livre (sem internet ou bloqueio do navegador/rede).')}
+    if(r.status===401&&a.refreshToken&&!retried){await refreshToken();return mlGet(path,needToken,true)}
+    if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.error||''}catch(e){}
+      if(r.status===404&&/highlights/.test(path))throw new Error('Esta categoria não tem lista de mais vendidos. Escolha uma subcategoria mais específica (categoria “folha”).');
+      throw new Error(`API respondeu ${r.status}${m?': '+m:''}`)}
+    return r.json()}
+  async function detectCategory(){const q=String(B().term||S().name||'').trim();if(!q){notify('Digite o material ou palavra-chave.');$('bestTerm').focus();return}
+    blog('Detectando categoria para “'+q+'”…',true);
+    try{const list=await mlGet('/sites/MLB/domain_discovery/search?limit=6&q='+encodeURIComponent(q));
+      if(!Array.isArray(list)||!list.length){blog('Nenhuma categoria sugerida. Tente outra palavra-chave.');return}
+      B().choices=list.map(x=>({id:x.category_id,name:x.category_name,domain:x.domain_name}));blog(`${list.length} sugestão(ões) encontrada(s). Escolha uma.`);
+      await chooseCategory(B().choices[0]);}
+    catch(e){blog('Erro: '+e.message)}}
+  async function chooseCategory(c){if(!c)return;Object.assign(B(),{categoryId:c.id,categoryName:c.name,categoryPath:''});fillBest();persist();renderBest();
+    try{const cat=await mlGet('/categories/'+encodeURIComponent(c.id));B().categoryPath=(cat.path_from_root||[]).map(x=>x.name).join(' › ');if(cat.name)B().categoryName=cat.name;persist();fillBest();renderBest()}catch(e){}}
+  async function fetchBest(){const id=String(B().categoryId||'').trim().toUpperCase();if(!/^MLB\d+$/.test(id)){notify('Informe ou detecte o ID da categoria (MLB…).');$('bestCatId').focus();return}
+    const btn=$('btnFetchBest');btn.disabled=true;blog(`Buscando mais vendidos de ${id}…`,true);
+    try{
+      const h=await mlGet('/highlights/MLB/category/'+id,true);const content=(h.content||[]).slice(0,20);
+      if(!content.length){blog('A API não retornou itens para esta categoria.');return}
+      blog(`${content.length} posições recebidas. Buscando nomes e preços…`);
+      const items=content.map(c=>({pos:c.position,id:c.id,type:c.type,title:'',price:'',sold:'',full:false,url:'',cost:''}));
+      const itemIds=items.filter(x=>x.type==='ITEM').map(x=>x.id);
+      if(itemIds.length){try{const res=await mlGet('/items?ids='+itemIds.join(',')+'&attributes=id,title,price,permalink,sold_quantity,shipping',true);
+        for(const r of res||[]){const b=r.body||{},it=items.find(x=>x.id===b.id);if(it&&r.code===200){it.title=b.title||'';it.price=b.price??'';it.sold=b.sold_quantity??'';it.url=b.permalink||'';it.full=b.shipping?.logistic_type==='fulfillment'}}}catch(e){blog('Itens: '+e.message)}}
+      await Promise.allSettled(items.filter(x=>x.type!=='ITEM').map(async it=>{
+        const base=it.type==='USER_PRODUCT'?'/user-products/':'/products/';
+        try{const p=await mlGet(base+it.id,true);it.title=p.name||p.title||it.id;it.url=p.permalink||(it.type==='PRODUCT'?`https://www.mercadolivre.com.br/p/${it.id}`:'');it.price=p.buy_box_winner?.price??'';
+          if(it.price===''&&it.type==='PRODUCT'){try{const r=await mlGet(`/products/${it.id}/items?limit=1`,true);const f=(r.results||[])[0];if(f){it.price=f.price??'';it.full=f.shipping?.logistic_type==='fulfillment'}}catch(e){}}}
+        catch(e){it.title=it.title||it.id}}));
+      for(const it of items){if(!it.url&&it.type==='ITEM')it.url=`https://produto.mercadolivre.com.br/${it.id.replace(/^MLB/,'MLB-')}`}
+      const old=B().items||[];for(const it of items){const prev=old.find(o=>o.id&&o.id===it.id);if(prev)it.cost=prev.cost}
+      Object.assign(B(),{items,source:'API oficial do Mercado Livre',fetchedAt:new Date().toISOString()});persist();renderBest();blog('Pronto. Preços sem valor podem ser digitados na tabela.');notify('Mais vendidos carregados.');
+    }catch(e){blog('Erro: '+e.message)}finally{btn.disabled=false}}
+  // Leitura da lista colada da página "Mais vendidos" (ou linhas título | preço | vendidos)
+  function parseBestPaste(text){
+    let t=String(text||'').replace(/\r/g,'');
+    t=t.replace(/R\$\s*\n?\s*([\d.]+)\s*\n?\s*,\s*\n?\s*(\d{2})/g,'R$ $1,$2');
+    const marks=[...t.matchAll(/(\d{1,2})\s*[ºo°]\s*MAIS\s+VENDIDO/gi)];
+    const out=[];
+    if(marks.length>=2){
+      marks.forEach((m,i)=>{const block=t.slice(m.index+m[0].length,i+1<marks.length?marks[i+1].index:undefined);const it=parseBlock(block);it.pos=+m[1];if(it.title||it.price)out.push(it)});
+    }else{
+      const lines=t.split('\n').map(x=>x.trim()).filter(Boolean);
+      if(lines.some(l=>/\||\t|;/.test(l))){lines.forEach((l,i)=>{const p=l.split(/\t|\||;/).map(x=>x.trim());if(p.length>=2){const price=parseBR(p[1]);if(price>0)out.push({pos:out.length+1,title:p[0],price,sold:parseSold(p[2]||''),full:/\bfull\b/i.test(l)})}})}
+      else{let buf=[];for(const l of lines){buf.push(l);if(/R\$\s*[\d.]+/.test(l)&&buf.some(b=>isTitle(b))){}if(/^(frete|chegar|full|enviado)/i.test(l)||buf.length>9){const it=parseBlock(buf.join('\n'));if(it.title&&it.price)out.push({...it,pos:out.length+1});buf=[]}}
+        if(buf.length){const it=parseBlock(buf.join('\n'));if(it.title&&it.price)out.push({...it,pos:out.length+1})}}
+    }
+    return out.map(x=>({id:'',type:'PASTE',url:'',cost:'',sold:'',full:false,...x,price:Math.round(n(x.price)*100)/100}));
+  }
+  function isTitle(l){return l.length>=10&&/[a-zà-ú]{3}/i.test(l)&&!/R\$|%\s*OFF|frete|sem juros|parcel|vendid|^full$|patrocinad|chegar|enviado|cupom|loja oficial|mais vendido|^por\s|avalia|estrelas|^\d+[.,]?\d*$/i.test(l)}
+  function parseBlock(block){const clean=block.replace(/\d+\s*x\s*(de\s*)?R\$\s*[\d.,]+/gi,' ');const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);
+    const prices=[...clean.matchAll(/R\$\s*([\d.]+(?:,\d{2})?)/g)].map(m=>parseBR(m[1])).filter(v=>v>0);
+    const price=prices.length>=2&&/%\s*OFF/i.test(block)?prices[1]:prices[0]||0;
+    const sm=block.match(/\+?\s*(\d+(?:[.,]\d+)?\s*(?:mil)?)\s*vendid/i);
+    return{title:(lines.find(isTitle)||'').slice(0,160),price,sold:sm?parseSold(sm[1]):'',full:/\bFULL\b/.test(block)}}
+  function normBest(x){const o={term:'',categoryId:'',categoryName:'',categoryPath:'',items:[],choices:[],source:'',fetchedAt:'',...(x&&typeof x==='object'?x:{})};o.items=Array.isArray(o.items)?o.items:[];o.choices=Array.isArray(o.choices)?o.choices:[];return o}
+  function fillBest(){document.querySelectorAll('[data-best]').forEach(el=>{if(document.activeElement!==el)el.value=B()[el.dataset.best]??''})}
+  function bestEval(it){const c=safe(it.cost),p=safe(it.price);if(!(c>0&&p>0))return null;const s={...S(),cost:c,packaging:S().packaging};return studyEval(p,s)}
+  const STOP=new Set('de da do das dos para com sem e em a o as os um uma por no na nos nas kit und un unid unidade unidades pç pc pcs peça peças cor original novo nova tipo modelo the and com/sem'.split(' '));
+  function renderBestRows(){const items=B().items||[];
+    $('bestRows').innerHTML=items.length?items.map((it,i)=>{const e=bestEval(it),T=target();const cls=e?(e.a27.margin<0?'dangertext':e.a27.margin>=T?'positivetext':''):'';
+      return `<tr><td><span class="posbadge ${it.pos<=3?'top3':''}">${it.pos||i+1}º</span></td><td class="btitle"><input data-bi="${i}" data-bf="title" value="${esc(it.title)}" style="min-width:230px">${it.url?`<a class="tiny" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">ver anúncio ↗</a>`:''}${it.id?` <span class="codechip">${esc(it.id)}</span>`:''}</td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="price" value="${esc(it.price)}"></td><td class="num"><input type="number" min="0" step="1" data-bi="${i}" data-bf="sold" value="${esc(it.sold)}" placeholder="—"></td><td><input type="checkbox" data-bi="${i}" data-bf="full" ${it.full?'checked':''} style="width:16px;min-width:0;min-height:0" aria-label="Full"></td><td class="num"><input type="number" min="0" step="0.01" data-bi="${i}" data-bf="cost" value="${esc(it.cost)}" placeholder="seu custo"></td><td class="num strongcell ${cls}" data-bout="net${i}">${e?brl(e.a27.profit):'—'}</td><td class="num ${cls}" data-bout="mg${i}">${e?pct(e.a27.margin):'—'}</td><td><div class="inputgroup" style="flex-wrap:nowrap"><button type="button" class="button small" data-bstudy="${i}">Estudar →</button><button type="button" class="button alt small" data-bcomp="${i}" title="Adicionar como concorrente do estudo atual">＋ Conc.</button><button type="button" class="button danger small" data-bdel="${i}" aria-label="Remover">×</button></div></td></tr>`}).join('')
+      :`<tr><td colspan="9" class="empty"><strong>Nenhum item no ranking</strong>Busque pela API, cole a lista da página “Mais vendidos” do ML ou adicione itens manualmente.</td></tr>`}
+  function renderBestOutputs(){const items=B().items||[];items.forEach((it,i)=>{const e=bestEval(it),T=target(),cls=e?(e.a27.margin<0?'dangertext':e.a27.margin>=T?'positivetext':''):'';const a=document.querySelector(`[data-bout="net${i}"]`),b=document.querySelector(`[data-bout="mg${i}"]`);if(a){a.textContent=e?brl(e.a27.profit):'—';a.className='num strongcell '+cls}if(b){b.textContent=e?pct(e.a27.margin):'—';b.className='num '+cls}})}
+  function renderBestXray(){const b=B(),items=(b.items||[]).filter(x=>safe(x.price)>0),prices=items.map(x=>safe(x.price)).sort((a,c)=>a-c),T=target();
+    setText('bestCatLabel',b.categoryId?`${b.categoryName||'Categoria'} · ${b.categoryId}`:'Nenhuma categoria');
+    setText('catPath',b.categoryPath?'Caminho: '+b.categoryPath:'');
+    $('catChoices').innerHTML=(b.choices||[]).map((c,i)=>`<button type="button" class="chip ${c.id===b.categoryId?'on':''}" data-catchoice="${i}">${esc(c.name)} <small>${esc(c.id)}</small></button>`).join('');
+    setText('bestSource',b.items?.length?`${b.items.length} item(ns) · fonte: ${b.source||'manual'}${b.fetchedAt?' · '+new Date(b.fetchedAt).toLocaleString('pt-BR'):''}${b.categoryId?` · ${b.categoryName||''} (${b.categoryId})`:''}`:'Nenhum item carregado.');
+    const top5=items.filter(x=>(x.pos||99)<=5).map(x=>safe(x.price)).sort((a,c)=>a-c),rest=items.filter(x=>(x.pos||99)>5).map(x=>safe(x.price)).sort((a,c)=>a-c);
+    const med=quantile(prices,.5),m5=quantile(top5,.5),mr=quantile(rest,.5),under=items.length?items.filter(x=>safe(x.price)<79).length/items.length:0,full=items.length?items.filter(x=>x.full).length/items.length:0;
+    const stat=(l,v)=>`<div><div class="small-label">${l}</div><div class="stv">${v}</div></div>`,f=v=>v==null?'—':brl(v);
+    $('bestStats').innerHTML=stat('Itens com preço',items.length)+stat('Faixa central (P25–P75)',prices.length>=3?`${f(quantile(prices,.25))} – ${f(quantile(prices,.75))}`:'—')+stat('Mediana geral',f(med))+stat('Mediana do top 5',f(m5))+stat('Menor / maior',prices.length?`${f(prices[0])} / ${f(prices[prices.length-1])}`:'—')+stat('Abaixo de R$ 79',items.length?pct(100*under):'—')+stat('Com Full',items.length?pct(100*full):'—')+stat('Vendidos (soma)',items.reduce((a,x)=>a+safe(x.sold),0).toLocaleString('pt-BR'));
+    setText('bestXrayNote',items.length?`Meta de margem: ${tgtText()}`:'');
+    // palavras dos títulos
+    const count={},label={};for(const it of b.items||[]){const seen=new Set();for(const w of String(it.title||'').split(/[^\p{L}\p{N}]+/u)){const k=w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(k.length<3&&!/\d/.test(k)||STOP.has(k)||/^\d+$/.test(k)||seen.has(k))continue;seen.add(k);count[k]=(count[k]||0)+1;label[k]=label[k]||w}}
+    const words=Object.entries(count).filter(([,c])=>c>=2||Object.keys(count).length<12).sort((a,c)=>c[1]-a[1]).slice(0,18);
+    $('bestWords').innerHTML=words.length?words.map(([k,c])=>`<span class="chip wordchip">${esc(label[k])} <small>${c}×</small></span>`).join(''):'<span class="tiny">Carregue o ranking para ver as palavras.</span>';
+    // recomendações
+    const ins=[],add=(c,t)=>ins.push({c,t});
+    if(!items.length)add('info','Traga os mais vendidos pela API ou cole a lista da página “Mais vendidos” do Mercado Livre para analisar a categoria.');
+    else{
+      if(prices.length>=3)add('info',`Metade dos líderes vende entre ${f(quantile(prices,.25))} e ${f(quantile(prices,.75))}: é a faixa de preço que o comprador desta categoria aceita.`);
+      if(m5!=null&&mr!=null){const g=100*(m5/mr-1);add(Math.abs(g)<8?'info':g<0?'warn':'good',Math.abs(g)<8?`Top 5 e demais têm preços parecidos (mediana ${f(m5)} vs ${f(mr)}): reputação, Full e anúncio pesam mais que preço.`:g<0?`O top 5 vende ${pct(-g)} mais barato que o restante (${f(m5)} vs ${f(mr)}): nesta categoria o preço decide.`:`O top 5 cobra ${pct(g)} a mais que o restante (${f(m5)} vs ${f(mr)}): marca/qualidade vencem preço.`)}
+      if(under>=.6)add('warn',`${pct(100*under)} dos líderes custam menos de R$ 79: ticket baixo, o custo fixo/adicional por unidade pesa na margem. Kits podem subir o ticket.`);
+      else if(under<=.3)add('info','A maioria dos líderes passa de R$ 79: inclua o frete obrigatório no seu custo.');
+      if(full>=.5)add('warn',`${pct(100*full)} dos líderes usam Full: entrega rápida é praticamente obrigatória para disputar o topo.`);
+      if(words.length)add('info',`Use no título as palavras mais recorrentes dos líderes: ${words.slice(0,6).map(([k])=>label[k]).join(', ')}.`);
+      const ev=(b.items||[]).map(it=>({it,e:bestEval(it)})).filter(x=>x.e);
+      if(!ev.length)add('info','Digite seu custo de compra nos itens que você consegue fornecer para ver quais dão lucro.');
+      else{const ok=ev.filter(x=>Math.min(x.e.a26.margin,x.e.a27.margin)>=T).sort((a,c)=>c.e.a27.margin-a.e.a27.margin);
+        if(ok.length)add('good',`Atingem a meta de ${tgtText()} com seu custo: ${ok.slice(0,4).map(x=>`${x.it.pos||''}º ${String(x.it.title).slice(0,40)} (${pct(x.e.a27.margin)})`).join('; ')}. Clique em “Estudar →” para aprofundar.`);
+        else add('bad',`Nenhum item com custo informado atinge a meta de ${tgtText()} no preço dos líderes. Busque fornecedor mais barato ou outra subcategoria.`);
+        const neg=ev.filter(x=>x.e.a27.profit<0);if(neg.length)add('bad',`${neg.length} item(ns) dariam prejuízo no preço atual do líder.`)}
+    }
+    const icon={good:'✓',warn:'!',bad:'×',info:'i'};$('bestInsights').innerHTML=ins.map(i=>`<li class="${i.c}"><span class="ic">${icon[i.c]}</span><span>${esc(i.t)}</span></li>`).join('');
+  }
+  function renderBest(){renderBestRows();renderBestXray();renderAuth()}
+  function bestAsComp(it){return{title:it.title||'',price:safe(it.price)||'',sold:safe(it.sold)||'',type:'classic',full:!!it.full,free:false,url:it.url||''}}
+  function bindBest(){
+    document.querySelectorAll('[data-best]').forEach(el=>el.addEventListener('input',()=>{B()[el.dataset.best]=el.dataset.best==='categoryId'?el.value.trim().toUpperCase():el.value;persist();renderBestXray()}));
+    document.querySelectorAll('[data-auth]').forEach(el=>el.addEventListener('change',()=>{const a=getAuth();a[el.dataset.auth]=el.value.trim();setAuth(a)}));
+    $('mlCode').addEventListener('input',renderAuth);
+    $('btnDetectCat').addEventListener('click',detectCategory);$('btnFetchBest').addEventListener('click',fetchBest);
+    $('catChoices').addEventListener('click',e=>{const c=e.target.closest('[data-catchoice]');if(c)chooseCategory(B().choices[+c.dataset.catchoice])});
+    $('btnOpenBest').addEventListener('click',()=>{const id=String(B().categoryId||'').trim().toUpperCase();window.open(/^MLB\d+$/.test(id)?`https://www.mercadolivre.com.br/mais-vendidos/${id}`:'https://www.mercadolivre.com.br/mais-vendidos','_blank','noopener,noreferrer')});
+    $('btnOpenSearch').addEventListener('click',()=>{const q=String(B().term||'').trim();if(!q){notify('Digite o material ou palavra-chave.');return}window.open('https://lista.mercadolivre.com.br/'+slugML(q),'_blank','noopener,noreferrer')});
+    $('btnUseStudyName').addEventListener('click',()=>{if(!S().name){notify('O estudo atual ainda não tem nome.');return}B().term=S().name;fillBest();persist();notify('Termo copiado do estudo.')});
+    $('btnAuthorize').addEventListener('click',()=>{const a=getAuth();if(!a.appId||!a.redirectUri){notify('Preencha App ID e URL de redirecionamento.');return}window.open(`https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=${encodeURIComponent(a.appId)}&redirect_uri=${encodeURIComponent(a.redirectUri)}`,'_blank','noopener,noreferrer')});
+    $('btnExchange').addEventListener('click',async()=>{const a=getAuth(),code=$('mlCode').value.trim().replace(/^.*code=/,'').replace(/&.*$/,'');if(!a.appId||!a.secret||!a.redirectUri||!code){notify('Preencha App ID, Secret, URL de redirecionamento e o code.');return}
+      blog('Gerando token…',true);try{await oauthToken({grant_type:'authorization_code',code,redirect_uri:a.redirectUri});$('mlCode').value='';blog('Conta conectada.');notify('Conta do Mercado Livre conectada.')}catch(e){blog('Erro: '+e.message)}});
+    $('btnRefresh').addEventListener('click',async()=>{blog('Renovando token…',true);try{await refreshToken();blog('Token renovado.')}catch(e){blog('Erro: '+e.message)}});
+    $('btnLogout').addEventListener('click',()=>{if(!confirm('Apagar token e credenciais do Mercado Livre deste navegador?'))return;try{localStorage.removeItem(AUTH_KEY)}catch(e){}renderAuth();notify('Credenciais removidas.')});
+    $('btnSaveToken').addEventListener('click',()=>{const t=$('mlToken').value.trim();if(!t){notify('Cole o access token.');return}setAuth({...getAuth(),accessToken:t,expiresAt:Date.now()+6*3600*1000-60000});$('mlToken').value='';notify('Token salvo neste navegador.')});
+    $('btnParseBest').addEventListener('click',()=>{const items=parseBestPaste($('bestPaste').value);if(!items.length){notify('Não reconheci itens com preço no texto colado.');return}const old=B().items||[];for(const it of items){const prev=old.find(o=>o.title&&o.title===it.title);if(prev)it.cost=prev.cost}Object.assign(B(),{items:items.slice(0,50),source:'lista colada da página Mais vendidos',fetchedAt:new Date().toISOString()});$('bestPaste').value='';persist();renderBest();notify(`${items.length} item(ns) lido(s). Confira títulos e preços.`)});
+    $('btnAddBest').addEventListener('click',()=>{const items=B().items;items.push({pos:items.length+1,id:'',type:'MANUAL',title:'',price:'',sold:'',full:false,url:'',cost:''});if(!B().source)B().source='manual';persist();renderBest();const t=$('bestRows').querySelectorAll('[data-bf="title"]');t[t.length-1]?.focus()});
+    $('btnClearBest').addEventListener('click',()=>{if(!B().items.length||!confirm('Limpar o ranking carregado?'))return;Object.assign(B(),{items:[],source:'',fetchedAt:''});persist();renderBest()});
+    $('bestRows').addEventListener('input',e=>{const i=e.target.dataset.bi,f=e.target.dataset.bf;if(i==null)return;const it=B().items[+i];if(!it)return;it[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;persist();renderBestOutputs();renderBestXray()});
+    $('bestRows').addEventListener('change',e=>{if(e.target.type==='checkbox'){const it=B().items[+e.target.dataset.bi];if(it){it.full=e.target.checked;persist();renderBestXray()}}});
+    $('bestRows').addEventListener('click',e=>{const st=e.target.closest('[data-bstudy]'),cp=e.target.closest('[data-bcomp]'),dl=e.target.closest('[data-bdel]');
+      if(dl){B().items.splice(+dl.dataset.bdel,1);persist();renderBest();return}
+      if(cp){const it=B().items[+cp.dataset.bcomp];S().competitors.push(bestAsComp(it));persist();renderComps();updateStudy();notify('Adicionado como concorrente do estudo atual.');return}
+      if(st){const i=+st.dataset.bstudy,it=B().items[i];const cur=S();if((cur.name||safe(cur.cost)||cur.competitors.length)&&!confirm('Criar um novo estudo a partir deste item? O rascunho atual será substituído (estudos salvos permanecem).'))return;
+        state.study=normStudy({feeClassic:cur.feeClassic,feePremium:cur.feePremium,listingType:cur.listingType,logistics:cur.logistics,freightOver79:cur.freightOver79,freightUnder79:cur.freightUnder79,fixedFeeMode:cur.fixedFeeMode,fixedFeeManual:cur.fixedFeeManual,packaging:cur.packaging,adsPct:cur.adsPct,returnsPct:cur.returnsPct,unitsMonth:cur.unitsMonth,stockQty:cur.stockQty,
+          name:it.title,cost:it.cost||0,category:[B().categoryName,B().categoryId].filter(Boolean).join(' · '),demand:(it.pos||99)<=5?'high':'medium',competitors:B().items.filter(x=>safe(x.price)>0).map(bestAsComp)});
+        fillStudy();persist();render();tab('study');scheduleAuto();notify('Estudo criado com os líderes da categoria como concorrentes.')}});
+    $('btnBestToComp').addEventListener('click',()=>{const list=B().items.filter(x=>safe(x.price)>0);if(!list.length){notify('Nenhum item com preço no ranking.');return}S().competitors.push(...list.map(bestAsComp));persist();renderComps();updateStudy();notify(`${list.length} concorrente(s) adicionados ao estudo atual.`)});
+    $('btnBestCSV').addEventListener('click',()=>{const items=B().items||[];if(!items.length){notify('Ranking vazio.');return}const cols=['Posição','ID','Produto','Preço (R$)','Vendidos','Full','Seu custo (R$)','Líquido 2027 (R$)','Margem 2027 (%)','Link'];
+      const rows=items.map(it=>{const e=bestEval(it);return[it.pos,it.id,it.title,safe(it.price),it.sold,it.full?'SIM':'NÃO',it.cost===''?'':safe(it.cost),e?e.a27.profit:'',e?e.a27.margin:'',it.url]});
+      const csv='﻿'+[cols,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v??'')).join(';')).join('\r\n');download(`CCPS_mais_vendidos_${B().categoryId||'categoria'}.csv`,csv,'text/csv;charset=utf-8');notify('Ranking exportado.')});
+  }
+  /* ===================== PESQUISA AUTOMÁTICA NO ESTUDO ===================== */
+  let autoTimer=null,autoSeq=0,autoBusy=false,autoShowAll=false;
+  const LT={gold_special:'classic',gold_pro:'premium'};
+  const httpsImg=u=>u?String(u).replace(/^http:/,'https:'):'';
+  function hasToken(){const a=getAuth();return !!a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now()||!!a.refreshToken)}
+  async function tryGet(path,needToken){try{return{ok:true,data:await mlGet(path,needToken)}}catch(e){return{ok:false,error:e.message}}}
+  function scheduleAuto(){clearTimeout(autoTimer);if(state.autoSearch===false)return;const q=String(S().name||'').trim();if(q.length<4)return;if(S().auto&&S().auto.query===q)return;autoTimer=setTimeout(()=>runAuto(),1100)}
+  async function runAuto(force){const q=String(S().name||'').trim();if(q.length<3){notify('Digite o nome do material.');return}
+    const seq=++autoSeq,studyRef=S();autoBusy=true;studyRef.auto={...(studyRef.auto||{}),query:q,status:'Pesquisando no Mercado Livre…',error:''};renderAuto();
+    const out={query:q,at:new Date().toISOString(),categoryId:'',categoryName:'',categoryPath:'',fees:null,listings:[],source:'',error:'',needToken:false};
+    const stale=()=>seq!==autoSeq||S()!==studyRef,bail=()=>{if(seq===autoSeq){autoBusy=false;renderAuto()}};
+    // 1) categoria (API pública)
+    const dd=await tryGet('/sites/MLB/domain_discovery/search?limit=1&q='+encodeURIComponent(q));if(stale())return bail();
+    if(dd.ok&&dd.data?.[0]){out.categoryId=dd.data[0].category_id;out.categoryName=dd.data[0].category_name;const c=await tryGet('/categories/'+out.categoryId);if(c.ok)out.categoryPath=(c.data.path_from_root||[]).map(x=>x.name).join(' › ')}
+    else if(!dd.ok){out.error=dd.error;Object.assign(studyRef,{auto:{...out,status:''}});autoBusy=false;persist();renderAuto();return}
+    // 2) anúncios do termo (busca do site; alternativa: catálogo de produtos)
+    let res=await tryGet('/sites/MLB/search?limit=40&q='+encodeURIComponent(q));if(stale())return bail();
+    if(res.ok&&Array.isArray(res.data?.results)){out.source='Busca do Mercado Livre';
+      out.listings=res.data.results.map(r=>({id:r.id,catalogId:r.catalog_product_id||'',title:r.title,price:r.price,original:r.original_price||null,url:r.permalink,thumb:httpsImg(r.thumbnail),type:LT[r.listing_type_id]||'classic',full:r.shipping?.logistic_type==='fulfillment',free:!!r.shipping?.free_shipping,sold:r.sold_quantity??'',sellerId:r.seller?.id||'',seller:r.seller?.nickname||'',official:r.official_store_name||'',use:true}))}
+    else if(hasToken()){
+      const ps=await tryGet(`/products/search?status=active&site_id=MLB&limit=6&q=${encodeURIComponent(q)}`,true);if(stale())return bail();
+      if(ps.ok&&Array.isArray(ps.data?.results)){out.source='Catálogo do Mercado Livre';
+        const lists=await Promise.all(ps.data.results.slice(0,6).map(async p=>{const r=await tryGet(`/products/${p.id}/items?limit=8`,true);return(r.ok?r.data.results||[]:[]).map(x=>({id:x.item_id,catalogId:p.id,title:p.name,price:x.price,original:x.original_price||null,url:`https://www.mercadolivre.com.br/p/${p.id}`,thumb:httpsImg(p.pictures?.[0]?.url),type:LT[x.listing_type_id]||'classic',full:x.shipping?.logistic_type==='fulfillment',free:!!x.shipping?.free_shipping,sold:'',sellerId:x.seller_id||'',seller:'',official:x.official_store_id?'Loja oficial':'',use:true}))}));
+        out.listings=lists.flat()}
+      else out.error=(res.error||'')+(ps.error?' · '+ps.error:'')}
+    else{out.needToken=true;out.error=res.error||''}
+    if(stale())return bail();
+    // nomes dos vendedores (API pública de usuários)
+    const ids=[...new Set(out.listings.filter(l=>l.sellerId&&!l.seller).map(l=>l.sellerId))].slice(0,15);
+    await Promise.all(ids.map(async id=>{const u=await tryGet('/users/'+id);if(u.ok)for(const l of out.listings)if(l.sellerId===id)l.seller=u.data.nickname||''}));
+    // 3) mais vendidos da categoria (com token) para marcar posições
+    if(out.categoryId&&hasToken()){const h=await tryGet('/highlights/MLB/category/'+out.categoryId,true);if(h.ok){const pos={};for(const c of h.data.content||[])pos[c.id]=c.position;for(const l of out.listings){l.rank=pos[l.id]||pos[l.catalogId]||null}}}
+    // 4) tarifa oficial da categoria no preço típico
+    const prices=out.listings.map(l=>safe(l.price)).filter(v=>v>0).sort((a,b)=>a-b),ref=quantile(prices,.5)||100;
+    if(out.categoryId){const lp=await tryGet(`/sites/MLB/listing_prices?price=${ref.toFixed(2)}&category_id=${out.categoryId}`);
+      if(lp.ok&&Array.isArray(lp.data)){const f={};for(const x of lp.data){const k=LT[x.listing_type_id];if(!k)continue;const d=x.sale_fee_details||{};const pc=n(d.percentage_fee)||(n(x.sale_fee_amount)&&ref?100*(n(x.sale_fee_amount)-n(d.fixed_fee))/ref:0);f[k]={pct:Math.round(pc*100)/100,fixed:n(d.fixed_fee),amount:n(x.sale_fee_amount)}}
+        if(f.classic||f.premium){out.fees={...f,at:ref};if(f.classic?.pct)studyRef.feeClassic=f.classic.pct;if(f.premium?.pct)studyRef.feePremium=f.premium.pct}}}
+    if(stale())return bail();
+    out.status='';studyRef.auto=out;
+    if(!studyRef.category&&out.categoryName)studyRef.category=out.categoryPath||out.categoryName;
+    syncAutoComps(studyRef);autoBusy=false;persist();fillStudy();updateStudy();
+    if(out.listings.length)notify(`${out.listings.length} anúncios encontrados e usados como concorrentes.`);
+  }
+  function syncAutoComps(s=S()){const manual=s.competitors.filter(c=>!c.auto);const auto=(s.auto?.listings||[]).filter(l=>l.use!==false&&safe(l.price)>0).map(l=>({title:`${l.title}${l.seller?' · '+l.seller:''}`,price:l.price,sold:l.sold,type:l.type,full:!!l.full,free:!!l.free,url:l.url||'',auto:true}));s.competitors=[...manual,...auto]}
+  function sellerGroups(list){const g={};for(const l of list){const k=l.seller||l.official||(l.sellerId?('ID '+l.sellerId):'Vendedor não identificado');const x=g[k]||(g[k]={name:k,count:0,min:Infinity,max:0,full:0,official:l.official||'',rank:null,prem:0});x.count++;x.min=Math.min(x.min,safe(l.price));x.max=Math.max(x.max,safe(l.price));if(l.full)x.full++;if(l.type==='premium')x.prem++;if(l.rank&&(!x.rank||l.rank<x.rank))x.rank=l.rank;if(l.official)x.official=l.official}
+    return Object.values(g).sort((a,b)=>(a.rank||99)-(b.rank||99)||b.count-a.count||a.min-b.min)}
+  function renderAuto(){const el=$('autoPanel');if(!el)return;const s=S(),a=s.auto,on=state.autoSearch!==false;
+    const head=`<div class="autohead"><div class="autostatus">${autoBusy?'<span class="spin"></span>':''}${esc(a?.status||(a?.listings?.length?`Encontrado no Mercado Livre · ${a.listings.length} anúncios · ${a.source}`:a?.categoryId?'Categoria e tarifa encontradas':'Pesquisa automática no Mercado Livre'))}</div><div class="inputgroup"><label class="inline-check tiny"><input type="checkbox" id="autoToggle" ${on?'checked':''}> automática</label><button type="button" class="button soft small" id="btnAutoNow">⟳ Pesquisar agora</button></div></div>`;
+    if(!a||(!a.categoryId&&!a.listings?.length&&!a.error)){el.innerHTML=`<div class="autopanel">${head}<div class="tiny" style="margin-top:6px">Digite o nome do material: a ferramenta encontra a categoria, a tarifa oficial do anúncio, os anúncios à venda, os preços praticados e os vendedores concorrentes. Precisa de internet.</div></div>`;return}
+    const list=a.listings||[],prices=list.filter(l=>l.use!==false).map(l=>safe(l.price)).filter(v=>v>0).sort((x,y)=>x-y),med=quantile(prices,.5),an=lastStudy;
+    const leader=[...list].filter(l=>l.rank).sort((x,y)=>x.rank-y.rank)[0];
+    let h=`<div class="autopanel">${head}`;
+    if(a.categoryId)h+=`<div class="tiny" style="margin-top:6px">Categoria: <strong>${esc(a.categoryPath||a.categoryName)}</strong> <span class="codechip">${esc(a.categoryId)}</span>${a.fees?` · Tarifa oficial da categoria (preço ${brl(a.fees.at)}): Clássico <strong>${pct(a.fees.classic?.pct)}</strong>${a.fees.premium?` · Premium <strong>${pct(a.fees.premium.pct)}</strong>`:''} — aplicada no estudo`:''}</div>`;
+    if(a.error&&!list.length)h+=`<div class="sectionnote" style="margin-top:8px">${a.needToken?`<strong>Para listar os anúncios e os concorrentes automaticamente, conecte sua conta do Mercado Livre</strong> (a busca de anúncios da API exige token). A categoria${a.fees?' e a tarifa já foram preenchidas':' já foi encontrada'}. <button type="button" class="button soft small" id="btnGoConnect">Conectar conta →</button> <button type="button" class="button alt small" data-mllink="search">Abrir busca no ML ↗</button>`:`Não foi possível pesquisar: ${esc(a.error)}. Sem internet ou API indisponível: use “Buscar no Mercado Livre” e registre os concorrentes abaixo.`}</div>`;
+    if(list.length){
+      h+=`<div class="autosum"><div><div class="small-label">Preço de venda praticado</div><div class="av">${med!=null?brl(med):'—'}</div><div class="as">mediana de ${prices.length} anúncios · ${prices.length?`${brl(prices[0])} a ${brl(prices[prices.length-1])}`:''}</div></div>
+        <div><div class="small-label">Preço p/ sua meta (2027)</div><div class="av">${an?.p27!=null?brl(an.p27):safe(s.cost)>0?'Inatingível':'Informe o custo'}</div><div class="as">${an?.p27!=null&&med?`${an.p27<=med?'abaixo':'acima'} da mediana em ${pct(Math.abs(100*(an.p27/med-1)))}`:'com tarifa, frete e tributos'}</div></div>
+        <div><div class="small-label">${leader?'Mais vendido da categoria':'Concorrentes'}</div><div class="av">${leader?brl(leader.price):sellerGroups(list).length+' vendedores'}</div><div class="as">${leader?esc(String(leader.title).slice(0,60))+(leader.seller?' · '+esc(leader.seller):''):`${pct(100*list.filter(l=>l.full).length/list.length)} com Full · ${pct(100*list.filter(l=>l.type==='premium').length/list.length)} Premium`}</div></div></div>`;
+      const shown=autoShowAll?list:list.slice(0,8);
+      h+=`<div class="lcards">${shown.map((l,i)=>`<div class="lcard ${l.use===false?'off':''}">${l.thumb?`<img src="${esc(l.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">▦</div>'}<div class="lbadges">${l.rank?`<span class="lbadge top">★ ${l.rank}º mais vendido</span>`:''}${l.full?'<span class="lbadge full">FULL</span>':''}${l.type==='premium'?'<span class="lbadge prem">Premium</span>':''}${l.free?'<span class="lbadge">Frete grátis</span>':''}${l.original&&l.original>l.price?`<span class="lbadge off">−${Math.round(100*(1-l.price/l.original))}%</span>`:''}</div><div class="lt" title="${esc(l.title)}">${esc(l.title)}</div><div class="lp">${brl(l.price)}</div><div class="ls">${esc(l.official||l.seller||'Vendedor não identificado')}${l.sold?` · ${safe(l.sold).toLocaleString('pt-BR')} vend.`:''}</div><div class="lfoot"><label><input type="checkbox" data-luse="${i}" ${l.use!==false?'checked':''}> concorrente</label>${l.url?`<a class="tiny" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">ver ↗</a>`:''}</div></div>`).join('')}</div>`;
+      if(list.length>8)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="button alt small" id="btnAutoMore">${autoShowAll?'Mostrar menos':`Ver todos os ${list.length} anúncios`}</button></div>`;
+      const sg=sellerGroups(list.filter(l=>l.use!==false));
+      h+=`<div class="sectionlabel" style="margin-top:16px">Concorrentes que vendem este item (${sg.length} vendedores)</div><div class="tablewrap"><table class="table sellers" aria-label="Vendedores concorrentes"><thead><tr><th>Vendedor</th><th class="num">Anúncios</th><th class="num">Menor preço</th><th class="num">Maior preço</th><th>Full</th><th>Premium</th><th>Destaque</th></tr></thead><tbody>${sg.slice(0,15).map(g=>`<tr><td><strong>${esc(g.name)}</strong>${g.official&&g.official!==g.name?` <span class="lbadge">${esc(g.official)}</span>`:g.official?' <span class="lbadge">Loja oficial</span>':''}</td><td class="num">${g.count}</td><td class="num strongcell">${brl(g.min)}</td><td class="num">${brl(g.max)}</td><td>${g.full?`<span class="lbadge full">${g.full}/${g.count}</span>`:'—'}</td><td>${g.prem?`${g.prem}/${g.count}`:'—'}</td><td>${g.rank?`<span class="lbadge top">★ ${g.rank}º mais vendido</span>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+      h+=`<div class="tiny" style="margin-top:6px">Os anúncios marcados entram automaticamente na tabela de concorrentes e na nota. Desmarque os que não são o mesmo material/medida. ${a.at?'Pesquisado em '+new Date(a.at).toLocaleString('pt-BR')+'.':''}</div>`;
+    }
+    el.innerHTML=h+'</div>';
+  }
+  function bindAuto(){
+    $('autoPanel').addEventListener('click',e=>{const t=e.target;
+      if(t.closest('#btnAutoNow')){S().auto=null;runAuto(true);return}
+      if(t.closest('#btnAutoMore')){autoShowAll=!autoShowAll;renderAuto();return}
+      if(t.closest('#btnGoConnect')){tab('best');const d=document.querySelector('#pane-best details');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),300)}return}
+      const ml=t.closest('[data-mllink]');if(ml){const name=String(S().name||'').trim();if(name)window.open('https://lista.mercadolivre.com.br/'+slugML(name),'_blank','noopener,noreferrer')}});
+    $('autoPanel').addEventListener('change',e=>{if(e.target.id==='autoToggle'){state.autoSearch=e.target.checked;persist();if(e.target.checked)scheduleAuto();return}
+      const i=e.target.dataset.luse;if(i==null)return;const l=S().auto?.listings?.[+i];if(!l)return;l.use=e.target.checked;syncAutoComps();persist();renderComps();updateStudy()});
+    $('stName').addEventListener('input',scheduleAuto);
+  }
+  selectUFs();fillFields();fillStudy();bindStudy();fillBest();bindBest();bindAuto();
   document.getElementById('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(btn)tab(btn.dataset.tab)});
   document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{
     const key=el.dataset.key;let val=el.type==='checkbox'?el.checked:el.value;state[key]=val;
@@ -1042,8 +1385,8 @@
   $('btnResetRates').addEventListener('click',()=>{if(!confirm('Restaurar ICMS e FCP de referência das 27 UFs e reativar a incidência inicial somente em RJ e SE?'))return;state.rates={};state.fcpRates={};state.fcpApplies={...FCP_WIDE};persist();render();notify('ICMS/FCP restaurados, com incidência separada por UF.')});
   $('btnExportBackup').addEventListener('click',()=>{download('CCPS_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'CCPS',version:4,exportedAt:new Date().toISOString(),state},null,2),'application/json');notify('Backup gerado.')});
   $('btnImportBackup').addEventListener('click',()=>$('fileBackup').click());
-  $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!parsed.state||typeof parsed.state!=='object'||!Array.isArray(parsed.state.history))throw new Error('Arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize({...clone(DEFAULT),...parsed.state});selectUFs();fillFields();fillStudy();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
-  $('historyList').addEventListener('click',e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-delete]');if(load){const item=state.history.find(h=>h.id===load.dataset.load);if(!item)return;const keep={history:state.history,studies:state.studies,study:state.study};state=normalize({...clone(DEFAULT),...clone(item.snapshot),...keep});fillFields();persist();render();tab('home');notify('Simulação carregada.')}if(del){state.history=state.history.filter(h=>h.id!==del.dataset.delete);persist();renderHistory();notify('Registro excluído.')}});
+  $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!parsed.state||typeof parsed.state!=='object'||!Array.isArray(parsed.state.history))throw new Error('Arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize({...clone(DEFAULT),...parsed.state});selectUFs();fillFields();fillStudy();fillBest();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
+  $('historyList').addEventListener('click',e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-delete]');if(load){const item=state.history.find(h=>h.id===load.dataset.load);if(!item)return;const keep={history:state.history,studies:state.studies,study:state.study,best:state.best};state=normalize({...clone(DEFAULT),...clone(item.snapshot),...keep});fillFields();persist();render();tab('home');notify('Simulação carregada.')}if(del){state.history=state.history.filter(h=>h.id!==del.dataset.delete);persist();renderHistory();notify('Registro excluído.')}});
   $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
   $('btnApplySolve').addEventListener('click',()=>{if(!lastSolve||lastSolve.p27==null)return;const p=lastSolve.r27??lastSolve.p27;state.sale=p;fillFields();persist();render();notify(`Preço de venda ajustado para ${brl(p)} (meta ${tgtText()} em 2027).`)});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if($('pane-study').classList.contains('active'))saveStudy();else saveHistory()}});
