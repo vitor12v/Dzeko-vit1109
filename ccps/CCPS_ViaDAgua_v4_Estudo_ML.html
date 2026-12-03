@@ -397,8 +397,16 @@
       </div>
       <div class="card"><div class="cardhead"><h3>2 · Trazer os mais vendidos</h3><span class="authstatus" id="authStatus"><i></i>Sem conexão com a conta</span></div>
         <div class="btnrow" style="margin-top:0"><button type="button" class="button" id="btnFetchBest">★ Buscar os 20 mais vendidos (API)</button></div>
+        <div class="fixed-regime" style="margin-top:12px">🛡 <strong>Modo seguro ativo:</strong> somente leitura, uma consulta por vez (intervalo mínimo de 0,4 s), até 25 por minuto e 250 por dia, pausa automática de 15 min se o ML pedir (erro 429) e resultados recentes reaproveitados. <span id="safeMeter"></span></div>
         <div class="apilog hide" id="bestLog"></div>
         <details style="margin-top:14px"><summary class="smalltext" style="cursor:pointer;font-weight:800">Conectar minha conta do Mercado Livre (token de acesso)</summary>
+          <div class="fixed-regime" style="margin-top:10px"><strong>🛡 Checklist de segurança antes de conectar</strong>
+            <ol class="oauthsteps" style="margin-top:4px">
+              <li><strong>Crie a aplicação com uma conta do ML separada</strong>, sem vendas (a busca e os mais vendidos não precisam da sua conta de vendedor). Assim sua loja fica isolada da aplicação.</li>
+              <li><strong>Nome da aplicação sem “Mercado”, “Livre”, “Pago”, “Envios”</strong> (ex.: “CCPS Precificação”).</li>
+              <li><strong>Permissões: marque apenas leitura (read) e acesso offline (offline_access)</strong>. Não marque escrita: a ferramenta só consulta.</li>
+              <li>Nunca compartilhe a Secret Key nem o token. Para revogar o acesso, use “Desconectar” aqui e remova a autorização na conta do ML.</li>
+            </ol></div>
           <ol class="oauthsteps">
             <li>Crie uma aplicação gratuita no <a href="https://developers.mercadolivre.com.br/devcenter" target="_blank" rel="noopener noreferrer">DevCenter do Mercado Livre ↗</a> e anote o <strong>App ID</strong>, a <strong>Secret Key</strong> e a <strong>URL de redirecionamento</strong> cadastrada.</li>
             <li>Preencha abaixo e clique em “Autorizar”. Depois de aceitar, copie o valor <span class="codechip">code=TG-…</span> do endereço da página de retorno.</li>
@@ -406,7 +414,8 @@
           </ol>
           <div class="formgrid" style="margin-top:10px">
             <div class="field"><label for="mlAppId">App ID</label><input id="mlAppId" data-auth="appId" autocomplete="off"></div>
-            <div class="field"><label for="mlSecret">Secret Key</label><input id="mlSecret" data-auth="secret" type="password" autocomplete="off"></div>
+            <div class="field"><label for="mlSecret">Secret Key <span class="hint">não fica salva</span></label><input id="mlSecret" data-auth="secret" type="password" autocomplete="off"></div>
+            <label class="checkline span2" style="grid-column:1/-1;padding:0"><input type="checkbox" id="mlRemember"><span>Lembrar a Secret Key neste navegador (desmarcado = esquecida ao fechar o navegador; o token continua renovável enquanto ele estiver aberto).</span></label>
             <div class="field span2"><label for="mlRedirect">URL de redirecionamento (igual à da aplicação)</label><input id="mlRedirect" data-auth="redirectUri" placeholder="https://…"></div>
             <div class="field span2"><label for="mlCode">Code de autorização</label><input id="mlCode" placeholder="TG-…" autocomplete="off"></div>
           </div>
@@ -446,7 +455,7 @@
       <div>
         <div class="card"><div class="cardhead"><h3>1 · Produto, custos e anúncio</h3><small id="studyIdLabel">Novo estudo</small></div>
           <div class="formgrid">
-            <div class="field span2"><label for="stName">Material / produto <span class="hint">digite e a pesquisa no ML começa sozinha</span></label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável" autocomplete="off"></div>
+            <div class="field span2"><label for="stName">Material / produto <span class="hint">digite e clique em Pesquisar no ML</span></label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável" autocomplete="off"></div>
             <div id="autoPanel" style="grid-column:1/-1;min-width:0"></div>
             <div class="field"><label for="stCategory">Categoria no ML</label><input id="stCategory" data-study="category" placeholder="Ex.: Construção › Hidráulica"></div>
             <div class="field"><label for="stSupplier">Fornecedor</label><input id="stSupplier" data-study="supplier" placeholder="Opcional"></div>
@@ -619,7 +628,7 @@
 
   <section id="pane-help" class="pane"><div class="pagehead"><div><h2>Orientações e fontes</h2><p>Entenda os limites do cálculo e a transição tributária.</p></div></div>
     <div class="grid g2">
-      <div class="help-card"><h3>Mais vendidos da categoria</h3><p>Na aba “Mais vendidos ML”, detecte a categoria do material e traga os até 20 mais vendidos. A busca automática usa a API oficial do Mercado Livre, que exige um token da sua conta de desenvolvedor (gratuita). Sem token, abra a página “Mais vendidos” do ML, copie e cole a lista. Informe seu custo nos itens que você consegue fornecer para ver o lucro líquido, e clique em “Estudar” para abrir o estudo completo já com os demais líderes como concorrentes.</p></div>
+      <div class="help-card"><h3>Mais vendidos da categoria</h3><p>Na aba “Mais vendidos ML”, detecte a categoria do material e traga os até 20 mais vendidos. A busca usa a API oficial do Mercado Livre em modo seguro (só ao clicar, somente leitura, ritmo limitado e pausa automática se o ML pedir), e exige um token de uma conta de desenvolvedor gratuita — de preferência uma conta separada da sua loja. Sem token, abra a página “Mais vendidos” do ML, copie e cole a lista. Informe seu custo nos itens que você consegue fornecer para ver o lucro líquido, e clique em “Estudar” para abrir o estudo completo já com os demais líderes como concorrentes.</p></div>
       <div class="help-card"><h3>Estudo de produto no Mercado Livre</h3><p>Antes de comprar estoque, cadastre o material, o custo do fornecedor e os concorrentes que você encontrou no ML (preço, vendidos, Full, tipo de anúncio). O estudo calcula a tarifa do ML pelo percentual do anúncio, o custo fixo abaixo de R$ 79, o frete obrigatório acima de R$ 79 e todos os tributos configurados, encontra o preço mínimo e o preço da meta e dá uma nota de 0 a 100. Salve vários estudos para comparar e envie o melhor para a precificação.</p></div>
       <div class="help-card"><h3>Preço ideal automático</h3><p>A Visão geral agora calcula o preço que atinge a meta de margem líquida em 2026 e 2027, já com tarifa em %, ICMS, DIFAL/FCP, PIS/Cofins ou CBS/IBS e IRPJ/CSLL. A meta pode ser alterada no campo “Meta de margem líquida”. Atalho: Ctrl+S salva a simulação (ou o estudo, na aba de estudo).</p></div>
       <div class="help-card"><h3>Modo simplificado</h3><p>Acesse pelo menu para digitar apenas quatro valores: venda, custo do produto, tarifa ML e frete. Os dois resultados líquidos de 2026 e 2027 usam exatamente os mesmos encargos, tributos e configurações da Visão Geral. Ao alterar valores em qualquer uma das duas abas, os campos são sincronizados.</p></div>
@@ -1140,29 +1149,57 @@
   /* ===================== MAIS VENDIDOS DA CATEGORIA ===================== */
   const ML_API='https://api.mercadolibre.com',AUTH_KEY='ccps_ml_auth_v1';
   const B=()=>state.best;
-  function getAuth(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')||{}}catch(e){return{}}}
-  function setAuth(a){try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}renderAuth()}
+  function getAuth(){let a={},sec='';try{a=JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')||{}}catch(e){}try{sec=sessionStorage.getItem(AUTH_KEY+'_secret')||''}catch(e){}if(!a.secret&&sec)a.secret=sec;return a}
+  // Modo seguro: a Secret Key fica só nesta sessão do navegador, salvo se o usuário marcar "lembrar".
+  function setAuth(a){const copy={...a};try{if(copy.secret&&!copy.rememberSecret){sessionStorage.setItem(AUTH_KEY+'_secret',copy.secret);delete copy.secret}else if(!copy.secret)sessionStorage.removeItem(AUTH_KEY+'_secret')}catch(e){}try{localStorage.setItem(AUTH_KEY,JSON.stringify(copy))}catch(e){}renderAuth()}
   function renderAuth(){const a=getAuth(),el=$('authStatus'),ok=!!a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now());
     el.className='authstatus'+(ok?' ok':'');el.innerHTML=`<i></i>${ok?`Conta conectada${a.expiresAt?` · expira ${new Date(a.expiresAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:''}`:a.refreshToken?'Token expirado · será renovado':'Sem token (use colar lista)'}`;
     for(const k of ['appId','secret','redirectUri']){const i=document.querySelector(`[data-auth="${k}"]`);if(i&&document.activeElement!==i)i.value=a[k]||''}
+    const rm=$('mlRemember');if(rm)rm.checked=!!a.rememberSecret;renderSafe();
     $('curlCmd').value=`curl -X POST -H "accept: application/json" -H "content-type: application/x-www-form-urlencoded" "${ML_API}/oauth/token" -d "grant_type=authorization_code&client_id=${a.appId||'APP_ID'}&client_secret=${a.secret?'SUA_SECRET':'SECRET'}&code=${($('mlCode').value||'TG-...').trim()}&redirect_uri=${encodeURIComponent(a.redirectUri||'https://sua-url')}"`}
   function blog(msg,reset){const el=$('bestLog');el.classList.remove('hide');el.textContent=(reset?'':el.textContent+'\n')+msg;el.scrollTop=el.scrollHeight}
   async function oauthToken(params){const a=getAuth();let r;
-    try{r=await fetch(ML_API+'/oauth/token',{method:'POST',headers:{'accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:a.appId||'',client_secret:a.secret||'',...params})})}
+    try{r=await safeFetch(ML_API+'/oauth/token',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:a.appId||'',client_secret:a.secret||'',...params})})}
     catch(e){throw new Error('O navegador bloqueou a chamada (CORS/sem internet). Use o comando curl indicado e cole o access token.')}
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token)throw new Error(j.message||j.error_description||j.error||('HTTP '+r.status));
     setAuth({...getAuth(),accessToken:j.access_token,refreshToken:j.refresh_token||a.refreshToken,expiresAt:Date.now()+(n(j.expires_in)||21600)*1000-60000});return j}
   async function refreshToken(){const a=getAuth();if(!a.refreshToken||!a.appId||!a.secret)throw new Error('Sem refresh token/App ID/Secret para renovar.');return oauthToken({grant_type:'refresh_token',refresh_token:a.refreshToken})}
-  async function mlGet(path,needToken,retried){let a=getAuth();
+  // ===== MODO SEGURO da API: somente leitura, ritmo limitado, pausa no erro 429 e cache =====
+  const SAFE={minGap:400,perMinute:25,perDay:250,retries:3,pauseMin:15,cacheMs:12*3600*1000,reSearchMs:20000};
+  const META_KEY='ccps_ml_api_meta_v1',apiCache=new Map();let apiChain=Promise.resolve(),lastCallAt=0,minuteLog=[];
+  const today=()=>new Date().toISOString().slice(0,10);
+  function apiMeta(){let m={};try{m=JSON.parse(localStorage.getItem(META_KEY)||'{}')||{}}catch(e){}if(m.day!==today()){m.day=today();m.count=0}return m}
+  function saveMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}renderSafe()}
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  function renderSafe(){const m=apiMeta(),el=$('safeMeter');if(!el)return;const paused=m.pausedUntil&&m.pausedUntil>Date.now();
+    el.innerHTML=`Consultas hoje: <strong>${m.count||0}/${SAFE.perDay}</strong>${paused?` · <span class="dangertext">pausado pelo ML até ${new Date(m.pausedUntil).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>`:' · ritmo normal'}`}
+  // Fila única: uma consulta por vez, com intervalo mínimo e limites por minuto/dia.
+  function safeFetch(url,opts){const run=apiChain.then(async()=>{
+      const m=apiMeta();if(m.pausedUntil&&m.pausedUntil>Date.now())throw new Error(`O Mercado Livre pediu para diminuir o ritmo. Consultas pausadas até ${new Date(m.pausedUntil).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`);
+      if((m.count||0)>=SAFE.perDay)throw new Error(`Limite de segurança de ${SAFE.perDay} consultas por dia atingido. Continua amanhã; use a lista colada enquanto isso.`);
+      minuteLog=minuteLog.filter(t=>Date.now()-t<60000);if(minuteLog.length>=SAFE.perMinute)await sleep(60000-(Date.now()-minuteLog[0])+50);
+      const gap=SAFE.minGap-(Date.now()-lastCallAt);if(gap>0)await sleep(gap);
+      lastCallAt=Date.now();minuteLog.push(lastCallAt);m.count=(m.count||0)+1;saveMeta(m);
+      return fetch(url,opts)});
+    apiChain=run.catch(()=>{});return run}
+  async function mlGet(path,needToken,retried){
+    // trava de leitura: somente GET em api.mercadolibre.com (o POST de token fica isolado em oauthToken)
+    const cached=apiCache.get(path);if(cached&&Date.now()-cached.at<SAFE.cacheMs)return cached.data;
+    let a=getAuth();
     if(a.accessToken&&a.expiresAt&&a.expiresAt<Date.now()&&a.refreshToken&&!retried){try{await refreshToken();a=getAuth()}catch(e){}}
     const headers={accept:'application/json'};if(a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now()))headers.Authorization='Bearer '+a.accessToken;
     else if(needToken)throw new Error('Esta consulta exige token da sua conta do Mercado Livre. Conecte a conta abaixo ou cole a lista da página “Mais vendidos”.');
-    let r;try{r=await fetch(ML_API+path,{headers})}catch(e){throw new Error('Sem acesso à API do Mercado Livre (sem internet ou bloqueio do navegador/rede).')}
+    let r;
+    for(let k=0;;k++){
+      try{r=await safeFetch(ML_API+path,{method:'GET',headers,credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){if(/pausad|Limite de segurança/.test(e.message))throw e;throw new Error('Sem acesso à API do Mercado Livre (sem internet ou bloqueio do navegador/rede).')}
+      if((r.status===429||r.status>=500)&&k<SAFE.retries){const ra=n(r.headers.get('retry-after'));await sleep(ra>0?Math.min(ra,60)*1000:(2000*2**k+Math.random()*1000));continue}
+      if(r.status===429){const m=apiMeta();m.pausedUntil=Date.now()+SAFE.pauseMin*60000;saveMeta(m);throw new Error(`O Mercado Livre pediu para diminuir o ritmo (erro 429). A ferramenta pausou as consultas por ${SAFE.pauseMin} minutos para proteger sua aplicação.`)}
+      break}
     if(r.status===401&&a.refreshToken&&!retried){await refreshToken();return mlGet(path,needToken,true)}
     if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.error||''}catch(e){}
       if(r.status===404&&/highlights/.test(path))throw new Error('Esta categoria não tem lista de mais vendidos. Escolha uma subcategoria mais específica (categoria “folha”).');
       throw new Error(`API respondeu ${r.status}${m?': '+m:''}`)}
-    return r.json()}
+    const data=await r.json();apiCache.set(path,{at:Date.now(),data});return data}
   async function detectCategory(){const q=String(B().term||S().name||'').trim();if(!q){notify('Digite o material ou palavra-chave.');$('bestTerm').focus();return}
     blog('Detectando categoria para “'+q+'”…',true);
     try{const list=await mlGet('/sites/MLB/domain_discovery/search?limit=6&q='+encodeURIComponent(q));
@@ -1173,7 +1210,8 @@
   async function chooseCategory(c){if(!c)return;Object.assign(B(),{categoryId:c.id,categoryName:c.name,categoryPath:''});fillBest();persist();renderBest();
     try{const cat=await mlGet('/categories/'+encodeURIComponent(c.id));B().categoryPath=(cat.path_from_root||[]).map(x=>x.name).join(' › ');if(cat.name)B().categoryName=cat.name;persist();fillBest();renderBest()}catch(e){}}
   async function fetchBest(){const id=String(B().categoryId||'').trim().toUpperCase();if(!/^MLB\d+$/.test(id)){notify('Informe ou detecte o ID da categoria (MLB…).');$('bestCatId').focus();return}
-    const btn=$('btnFetchBest');btn.disabled=true;blog(`Buscando mais vendidos de ${id}…`,true);
+    const btn=$('btnFetchBest');if(B().categoryId===B().lastFetchCat&&B().fetchedAt&&B().source.startsWith('API')&&Date.now()-new Date(B().fetchedAt).getTime()<SAFE.cacheMs&&!confirm('Esta categoria já foi buscada há pouco. Buscar de novo? (modo seguro: evite consultas repetidas)'))return;
+    btn.disabled=true;blog(`Buscando mais vendidos de ${id}…`,true);
     try{
       const h=await mlGet('/highlights/MLB/category/'+id,true);const content=(h.content||[]).slice(0,20);
       if(!content.length){blog('A API não retornou itens para esta categoria.');return}
@@ -1189,7 +1227,7 @@
         catch(e){it.title=it.title||it.id}}));
       for(const it of items){if(!it.url&&it.type==='ITEM')it.url=`https://produto.mercadolivre.com.br/${it.id.replace(/^MLB/,'MLB-')}`}
       const old=B().items||[];for(const it of items){const prev=old.find(o=>o.id&&o.id===it.id);if(prev)it.cost=prev.cost}
-      Object.assign(B(),{items,source:'API oficial do Mercado Livre',fetchedAt:new Date().toISOString()});persist();renderBest();blog('Pronto. Preços sem valor podem ser digitados na tabela.');notify('Mais vendidos carregados.');
+      Object.assign(B(),{items,source:'API oficial do Mercado Livre',fetchedAt:new Date().toISOString(),lastFetchCat:id});persist();renderBest();blog('Pronto. Preços sem valor podem ser digitados na tabela.');notify('Mais vendidos carregados.');
     }catch(e){blog('Erro: '+e.message)}finally{btn.disabled=false}}
   // Leitura da lista colada da página "Mais vendidos" (ou linhas título | preço | vendidos)
   function parseBestPaste(text){
@@ -1260,6 +1298,7 @@
   function bindBest(){
     document.querySelectorAll('[data-best]').forEach(el=>el.addEventListener('input',()=>{B()[el.dataset.best]=el.dataset.best==='categoryId'?el.value.trim().toUpperCase():el.value;persist();renderBestXray()}));
     document.querySelectorAll('[data-auth]').forEach(el=>el.addEventListener('change',()=>{const a=getAuth();a[el.dataset.auth]=el.value.trim();setAuth(a)}));
+    $('mlRemember').addEventListener('change',e=>{const a=getAuth();a.rememberSecret=e.target.checked;setAuth(a);notify(e.target.checked?'A Secret Key será lembrada neste navegador.':'A Secret Key será esquecida ao fechar o navegador.')});
     $('mlCode').addEventListener('input',renderAuth);
     $('btnDetectCat').addEventListener('click',detectCategory);$('btnFetchBest').addEventListener('click',fetchBest);
     $('catChoices').addEventListener('click',e=>{const c=e.target.closest('[data-catchoice]');if(c)chooseCategory(B().choices[+c.dataset.catchoice])});
@@ -1270,7 +1309,7 @@
     $('btnExchange').addEventListener('click',async()=>{const a=getAuth(),code=$('mlCode').value.trim().replace(/^.*code=/,'').replace(/&.*$/,'');if(!a.appId||!a.secret||!a.redirectUri||!code){notify('Preencha App ID, Secret, URL de redirecionamento e o code.');return}
       blog('Gerando token…',true);try{await oauthToken({grant_type:'authorization_code',code,redirect_uri:a.redirectUri});$('mlCode').value='';blog('Conta conectada.');notify('Conta do Mercado Livre conectada.')}catch(e){blog('Erro: '+e.message)}});
     $('btnRefresh').addEventListener('click',async()=>{blog('Renovando token…',true);try{await refreshToken();blog('Token renovado.')}catch(e){blog('Erro: '+e.message)}});
-    $('btnLogout').addEventListener('click',()=>{if(!confirm('Apagar token e credenciais do Mercado Livre deste navegador?'))return;try{localStorage.removeItem(AUTH_KEY)}catch(e){}renderAuth();notify('Credenciais removidas.')});
+    $('btnLogout').addEventListener('click',()=>{if(!confirm('Apagar token e credenciais do Mercado Livre deste navegador?'))return;try{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY+'_secret')}catch(e){}apiCache.clear();renderAuth();notify('Credenciais removidas.')});
     $('btnSaveToken').addEventListener('click',()=>{const t=$('mlToken').value.trim();if(!t){notify('Cole o access token.');return}setAuth({...getAuth(),accessToken:t,expiresAt:Date.now()+6*3600*1000-60000});$('mlToken').value='';notify('Token salvo neste navegador.')});
     $('btnParseBest').addEventListener('click',()=>{const items=parseBestPaste($('bestPaste').value);if(!items.length){notify('Não reconheci itens com preço no texto colado.');return}const old=B().items||[];for(const it of items){const prev=old.find(o=>o.title&&o.title===it.title);if(prev)it.cost=prev.cost}Object.assign(B(),{items:items.slice(0,50),source:'lista colada da página Mais vendidos',fetchedAt:new Date().toISOString()});$('bestPaste').value='';persist();renderBest();notify(`${items.length} item(ns) lido(s). Confira títulos e preços.`)});
     $('btnAddBest').addEventListener('click',()=>{const items=B().items;items.push({pos:items.length+1,id:'',type:'MANUAL',title:'',price:'',sold:'',full:false,url:'',cost:''});if(!B().source)B().source='manual';persist();renderBest();const t=$('bestRows').querySelectorAll('[data-bf="title"]');t[t.length-1]?.focus()});
@@ -1283,7 +1322,7 @@
       if(st){const i=+st.dataset.bstudy,it=B().items[i];const cur=S();if((cur.name||safe(cur.cost)||cur.competitors.length)&&!confirm('Criar um novo estudo a partir deste item? O rascunho atual será substituído (estudos salvos permanecem).'))return;
         state.study=normStudy({feeClassic:cur.feeClassic,feePremium:cur.feePremium,listingType:cur.listingType,logistics:cur.logistics,freightOver79:cur.freightOver79,freightUnder79:cur.freightUnder79,fixedFeeMode:cur.fixedFeeMode,fixedFeeManual:cur.fixedFeeManual,packaging:cur.packaging,adsPct:cur.adsPct,returnsPct:cur.returnsPct,unitsMonth:cur.unitsMonth,stockQty:cur.stockQty,
           name:it.title,cost:it.cost||0,category:[B().categoryName,B().categoryId].filter(Boolean).join(' · '),demand:(it.pos||99)<=5?'high':'medium',competitors:B().items.filter(x=>safe(x.price)>0).map(bestAsComp)});
-        fillStudy();persist();render();tab('study');scheduleAuto();notify('Estudo criado com os líderes da categoria como concorrentes.')}});
+        fillStudy();persist();render();tab('study');notify('Estudo criado com os líderes da categoria como concorrentes.')}});
     $('btnBestToComp').addEventListener('click',()=>{const list=B().items.filter(x=>safe(x.price)>0);if(!list.length){notify('Nenhum item com preço no ranking.');return}S().competitors.push(...list.map(bestAsComp));persist();renderComps();updateStudy();notify(`${list.length} concorrente(s) adicionados ao estudo atual.`)});
     $('btnBestCSV').addEventListener('click',()=>{const items=B().items||[];if(!items.length){notify('Ranking vazio.');return}const cols=['Posição','ID','Produto','Preço (R$)','Vendidos','Full','Seu custo (R$)','Líquido 2027 (R$)','Margem 2027 (%)','Link'];
       const rows=items.map(it=>{const e=bestEval(it);return[it.pos,it.id,it.title,safe(it.price),it.sold,it.full?'SIM':'NÃO',it.cost===''?'':safe(it.cost),e?e.a27.profit:'',e?e.a27.margin:'',it.url]});
@@ -1295,8 +1334,12 @@
   const httpsImg=u=>u?String(u).replace(/^http:/,'https:'):'';
   function hasToken(){const a=getAuth();return !!a.accessToken&&(!a.expiresAt||a.expiresAt>Date.now()||!!a.refreshToken)}
   async function tryGet(path,needToken){try{return{ok:true,data:await mlGet(path,needToken)}}catch(e){return{ok:false,error:e.message}}}
-  function scheduleAuto(){clearTimeout(autoTimer);if(state.autoSearch===false)return;const q=String(S().name||'').trim();if(q.length<4)return;if(S().auto&&S().auto.query===q)return;autoTimer=setTimeout(()=>runAuto(),1100)}
-  async function runAuto(force){const q=String(S().name||'').trim();if(q.length<3){notify('Digite o nome do material.');return}
+  function scheduleAuto(){return;/* modo seguro: sem pesquisa ao digitar */clearTimeout(autoTimer);const q=String(S().name||'').trim();if(q.length<4)return;if(S().auto&&S().auto.query===q)return;autoTimer=setTimeout(()=>runAuto(),1100)}
+  let lastAutoAt=0;
+  async function runAuto(force){const q=String(S().name||'').trim();if(q.length<3){notify('Digite o nome do material.');$('stName').focus();return}
+    const prev=S().auto;if(!force&&prev&&prev.query===q&&!(prev.needToken&&hasToken())&&prev.at&&Date.now()-new Date(prev.at).getTime()<SAFE.cacheMs&&(prev.listings?.length||prev.categoryId)){notify('Resultado recente reaproveitado (sem nova consulta). Use “Atualizar” para pesquisar de novo.');renderAuto();return}
+    if(autoBusy)return;if(Date.now()-lastAutoAt<SAFE.reSearchMs){notify(`Modo seguro: aguarde ${Math.ceil((SAFE.reSearchMs-(Date.now()-lastAutoAt))/1000)} s para pesquisar de novo.`);return}
+    lastAutoAt=Date.now();
     const seq=++autoSeq,studyRef=S();autoBusy=true;studyRef.auto={...(studyRef.auto||{}),query:q,status:'Pesquisando no Mercado Livre…',error:''};renderAuto();
     const out={query:q,at:new Date().toISOString(),categoryId:'',categoryName:'',categoryPath:'',fees:null,listings:[],source:'',error:'',needToken:false};
     const stale=()=>seq!==autoSeq||S()!==studyRef,bail=()=>{if(seq===autoSeq){autoBusy=false;renderAuto()}};
@@ -1305,19 +1348,19 @@
     if(dd.ok&&dd.data?.[0]){out.categoryId=dd.data[0].category_id;out.categoryName=dd.data[0].category_name;const c=await tryGet('/categories/'+out.categoryId);if(c.ok)out.categoryPath=(c.data.path_from_root||[]).map(x=>x.name).join(' › ')}
     else if(!dd.ok){out.error=dd.error;Object.assign(studyRef,{auto:{...out,status:''}});autoBusy=false;persist();renderAuto();return}
     // 2) anúncios do termo (busca do site; alternativa: catálogo de produtos)
-    let res=await tryGet('/sites/MLB/search?limit=40&q='+encodeURIComponent(q));if(stale())return bail();
+    let res=await tryGet('/sites/MLB/search?limit=20&q='+encodeURIComponent(q));if(stale())return bail();
     if(res.ok&&Array.isArray(res.data?.results)){out.source='Busca do Mercado Livre';
       out.listings=res.data.results.map(r=>({id:r.id,catalogId:r.catalog_product_id||'',title:r.title,price:r.price,original:r.original_price||null,url:r.permalink,thumb:httpsImg(r.thumbnail),type:LT[r.listing_type_id]||'classic',full:r.shipping?.logistic_type==='fulfillment',free:!!r.shipping?.free_shipping,sold:r.sold_quantity??'',sellerId:r.seller?.id||'',seller:r.seller?.nickname||'',official:r.official_store_name||'',use:true}))}
     else if(hasToken()){
-      const ps=await tryGet(`/products/search?status=active&site_id=MLB&limit=6&q=${encodeURIComponent(q)}`,true);if(stale())return bail();
+      const ps=await tryGet(`/products/search?status=active&site_id=MLB&limit=3&q=${encodeURIComponent(q)}`,true);if(stale())return bail();
       if(ps.ok&&Array.isArray(ps.data?.results)){out.source='Catálogo do Mercado Livre';
-        const lists=await Promise.all(ps.data.results.slice(0,6).map(async p=>{const r=await tryGet(`/products/${p.id}/items?limit=8`,true);return(r.ok?r.data.results||[]:[]).map(x=>({id:x.item_id,catalogId:p.id,title:p.name,price:x.price,original:x.original_price||null,url:`https://www.mercadolivre.com.br/p/${p.id}`,thumb:httpsImg(p.pictures?.[0]?.url),type:LT[x.listing_type_id]||'classic',full:x.shipping?.logistic_type==='fulfillment',free:!!x.shipping?.free_shipping,sold:'',sellerId:x.seller_id||'',seller:'',official:x.official_store_id?'Loja oficial':'',use:true}))}));
+        const lists=await Promise.all(ps.data.results.slice(0,3).map(async p=>{const r=await tryGet(`/products/${p.id}/items?limit=8`,true);return(r.ok?r.data.results||[]:[]).map(x=>({id:x.item_id,catalogId:p.id,title:p.name,price:x.price,original:x.original_price||null,url:`https://www.mercadolivre.com.br/p/${p.id}`,thumb:httpsImg(p.pictures?.[0]?.url),type:LT[x.listing_type_id]||'classic',full:x.shipping?.logistic_type==='fulfillment',free:!!x.shipping?.free_shipping,sold:'',sellerId:x.seller_id||'',seller:'',official:x.official_store_id?'Loja oficial':'',use:true}))}));
         out.listings=lists.flat()}
       else out.error=(res.error||'')+(ps.error?' · '+ps.error:'')}
     else{out.needToken=true;out.error=res.error||''}
     if(stale())return bail();
     // nomes dos vendedores (API pública de usuários)
-    const ids=[...new Set(out.listings.filter(l=>l.sellerId&&!l.seller).map(l=>l.sellerId))].slice(0,15);
+    const ids=[...new Set(out.listings.filter(l=>l.sellerId&&!l.seller).map(l=>l.sellerId))].slice(0,8);
     await Promise.all(ids.map(async id=>{const u=await tryGet('/users/'+id);if(u.ok)for(const l of out.listings)if(l.sellerId===id)l.seller=u.data.nickname||''}));
     // 3) mais vendidos da categoria (com token) para marcar posições
     if(out.categoryId&&hasToken()){const h=await tryGet('/highlights/MLB/category/'+out.categoryId,true);if(h.ok){const pos={};for(const c of h.data.content||[])pos[c.id]=c.position;for(const l of out.listings){l.rank=pos[l.id]||pos[l.catalogId]||null}}}
@@ -1336,8 +1379,8 @@
   function sellerGroups(list){const g={};for(const l of list){const k=l.seller||l.official||(l.sellerId?('ID '+l.sellerId):'Vendedor não identificado');const x=g[k]||(g[k]={name:k,count:0,min:Infinity,max:0,full:0,official:l.official||'',rank:null,prem:0});x.count++;x.min=Math.min(x.min,safe(l.price));x.max=Math.max(x.max,safe(l.price));if(l.full)x.full++;if(l.type==='premium')x.prem++;if(l.rank&&(!x.rank||l.rank<x.rank))x.rank=l.rank;if(l.official)x.official=l.official}
     return Object.values(g).sort((a,b)=>(a.rank||99)-(b.rank||99)||b.count-a.count||a.min-b.min)}
   function renderAuto(){const el=$('autoPanel');if(!el)return;const s=S(),a=s.auto,on=state.autoSearch!==false;
-    const head=`<div class="autohead"><div class="autostatus">${autoBusy?'<span class="spin"></span>':''}${esc(a?.status||(a?.listings?.length?`Encontrado no Mercado Livre · ${a.listings.length} anúncios · ${a.source}`:a?.categoryId?'Categoria e tarifa encontradas':'Pesquisa automática no Mercado Livre'))}</div><div class="inputgroup"><label class="inline-check tiny"><input type="checkbox" id="autoToggle" ${on?'checked':''}> automática</label><button type="button" class="button soft small" id="btnAutoNow">⟳ Pesquisar agora</button></div></div>`;
-    if(!a||(!a.categoryId&&!a.listings?.length&&!a.error)){el.innerHTML=`<div class="autopanel">${head}<div class="tiny" style="margin-top:6px">Digite o nome do material: a ferramenta encontra a categoria, a tarifa oficial do anúncio, os anúncios à venda, os preços praticados e os vendedores concorrentes. Precisa de internet.</div></div>`;return}
+    const head=`<div class="autohead"><div class="autostatus">${autoBusy?'<span class="spin"></span>':''}${esc(a?.status||(a?.listings?.length?`Encontrado no Mercado Livre · ${a.listings.length} anúncios · ${a.source}`:a?.categoryId?'Categoria e tarifa encontradas':'Pesquisa automática no Mercado Livre'))}</div><div class="inputgroup"><span class="lbadge full" title="Consultas só ao clicar, com ritmo limitado e somente leitura">🛡 modo seguro</span><button type="button" class="button small" id="btnAutoNow">⌕ Pesquisar no ML</button>${a?.at?'<button type="button" class="button alt small" id="btnAutoRefresh">⟳ Atualizar</button>':''}</div></div>`;
+    if(!a||(!a.categoryId&&!a.listings?.length&&!a.error)){el.innerHTML=`<div class="autopanel">${head}<div class="tiny" style="margin-top:6px">Digite o nome do material e clique em <strong>Pesquisar no ML</strong> (ou Enter): a ferramenta encontra a categoria, a tarifa oficial do anúncio, os anúncios à venda, os preços praticados e os vendedores concorrentes. Modo seguro: uma pesquisa por clique, consultas espaçadas e somente leitura.</div></div>`;return}
     const list=a.listings||[],prices=list.filter(l=>l.use!==false).map(l=>safe(l.price)).filter(v=>v>0).sort((x,y)=>x-y),med=quantile(prices,.5),an=lastStudy;
     const leader=[...list].filter(l=>l.rank).sort((x,y)=>x.rank-y.rank)[0];
     let h=`<div class="autopanel">${head}`;
@@ -1358,13 +1401,14 @@
   }
   function bindAuto(){
     $('autoPanel').addEventListener('click',e=>{const t=e.target;
-      if(t.closest('#btnAutoNow')){S().auto=null;runAuto(true);return}
+      if(t.closest('#btnAutoNow')){runAuto(false);return}
+      if(t.closest('#btnAutoRefresh')){runAuto(true);return}
       if(t.closest('#btnAutoMore')){autoShowAll=!autoShowAll;renderAuto();return}
       if(t.closest('#btnGoConnect')){tab('best');const d=document.querySelector('#pane-best details');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),300)}return}
       const ml=t.closest('[data-mllink]');if(ml){const name=String(S().name||'').trim();if(name)window.open('https://lista.mercadolivre.com.br/'+slugML(name),'_blank','noopener,noreferrer')}});
-    $('autoPanel').addEventListener('change',e=>{if(e.target.id==='autoToggle'){state.autoSearch=e.target.checked;persist();if(e.target.checked)scheduleAuto();return}
+    $('autoPanel').addEventListener('change',e=>{
       const i=e.target.dataset.luse;if(i==null)return;const l=S().auto?.listings?.[+i];if(!l)return;l.use=e.target.checked;syncAutoComps();persist();renderComps();updateStudy()});
-    $('stName').addEventListener('input',scheduleAuto);
+    $('stName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runAuto(false)}});
   }
   selectUFs();fillFields();fillStudy();bindStudy();fillBest();bindBest();bindAuto();
   document.getElementById('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(btn)tab(btn.dataset.tab)});
