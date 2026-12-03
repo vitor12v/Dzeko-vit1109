@@ -207,6 +207,35 @@
 .lcard .lfoot input{accent-color:var(--brand)}
 .sellers td{padding:7px 9px}
 @media(max-width:780px){.autosum{grid-template-columns:1fr 1fr}.lcards{grid-template-columns:repeat(2,minmax(0,1fr))}.lcard img,.lcard .ph{height:90px}}
+/* ===== Layout limpo ===== */
+.sidetip{display:none!important}
+details.adv{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fbfcfe}
+details.adv > summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:12px;font-weight:800;color:#4d5e78;display:flex;align-items:center;gap:8px}
+details.adv > summary::-webkit-details-marker{display:none}
+details.adv > summary:before{content:"›";display:inline-block;font-size:16px;line-height:1;transition:transform .15s;color:#8a99ae}
+details.adv[open] > summary:before{transform:rotate(90deg)}
+details.adv > .advbody{padding:2px 14px 14px}
+details.infonote{margin:12px 0}
+details.infonote > summary{cursor:pointer;list-style:none;font-size:11px;font-weight:800;color:#8391a6;display:inline-flex;gap:6px;align-items:center}
+details.infonote > summary::-webkit-details-marker{display:none}
+details.infonote[open] > summary{margin-bottom:8px}
+details.infonote .sectionnote,details.infonote .banner,details.infonote .fcp-note,details.infonote .simple-simple-note{margin:6px 0}
+.study-hero,.best-hero{padding:20px 26px;border-radius:18px}
+.study-hero h2,.best-hero h2{font-size:clamp(21px,2.4vw,28px);margin:6px 0 4px}
+.study-hero p,.best-hero p{font-size:13px}
+.steps{display:none}
+.insights li.more{background:none;border:0;padding:0}
+.insights li.more summary{cursor:pointer;font-size:11px;font-weight:800;color:#5b6f8b;list-style:none}
+.insights li.more summary::-webkit-details-marker{display:none}
+.insights li.more .insights{margin-top:8px}
+.safeline{font-size:11px;color:#3f6b52;background:#eefaf3;border:1px solid #cdebd9;border-radius:9px;padding:7px 10px;margin-top:10px;display:inline-block}
+.card{padding:20px}
+.wizstep{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #edf1f6}
+.wizstep:last-of-type{border-bottom:0}
+.wiznum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#265cdb;color:#fff;display:grid;place-items:center;font-weight:900;font-size:12px}
+.wizstep > div:last-child{min-width:0;flex:1}
+.wizinput{width:100%;min-height:40px;border:1px solid #d8e2ef;border-radius:10px;padding:8px 11px;background:#fafcff;font:inherit;font-size:13px}
+.mlstatus{gap:7px}.mlstatus i{width:8px;height:8px;border-radius:50%;background:#cb4758;display:inline-block}.mlstatus.ok i{background:#0f9468}
 </style>
 </head>
 <body>
@@ -229,12 +258,11 @@
 <main class="main">
   <header class="topbar">
     <div><div class="eyebrow">Ferramenta de precificação</div><h1>Seu controle de margem</h1></div>
-    <div class="top-actions"><button class="button alt" id="btnCopy">⧉ Copiar resumo</button><button class="button" id="btnSave">＋ Salvar simulação</button></div>
+    <div class="top-actions"><button class="button alt mlstatus" id="btnMLStatus" type="button"><i></i><span>Conectar Mercado Livre</span></button><button class="button alt" id="btnCopy">⧉ Copiar resumo</button><button class="button" id="btnSave">＋ Salvar simulação</button></div>
   </header>
 
   <section id="pane-home" class="pane active">
     <div class="pagehead"><div><h2>Visão geral</h2><p>Quanto sobra líquido por venda, já com comissões e tributos: compare 2026 e 2027.</p></div><span class="pill">● Cálculo local</span></div>
-    <div class="banner"><strong>Meta: margem líquida de <span class="tgtv">22%</span>.</strong> Os resultados de <strong>2026 e 2027 já descontam os tributos simulados</strong>, inclusive IRPJ/CSLL provisionados, ICMS, DIFAL e FCP quando cabíveis. A média inicial usa igualmente as 27 UFs; você pode escolher um destino ou ponderar pelas vendas. A margem operacional continua separada para conferência.</div>
     <div class="grid split">
       <div class="card"><div class="cardhead"><h3>Dados do produto</h3><small>Valores em R$</small></div>
         <div class="formgrid">
@@ -243,21 +271,23 @@
           <div class="field"><label for="purchase">Custo de compra</label><div class="prefix" data-prefix="R$"><input data-key="purchase" type="number" min="0" step="0.01" id="purchase"></div></div>
           <div class="field"><label for="freight">Frete Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="freight" type="number" min="0" step="0.01" id="freight"></div></div>
           <div class="field"><label for="tariff">Tarifa Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="tariff" type="number" min="0" step="0.01" id="tariff"></div></div>
+          <div class="field"><label for="tariffPct">Tarifa ML em % do preço <span class="hint">0 = usar R$ acima</span></label><div class="suffix"><input data-key="tariffPct" type="number" min="0" max="60" step="0.01" id="tariffPct"></div></div>
+          <div class="field"><label for="targetMargin">Meta de margem líquida</label><div class="suffix"><input data-key="targetMargin" type="number" min="0" max="90" step="0.5" id="targetMargin"></div></div>
+          <div class="field"><label for="unitsMonth">Vendas por mês <span class="hint">unidades</span></label><input data-key="unitsMonth" type="number" min="0" step="1" id="unitsMonth" inputmode="numeric"></div>
+        </div>
+        <div class="tiny" id="tariffModeNote" style="margin-top:8px"></div>
+        <details class="adv"><summary>Ajustes avançados · outros custos, comissão e custo fixo ML</summary><div class="advbody"><div class="formgrid">
           <div class="field"><label for="otherCosts">Outros custos por venda</label><div class="prefix" data-prefix="R$"><input data-key="otherCosts" type="number" min="0" step="0.01" id="otherCosts"></div></div>
           <div class="field"><label for="packaging">Embalagem e insumos</label><div class="prefix" data-prefix="R$"><input data-key="packaging" id="packaging" type="number" min="0" step="0.01"></div></div>
           <div class="field"><label for="ads">Publicidade / Ads (R$ por venda)</label><div class="prefix" data-prefix="R$"><input data-key="ads" id="ads" type="number" min="0" step="0.01"></div></div>
           <div class="field"><label for="returnProvision">Provisão de devoluções</label><div class="prefix" data-prefix="R$"><input data-key="returnProvision" id="returnProvision" type="number" min="0" step="0.01"></div></div>
           <div class="field"><label for="financialCosts">Despesas financeiras</label><div class="prefix" data-prefix="R$"><input data-key="financialCosts" id="financialCosts" type="number" min="0" step="0.01"></div></div>
           <div class="field"><label for="commissionPct">Comissão sobre venda <span class="hint">aba Comissões</span></label><div class="suffix"><input data-key="commissionPct" type="number" min="0" max="100" step="0.01" id="commissionPct"></div></div>
-          <div class="field"><label for="tariffPct">Tarifa ML em % do preço <span class="hint">0 = usar R$ acima</span></label><div class="suffix"><input data-key="tariffPct" type="number" min="0" max="60" step="0.01" id="tariffPct"></div></div>
           <div class="field"><label for="tariffFixed">Custo fixo ML por unidade <span class="hint">com tarifa em %</span></label><div class="prefix" data-prefix="R$"><input data-key="tariffFixed" type="number" min="0" step="0.01" id="tariffFixed"></div></div>
-          <div class="field"><label for="targetMargin">Meta de margem líquida</label><div class="suffix"><input data-key="targetMargin" type="number" min="0" max="90" step="0.5" id="targetMargin"></div></div>
-          <div class="field"><label for="unitsMonth">Vendas por mês <span class="hint">unidades</span></label><input data-key="unitsMonth" type="number" min="0" step="1" id="unitsMonth" inputmode="numeric"></div>
-        </div>
-        <div class="tiny" id="tariffModeNote" style="margin-top:8px"></div>
+</div></div></details>
         <div class="divider"></div>
         <div class="inputgroup"><button class="button soft" id="btnCompetitors">⌕ Pesquisar concorrentes no ML</button><button class="button alt" id="btnClear">↺ Limpar valores</button></div>
-        <div class="sectionnote">A busca de concorrentes abre o Mercado Livre em outra aba e precisa de internet. Nenhum dado é enviado automaticamente.</div>
+        
       </div>
       <div class="card"><div class="cardhead"><h3>Lucro final por venda, após impostos</h3><span id="homeStatus" class="status yellow">Meta 22%</span></div>
         <div class="avg-setup">
@@ -269,11 +299,14 @@
           <div class="tiny" id="homeAvgExplanation">Média não ponderada: cada UF conta 1/27.</div>
         </div>
         <div class="years" aria-label="Lucro líquido comparativo 2026 e 2027">
-          <div class="year-card"><div class="year-head">2026 · regime atual</div><div class="year-net mono" id="homeNet2026">R$ 0,00</div><div class="year-sub">Lucro após todos os tributos simulados</div><div class="margin-mini mono" id="homeMargin2026">0,00%</div><span id="homeStatus2026" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2026">R$ 0,00</strong></div></div>
-          <div class="year-card future"><div class="year-head">2027 · reforma tributária</div><div class="year-net mono" id="homeNet2027">R$ 0,00</div><div class="year-sub">Lucro após todos os tributos simulados</div><div class="margin-mini mono" id="homeMargin2027">0,00%</div><span id="homeStatus2027" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2027">R$ 0,00</strong></div></div>
+          <div class="year-card"><div class="year-head">2026 · regime atual</div><div class="year-net mono" id="homeNet2026">R$ 0,00</div><div class="margin-mini mono" id="homeMargin2026">0,00%</div><span id="homeStatus2026" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2026">R$ 0,00</strong></div></div>
+          <div class="year-card future"><div class="year-head">2027 · reforma tributária</div><div class="year-net mono" id="homeNet2027">R$ 0,00</div><div class="margin-mini mono" id="homeMargin2027">0,00%</div><span id="homeStatus2027" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2027">R$ 0,00</strong></div></div>
         </div>
         <div class="compare-delta"><span>Variação do lucro em 2027 vs. 2026</span><strong id="homeDifference">R$ 0,00</strong></div>
-        <div class="summaryrows">
+        <div class="sectionlabel" style="margin-top:0">Preço ideal (já com tributos)</div>
+        <div class="callouts c3"><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2026</strong><div class="cbig" id="solve2026">—</div><div id="solve2026sub">Considera impostos e média de destinos</div></div><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2027</strong><div class="cbig" id="solve2027">—</div><div id="solve2027sub">Considera CBS/IBS projetados</div></div><div class="callout"><strong>Preço mínimo sem prejuízo</strong><div class="cbig" id="solveBreak">—</div><div>Lucro líquido zero em 2027</div></div></div>
+        <div style="margin-top:10px"><button type="button" class="button soft small" id="btnApplySolve">Usar preço p/ meta 2027</button></div>
+        <details class="adv"><summary>Composição do resultado e indicadores operacionais</summary><div class="advbody">        <div class="summaryrows">
           <div class="summaryrow"><span>Receita de venda</span><strong id="homeSale">R$ 0,00</strong></div>
           <div class="summaryrow"><span>Compra</span><strong id="homePurchase">R$ 0,00</strong></div>
           <div class="summaryrow"><span>Frete + tarifa ML</span><strong id="homeML">R$ 0,00</strong></div>
@@ -284,20 +317,10 @@
         </div>
         <div class="sectionlabel">Distribuição operacional da receita</div><div class="bar-track" id="costBar"></div>
         <div class="legend"><span><i style="background:#3b69de"></i>Compra</span><span><i style="background:#36b1ba"></i>Frete + tarifa</span><span><i style="background:#f2b958"></i>Outros</span><span><i style="background:#25a476"></i>Resultado antes dos impostos</span></div>
-        <div class="divider"></div>
-        <div class="sectionlabel" style="margin-top:0">Preço ideal calculado (com todos os tributos)</div>
-        <div class="callouts c3"><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2026</strong><div class="cbig" id="solve2026">—</div><div id="solve2026sub">Considera impostos e média de destinos</div></div><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2027</strong><div class="cbig" id="solve2027">—</div><div id="solve2027sub">Considera CBS/IBS projetados</div></div><div class="callout"><strong>Preço mínimo sem prejuízo</strong><div class="cbig" id="solveBreak">—</div><div>Lucro líquido zero em 2027</div></div></div>
         <div class="callouts" style="margin-top:12px"><div class="callout"><strong>Ponto de equilíbrio operacional*</strong><div id="breakEven">R$ 0,00</div></div><div class="callout"><strong>Preço para margem operacional de <span class="tgtv">22%</span>*</strong><div id="targetPrice">R$ 0,00</div></div></div>
-        <div class="tiny" style="margin-top:11px">* Indicadores operacionais ignoram comissão e tributos. Os preços ideais acima já resolvem a conta completa (tarifa em %, impostos, DIFAL/FCP e IRPJ/CSLL) pelo mesmo motor da Tributação. <button type="button" class="button soft small" id="btnApplySolve" style="margin-left:4px">Usar preço p/ meta 2027</button></div>
-        <div class="sectionnote" id="homeTaxCaveat">Simulação gerencial. ICMS/FCP, NCM e créditos devem ser validados com a contabilidade antes de anunciar.</div>
+        <div class="tiny" style="margin-top:11px">* Indicadores operacionais ignoram comissão e tributos. Os preços ideais acima já resolvem a conta completa (tarifa em %, impostos, DIFAL/FCP e IRPJ/CSLL) pelo mesmo motor da Tributação.</div>
+</div></details>        <div class="sectionnote" id="homeTaxCaveat">Simulação gerencial. ICMS/FCP, NCM e créditos devem ser validados com a contabilidade antes de anunciar.</div>
       </div>
-    </div>
-    <div class="sectionlabel">Resumo rápido</div>
-    <div class="grid g4">
-      <div class="kpi"><div class="klabel">Custos Mercado Livre</div><div class="kval mono" id="kpiML">R$ 0,00</div><div class="ksub">Frete + tarifa</div></div>
-      <div class="kpi"><div class="klabel">Comissão informada</div><div class="kval mono" id="kpiCommission">R$ 0,00</div><div class="ksub">A comissão também reduz ambos os líquidos</div></div>
-      <div class="kpi"><div class="klabel">Margem líquida 2026</div><div class="kval mono" id="kpiMargin2026">0,00%</div><div class="ksub">Impostos e comissão descontados</div></div>
-      <div class="kpi strong"><div class="klabel">Margem líquida 2027</div><div class="kval mono" id="kpiMargin2027">0,00%</div><div class="ksub" id="kpiNetLabel">Tributação projetada 2027</div></div>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <div class="card"><div class="cardhead"><h3>Projeção mensal deste produto</h3><small id="monthUnitsLabel">0 un./mês</small></div>
@@ -309,9 +332,9 @@
         </div>
         <div class="sectionnote" id="monthNote">Informe “Vendas por mês” nos dados do produto.</div>
       </div>
-      <div class="card"><div class="cardhead"><h3>Sensibilidade de preço</h3><small>E se eu mudar o preço?</small></div>
+      <div class="card"><div class="cardhead"><h3>E se eu mudar o preço?</h3><small>−15% a +15%</small></div>
         <div class="tablewrap"><table class="table sens" aria-label="Sensibilidade do lucro ao preço"><thead><tr><th>Variação</th><th class="num">Preço</th><th class="num">Líquido 2026</th><th class="num">Margem 2026</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th></tr></thead><tbody id="sensRows"></tbody></table></div>
-        <p class="tiny">Com tarifa ML em %, a tarifa acompanha o preço; em R$, permanece fixa. Frete e custos fixos não mudam.</p>
+        
       </div>
     </div>
   </section>
@@ -322,7 +345,7 @@
       <div class="simple-hero-content">
         <div class="simple-overline">CCPS • Calculadora expressa</div>
         <h2>Seus números.<br>Seu lucro. Sem complicação.</h2>
-        <p>Altere só quatro valores. O lucro líquido e a margem de 2026 e 2027 aparecem na hora, com impostos e demais encargos já configurados.</p>
+        <p>Quatro valores. Lucro e margem de 2026 e 2027 na hora.</p>
       </div>
       <div class="simple-hero-mark" aria-hidden="true">C+</div>
     </div>
@@ -380,7 +403,7 @@
     <div class="best-hero">
       <div class="simple-overline">CCPS • Radar de categoria</div>
       <h2>O que mais vende na categoria</h2>
-      <p>Descubra a categoria do material, traga os até 20 mais vendidos do Mercado Livre (pela API com sua conta ou colando a lista da página “Mais vendidos”) e veja preço, faixa dominante, palavras dos títulos e quanto sobraria para você em cada item.</p>
+      <p>Os 20 líderes da categoria, com preço e quanto sobraria para você.</p>
       <div class="steps"><span>1 · Categoria</span><span>2 · Trazer os mais vendidos</span><span>3 · Seu custo em cada item</span><span>4 · Estudar o melhor</span></div>
     </div>
     <div class="grid split" style="margin-top:16px">
@@ -397,42 +420,38 @@
       </div>
       <div class="card"><div class="cardhead"><h3>2 · Trazer os mais vendidos</h3><span class="authstatus" id="authStatus"><i></i>Sem conexão com a conta</span></div>
         <div class="btnrow" style="margin-top:0"><button type="button" class="button" id="btnFetchBest">★ Buscar os 20 mais vendidos (API)</button></div>
-        <div class="fixed-regime" style="margin-top:12px">🛡 <strong>Modo seguro ativo:</strong> somente leitura, uma consulta por vez (intervalo mínimo de 0,4 s), até 25 por minuto e 250 por dia, pausa automática de 15 min se o ML pedir (erro 429) e resultados recentes reaproveitados. <span id="safeMeter"></span></div>
+        <div class="safeline" title="Somente leitura · 1 consulta por vez (0,4 s) · até 25/min e 250/dia · pausa de 15 min se o ML pedir · resultados recentes reaproveitados">🛡 Modo seguro · <span id="safeMeter"></span></div>
         <div class="apilog hide" id="bestLog"></div>
-        <details style="margin-top:14px"><summary class="smalltext" style="cursor:pointer;font-weight:800">Conectar minha conta do Mercado Livre (token de acesso)</summary>
-          <div class="fixed-regime" style="margin-top:10px"><strong>🛡 Checklist de segurança antes de conectar</strong>
-            <ol class="oauthsteps" style="margin-top:4px">
-              <li><strong>Crie a aplicação com uma conta do ML separada</strong>, sem vendas (a busca e os mais vendidos não precisam da sua conta de vendedor). Assim sua loja fica isolada da aplicação.</li>
-              <li><strong>Nome da aplicação sem “Mercado”, “Livre”, “Pago”, “Envios”</strong> (ex.: “CCPS Precificação”).</li>
-              <li><strong>Permissões: marque apenas leitura (read) e acesso offline (offline_access)</strong>. Não marque escrita: a ferramenta só consulta.</li>
-              <li>Nunca compartilhe a Secret Key nem o token. Para revogar o acesso, use “Desconectar” aqui e remova a autorização na conta do ML.</li>
-            </ol></div>
-          <ol class="oauthsteps">
-            <li>Crie uma aplicação gratuita no <a href="https://developers.mercadolivre.com.br/devcenter" target="_blank" rel="noopener noreferrer">DevCenter do Mercado Livre ↗</a> e anote o <strong>App ID</strong>, a <strong>Secret Key</strong> e a <strong>URL de redirecionamento</strong> cadastrada.</li>
-            <li>Preencha abaixo e clique em “Autorizar”. Depois de aceitar, copie o valor <span class="codechip">code=TG-…</span> do endereço da página de retorno.</li>
-            <li>Cole o code e clique em “Gerar token”. O token dura ~6 h e é renovado sozinho com o refresh token.</li>
-          </ol>
-          <div class="formgrid" style="margin-top:10px">
-            <div class="field"><label for="mlAppId">App ID</label><input id="mlAppId" data-auth="appId" autocomplete="off"></div>
-            <div class="field"><label for="mlSecret">Secret Key <span class="hint">não fica salva</span></label><input id="mlSecret" data-auth="secret" type="password" autocomplete="off"></div>
-            <label class="checkline span2" style="grid-column:1/-1;padding:0"><input type="checkbox" id="mlRemember"><span>Lembrar a Secret Key neste navegador (desmarcado = esquecida ao fechar o navegador; o token continua renovável enquanto ele estiver aberto).</span></label>
-            <div class="field span2"><label for="mlRedirect">URL de redirecionamento (igual à da aplicação)</label><input id="mlRedirect" data-auth="redirectUri" placeholder="https://…"></div>
-            <div class="field span2"><label for="mlCode">Code de autorização</label><input id="mlCode" placeholder="TG-…" autocomplete="off"></div>
-          </div>
-          <div class="btnrow"><button type="button" class="button soft small" id="btnAuthorize">1 · Autorizar no ML ↗</button><button type="button" class="button soft small" id="btnExchange">2 · Gerar token</button><button type="button" class="button alt small" id="btnRefresh">Renovar token</button><button type="button" class="button danger small" id="btnLogout">Desconectar</button></div>
-          <div class="field" style="margin-top:12px"><label for="mlToken">Ou cole um access token pronto</label><input id="mlToken" type="password" placeholder="APP_USR-…" autocomplete="off"></div>
-          <div class="btnrow" style="margin-top:8px"><button type="button" class="button alt small" id="btnSaveToken">Salvar token</button></div>
-          <details style="margin-top:10px"><summary class="tiny" style="cursor:pointer">Se o navegador bloquear a geração do token (CORS)</summary><p class="tiny">Rode este comando no terminal e cole o <span class="codechip">access_token</span> retornado no campo acima:</p><textarea class="cmdbox" id="curlCmd" readonly></textarea></details>
-          <p class="tiny">As credenciais ficam somente neste navegador (fora do backup) e só são enviadas para api.mercadolibre.com.</p>
-        </details>
-        <div class="divider"></div>
-        <div class="field"><label for="bestPaste">Sem token? Cole a lista da página “Mais vendidos”</label><textarea class="pastebox" id="bestPaste" placeholder="Selecione os produtos na página de Mais vendidos do ML (Ctrl+A, Ctrl+C) e cole aqui.&#10;Também aceita uma linha por item: título | preço | vendidos"></textarea></div>
+        <details class="adv" id="connectBox"><summary>Conectar minha conta do Mercado Livre · 3 passos</summary><div class="advbody">
+          <div class="wizstep"><div class="wiznum">1</div><div><strong>Crie uma aplicação gratuita (só uma vez)</strong>
+            <div class="tiny">Use uma <strong>conta do ML separada</strong> da sua loja · nome sem “Mercado/Livre” (ex.: CCPS Precificação) · permissões: só <strong>read</strong> e <strong>offline_access</strong> · em “URL de redirecionamento” cole o endereço abaixo.</div>
+            <div class="inputgroup" style="margin-top:8px;flex-wrap:nowrap"><input id="mlRedirect" data-auth="redirectUri" class="wizinput" placeholder="https://www.google.com.br/"><button type="button" class="button alt small" id="btnCopyRedirect">Copiar</button><a class="button soft small" href="https://developers.mercadolivre.com.br/devcenter" target="_blank" rel="noopener noreferrer">Abrir DevCenter ↗</a></div></div></div>
+          <div class="wizstep"><div class="wiznum">2</div><div><strong>Informe os dados da aplicação e autorize</strong>
+            <div class="formgrid" style="margin-top:8px">
+              <div class="field"><label for="mlAppId">App ID</label><input id="mlAppId" data-auth="appId" autocomplete="off" inputmode="numeric"></div>
+              <div class="field"><label for="mlSecret">Secret Key <span class="hint">não fica salva</span></label><input id="mlSecret" data-auth="secret" type="password" autocomplete="off"></div>
+            </div>
+            <label class="checkline" style="padding:6px 0 0"><input type="checkbox" id="mlRemember"><span>Lembrar a Secret Key neste navegador</span></label>
+            <button type="button" class="button" id="btnAuthorize" style="margin-top:8px">Conectar com Mercado Livre ↗</button></div></div>
+          <div class="wizstep"><div class="wiznum">3</div><div><strong>Cole aqui o endereço da página que abriu depois de autorizar</strong>
+            <div class="tiny">Ela começa com o endereço do passo 1 e contém <span class="codechip">code=TG-…</span>. A conexão é feita sozinha.</div>
+            <input id="mlCode" class="wizinput" style="margin-top:8px" placeholder="https://www.google.com.br/?code=TG-…" autocomplete="off">
+            <div class="btnrow" style="margin-top:8px"><button type="button" class="button soft small" id="btnExchange">Conectar</button><button type="button" class="button alt small" id="btnRefresh">Renovar token</button><button type="button" class="button danger small" id="btnLogout">Desconectar</button></div></div></div>
+          <details class="infonote"><summary>Outras opções (token pronto ou bloqueio do navegador)</summary>
+            <div class="field"><label for="mlToken">Colar um access token pronto</label><input id="mlToken" type="password" placeholder="APP_USR-…" autocomplete="off"></div>
+            <div class="btnrow" style="margin-top:8px"><button type="button" class="button alt small" id="btnSaveToken">Salvar token</button></div>
+            <p class="tiny">Se o navegador bloquear a conexão (CORS), rode no terminal e cole o <span class="codechip">access_token</span> acima:</p><textarea class="cmdbox" id="curlCmd" readonly></textarea>
+            <p class="tiny">Credenciais ficam só neste navegador (fora do backup) e só vão para api.mercadolibre.com.</p>
+          </details>
+        </div></details>
+        <details class="adv"><summary>Sem token? Colar a lista ou adicionar à mão</summary><div class="advbody">        <div class="field"><label for="bestPaste">Copie a página “Mais vendidos” do ML (Ctrl+A, Ctrl+C) e cole</label><textarea class="pastebox" id="bestPaste" placeholder="Selecione os produtos na página de Mais vendidos do ML (Ctrl+A, Ctrl+C) e cole aqui.&#10;Também aceita uma linha por item: título | preço | vendidos"></textarea></div>
         <div class="btnrow" style="margin-top:8px"><button type="button" class="button soft small" id="btnParseBest">Ler lista colada</button><button type="button" class="button alt small" id="btnAddBest">＋ Item manual</button><button type="button" class="button danger small" id="btnClearBest">Limpar ranking</button></div>
+</div></details>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>3 · Ranking da categoria</h3><div class="smalltext" id="bestSource">Nenhum item carregado.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnBestCSV">↓ Exportar CSV</button><button type="button" class="button soft small" id="btnBestToComp">Todos como concorrentes do estudo</button></div></div>
-      <p class="tiny" style="margin-top:-6px">Digite <strong>seu custo</strong> de compra em cada item que você conseguiria fornecer: o líquido usa as tarifas, a logística e os percentuais do estudo atual, mais os tributos e a média de destinos configurados.</p>
+      <p class="tiny" style="margin-top:-6px">Digite <strong>seu custo</strong> nos itens que você consegue fornecer.</p>
       <div class="tablewrap"><table class="table best-table" aria-label="Mais vendidos da categoria"><thead><tr><th>Pos.</th><th>Produto</th><th class="num">Preço (R$)</th><th class="num">Vendidos</th><th>Full</th><th class="num">Seu custo (R$)</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th></th></tr></thead><tbody id="bestRows"></tbody></table></div>
     </div>
 
@@ -448,7 +467,7 @@
     <div class="study-hero">
       <div class="simple-overline">CCPS • Estudo de material</div>
       <h2>Vale a pena vender este material<br>no Mercado Livre?</h2>
-      <p>Informe o custo do fornecedor, as tarifas do anúncio e os concorrentes que você encontrou. O estudo calcula preço mínimo, preço para a meta, lucro líquido 2026/2027 com todos os tributos e dá uma nota de viabilidade.</p>
+      <p>Digite o material, pesquise no ML e informe seu custo.</p>
       <div class="steps"><span>1 · Produto e custos</span><span>2 · Concorrentes</span><span>3 · Nota e preço</span><span>4 · Salvar e comparar</span></div>
     </div>
     <div class="study-layout">
@@ -457,31 +476,34 @@
           <div class="formgrid">
             <div class="field span2"><label for="stName">Material / produto <span class="hint">digite e clique em Pesquisar no ML</span></label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável" autocomplete="off"></div>
             <div id="autoPanel" style="grid-column:1/-1;min-width:0"></div>
-            <div class="field"><label for="stCategory">Categoria no ML</label><input id="stCategory" data-study="category" placeholder="Ex.: Construção › Hidráulica"></div>
-            <div class="field"><label for="stSupplier">Fornecedor</label><input id="stSupplier" data-study="supplier" placeholder="Opcional"></div>
             <div class="field"><label for="stCost">Custo de compra por unidade</label><div class="prefix" data-prefix="R$"><input id="stCost" data-study="cost" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
             <div class="field"><label for="stPlanned">Seu preço planejado <span class="hint">0 = usar sugerido</span></label><div class="prefix" data-prefix="R$"><input id="stPlanned" data-study="plannedPrice" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
             <div class="field"><label for="stListing">Tipo de anúncio</label><select id="stListing" data-study="listingType"><option value="classic">Clássico</option><option value="premium">Premium (parcelamento sem juros)</option></select></div>
             <div class="field"><label for="stLogistics">Logística</label><select id="stLogistics" data-study="logistics"><option value="coleta">Mercado Envios · Coleta / Agência</option><option value="full">Mercado Envios Full</option><option value="flex">Mercado Envios Flex</option><option value="own">Envio próprio / a combinar</option></select></div>
+            <div class="field"><label for="stFreightOver">Frete pago por você · venda ≥ R$ 79</label><div class="prefix" data-prefix="R$"><input id="stFreightOver" data-study="freightOver79" type="number" min="0" step="0.01"></div></div>
+            <div class="field"><label for="stUnits">Vendas esperadas por mês</label><input id="stUnits" data-study="unitsMonth" type="number" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <details class="adv"><summary>Ajustes avançados · tarifas, custos extras, estoque e mercado</summary><div class="advbody"><div class="formgrid">
+            <div class="field"><label for="stCategory">Categoria no ML</label><input id="stCategory" data-study="category" placeholder="Ex.: Construção › Hidráulica"></div>
+            <div class="field"><label for="stSupplier">Fornecedor</label><input id="stSupplier" data-study="supplier" placeholder="Opcional"></div>
             <div class="field"><label for="stFeeClassic">Tarifa Clássico (%)</label><div class="suffix"><input id="stFeeClassic" data-study="feeClassic" type="number" min="0" max="60" step="0.1"></div></div>
             <div class="field"><label for="stFeePremium">Tarifa Premium (%)</label><div class="suffix"><input id="stFeePremium" data-study="feePremium" type="number" min="0" max="60" step="0.1"></div></div>
             <div class="field"><label for="stFixedMode">Custo fixo abaixo de R$ 79</label><select id="stFixedMode" data-study="fixedFeeMode"><option value="auto">Automático pela faixa de preço (Flex/próprio)</option><option value="manual">Valor manual</option></select></div>
             <div class="field"><label for="stFixedManual">Custo fixo manual por unidade</label><div class="prefix" data-prefix="R$"><input id="stFixedManual" data-study="fixedFeeManual" type="number" min="0" step="0.01"></div></div>
-            <div class="field"><label for="stFreightOver">Frete pago por você · venda ≥ R$ 79</label><div class="prefix" data-prefix="R$"><input id="stFreightOver" data-study="freightOver79" type="number" min="0" step="0.01"></div></div>
             <div class="field"><label for="stFreightUnder">Envio/adicional por peso · venda &lt; R$ 79</label><div class="prefix" data-prefix="R$"><input id="stFreightUnder" data-study="freightUnder79" type="number" min="0" step="0.01"></div></div>
             <div class="field"><label for="stPackaging">Embalagem e outros por unidade</label><div class="prefix" data-prefix="R$"><input id="stPackaging" data-study="packaging" type="number" min="0" step="0.01"></div></div>
             <div class="field"><label for="stAds">Mercado Ads (% do preço)</label><div class="suffix"><input id="stAds" data-study="adsPct" type="number" min="0" max="80" step="0.1"></div></div>
             <div class="field"><label for="stReturns">Provisão de devoluções (% do preço)</label><div class="suffix"><input id="stReturns" data-study="returnsPct" type="number" min="0" max="50" step="0.1"></div></div>
-            <div class="field"><label for="stUnits">Vendas esperadas por mês</label><input id="stUnits" data-study="unitsMonth" type="number" min="0" step="1" inputmode="numeric"></div>
             <div class="field"><label for="stStock">Lote inicial de compra (un.)</label><input id="stStock" data-study="stockQty" type="number" min="0" step="1" inputmode="numeric"></div>
             <div class="field"><label for="stDemand">Procura percebida</label><select id="stDemand" data-study="demand"><option value="low">Baixa · poucas vendas nos anúncios</option><option value="medium">Média</option><option value="high">Alta · líderes com milhares de vendas</option></select></div>
             <div class="field"><label for="stResults">Resultados na busca do ML <span class="hint">nº exibido</span></label><input id="stResults" data-study="resultsCount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 1250"></div>
-          </div>
-          <div class="linkrow"><button type="button" class="button soft small" data-mllink="search">⌕ Buscar no Mercado Livre</button><button type="button" class="button soft small" data-mllink="price">↑ Ordenar por menor preço</button><button type="button" class="button soft small" data-mllink="pricedesc">↓ Ordenar por maior preço</button><button type="button" class="button soft small" data-mllink="trends">◔ Google Trends</button></div>
+</div>
+          <div class="linkrow"><button type="button" class="button soft small" data-mllink="search">⌕ Buscar no Mercado Livre</button><button type="button" class="button soft small" data-mllink="price">↑ Ordenar por menor preço</button><button type="button" class="button soft small" data-mllink="trends">◔ Google Trends</button></div>
           <div class="sectionnote">Tarifas do ML variam por categoria (referência 2026: Clássico ~10–14%, Premium ~15–19%). Acima de R$ 79 o frete grátis é obrigatório e parte do custo é sua; abaixo de R$ 79 pode haver custo fixo ou adicional por peso, conforme a logística. Confira os valores do seu anúncio no simulador de custos da Central de Vendedores. Comissões internas e tributos usam as configurações das abas Comissões e Tributação; os destinos seguem a opção escolhida na Visão geral.</div>
+</div></details>
         </div>
 
-        <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>2 · Concorrentes encontrados no ML</h3><div class="smalltext">Abra a busca, anote os anúncios relevantes (mesmo material, medida e qualidade) e registre aqui.</div></div><div class="inputgroup"><button type="button" class="button small" id="btnAddComp">＋ Concorrente</button><button type="button" class="button danger small" id="btnClearComp">Limpar</button></div></div>
+        <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>2 · Concorrentes encontrados no ML</h3><div class="smalltext">Vindos da pesquisa ou adicionados por você.</div></div><div class="inputgroup"><button type="button" class="button small" id="btnAddComp">＋ Concorrente</button><button type="button" class="button danger small" id="btnClearComp">Limpar</button></div></div>
           <details class="no-print" style="margin-bottom:12px"><summary class="smalltext" style="cursor:pointer;font-weight:800">Colar vários de uma vez</summary>
             <p class="tiny">Uma linha por anúncio, no formato <span class="codechip">título | preço | vendidos</span> (também aceita ; ou tabulação). Ex.: <span class="codechip">Registro esfera 50mm Tigre | R$ 39,90 | +500 vendidos</span></p>
             <textarea class="pastebox" id="compPaste" placeholder="Registro esfera 50mm Tigre | 39,90 | +500&#10;Registro soldável 50 mm Krona | 34,50 | +100&#10;Kit 2 registros 50mm | 72,00 | +50"></textarea>
@@ -489,45 +511,46 @@
           </details>
           <div class="tablewrap"><table class="table comp-table" aria-label="Concorrentes"><thead><tr><th>#</th><th>Título / vendedor</th><th class="num">Preço (R$)</th><th class="num">Vendidos</th><th>Anúncio</th><th>Full</th><th>Frete grátis</th><th>Link</th><th></th></tr></thead><tbody id="compRows"></tbody></table></div>
           <div class="statsgrid" id="compStats"></div>
-          <div class="sectionlabel" style="margin-top:6px">Onde seu preço fica na concorrência</div>
+          <div class="sectionlabel" style="margin-top:6px">Onde seu preço fica</div>
           <div class="stripwrap" id="stripWrap"><svg class="strip" id="priceStrip" viewBox="0 0 800 150" role="img" aria-label="Distribuição de preços dos concorrentes"></svg><div class="charttip" id="stripTip"></div></div>
-          <p class="tiny" id="stripNote">Cada ponto é um concorrente. Faixa sombreada: metade central dos preços (P25–P75).</p>
+          
         </div>
 
-        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>3 · Preços candidatos</h3><small id="candNote">Lucro por venda, após tarifa, frete e tributos</small></div>
-          <div class="tablewrap"><table class="table" aria-label="Preços candidatos"><thead><tr><th>Cenário</th><th class="num">Preço</th><th class="num">Tarifa ML</th><th class="num">Frete/fixo</th><th class="num">Líquido 2026</th><th class="num">Margem 2026</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th class="num">Lucro/mês 2027</th><th></th></tr></thead><tbody id="candRows"></tbody></table></div>
+        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>3 · Preços candidatos</h3><small id="candNote"></small></div>
+          <div class="tablewrap"><table class="table" aria-label="Preços candidatos"><thead><tr><th>Cenário</th><th class="num">Preço</th><th class="num">Margem 2026</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th class="num">Lucro/mês</th><th></th></tr></thead><tbody id="candRows"></tbody></table></div>
         </div>
 
-        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>4 · Anúncio: título e checklist</h3><small id="checkCount">0/0</small></div>
-          <div class="field"><label for="stTitle">Título do anúncio <span class="titlecount" id="titleCount">0/60</span></label><input id="stTitle" data-study="title" maxlength="120" placeholder="Produto + marca + modelo + medida + característica principal"></div>
+        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>4 · Título e checklist do anúncio</h3><small id="checkCount">0/0</small></div>
+          <details class="adv"><summary>Abrir título, checklist e anotações</summary><div class="advbody">          <div class="field"><label for="stTitle">Título do anúncio <span class="titlecount" id="titleCount">0/60</span></label><input id="stTitle" data-study="title" maxlength="120" placeholder="Produto + marca + modelo + medida + característica principal"></div>
           <div class="tiny" id="titleTips" style="margin:6px 0 12px">Use as palavras que o comprador digita. Evite “promoção”, “frete grátis” e caixa alta.</div>
           <div class="checkgrid" id="studyChecklist"></div>
           <div class="field" style="margin-top:12px"><label for="stNotes">Anotações do estudo</label><textarea class="study-textarea" id="stNotes" data-study="notes" placeholder="Prazo do fornecedor, pedido mínimo, variações (bitolas/cores), ideias de kit…"></textarea></div>
+</div></details>
         </div>
       </div>
 
       <div class="study-sticky">
         <div class="card" aria-live="polite"><div class="cardhead"><h3>Resultado do estudo</h3><span class="status blue" id="studyYearBadge">2026 e 2027</span></div>
           <div class="scorebox"><svg class="scorering" id="scoreRing" viewBox="0 0 120 120" aria-hidden="true"></svg><div style="min-width:0;flex:1"><div class="cap">Nota de viabilidade</div><div class="verdict" id="studyVerdict">—</div><div class="confidence" id="studyConfidence"></div></div></div>
-          <div class="scoreparts" id="scoreParts"></div>
+          <details class="adv"><summary>Como a nota foi calculada</summary><div class="advbody"><div class="scoreparts" id="scoreParts"></div></div></details>
           <div class="study-kpis">
-            <div class="hl"><div class="small-label">Preço p/ meta <span class="tgtv">22%</span> · 2027</div><div class="sval" id="stSuggested">—</div><div class="ssub" id="stSuggestedSub"></div></div>
+<div class="hl"><div class="small-label">Preço p/ meta <span class="tgtv">22%</span> · 2027</div><div class="sval" id="stSuggested">—</div><div class="ssub" id="stSuggestedSub"></div></div>
             <div><div class="small-label">Preço mínimo sem prejuízo</div><div class="sval" id="stBreak">—</div><div class="ssub">Lucro líquido zero (pior ano)</div></div>
-            <div><div class="small-label">Mediana dos concorrentes</div><div class="sval" id="stMedian">—</div><div class="ssub" id="stMedianSub"></div></div>
-            <div><div class="small-label">Preço de referência</div><div class="sval" id="stRef">—</div><div class="ssub" id="stRefSub"></div></div>
-            <div><div class="small-label">Líquido por venda · 2026</div><div class="sval" id="stNet26">—</div><div class="ssub" id="stMargin26"></div></div>
             <div><div class="small-label">Líquido por venda · 2027</div><div class="sval" id="stNet27">—</div><div class="ssub" id="stMargin27"></div></div>
             <div><div class="small-label">Lucro líquido por mês · 2027</div><div class="sval" id="stMonthly">—</div><div class="ssub" id="stMonthlySub"></div></div>
-            <div><div class="small-label">Capital do lote inicial</div><div class="sval" id="stCapital">—</div><div class="ssub" id="stCapitalSub"></div></div>
           </div>
+          <details class="adv"><summary>Mais números</summary><div class="advbody"><div class="study-kpis" style="margin-top:4px">            <div><div class="small-label">Mediana dos concorrentes</div><div class="sval" id="stMedian">—</div><div class="ssub" id="stMedianSub"></div></div>
+            <div><div class="small-label">Preço de referência</div><div class="sval" id="stRef">—</div><div class="ssub" id="stRefSub"></div></div>
+            <div><div class="small-label">Líquido por venda · 2026</div><div class="sval" id="stNet26">—</div><div class="ssub" id="stMargin26"></div></div>
+            <div><div class="small-label">Capital do lote inicial</div><div class="sval" id="stCapital">—</div><div class="ssub" id="stCapitalSub"></div></div></div></div></details>
           <ul class="insights" id="studyInsights"></ul>
-          <div class="btnrow"><button type="button" class="button" id="btnSaveStudy">＋ Salvar estudo</button><button type="button" class="button soft" id="btnStudyToPricing">→ Usar na precificação</button><button type="button" class="button alt" id="btnCopyStudy">⧉ Copiar</button><button type="button" class="button alt" id="btnPrintStudy">⎙ Imprimir</button><button type="button" class="button alt" id="btnNewStudy">↺ Novo</button></div>
-          <div class="tiny" style="margin-top:10px">Simulação gerencial. A nota resume margem no preço de referência (40), concorrência (20), procura (20), posição de preço (10) e retorno sobre o custo (10).</div>
+          <div class="btnrow"><button type="button" class="button" id="btnSaveStudy">＋ Salvar estudo</button><button type="button" class="button soft" id="btnStudyToPricing">→ Usar na precificação</button><button type="button" class="button alt small" id="btnCopyStudy">⧉ Copiar</button><button type="button" class="button alt small" id="btnPrintStudy">⎙ Imprimir</button><button type="button" class="button alt small" id="btnNewStudy">↺ Novo</button></div>
+          
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Estudos salvos · comparação de materiais</h3><div class="smalltext">Ranking pela nota de viabilidade. Carregue um estudo para editar ou envie para a precificação.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnStudiesCSV">↓ Exportar CSV</button></div></div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Estudos salvos · comparação de materiais</h3><div class="smalltext">Ranking pela nota.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnStudiesCSV">↓ Exportar CSV</button></div></div>
       <div class="tablewrap"><table class="table" aria-label="Estudos salvos"><thead><tr><th>Material</th><th class="num">Nota</th><th>Veredito</th><th class="num">Custo</th><th class="num">Mediana conc.</th><th class="num">Preço p/ meta 2027</th><th class="num">Margem 2027 (ref.)</th><th class="num">Lucro/mês 2027</th><th class="num">Concorrentes</th><th>Salvo em</th><th></th></tr></thead><tbody id="studyRows"></tbody></table></div>
     </div>
   </section>
@@ -541,7 +564,7 @@
   </section>
 
   <section id="pane-tax" class="pane">
-    <div class="pagehead"><div><h2>Tributação 2026 / 2027 + DIFAL</h2><p>Compare os estados nos dois regimes: tributos estimados, resultado líquido e margem.</p></div><span class="pill neutral">2026 / Projeção 2027</span></div>
+    <div class="pagehead"><div><h2>Tributação 2026 / 2027 + DIFAL</h2><p>Tributos, líquido e margem por estado.</p></div><span class="pill neutral">2026 / Projeção 2027</span></div>
     <div class="banner"><strong>Perfil desta versão:</strong> Via D’Água · CNPJ 16.637.264/0001-90 · Origem Santa Catarina · <strong>Lucro Real</strong>. O cálculo de IRPJ/CSLL por venda é uma provisão gerencial, não apuração oficial.</div>
     <div class="banner warn"><strong>Atenção fiscal:</strong> esta é uma simulação gerencial, não um cálculo fiscal para emissão de NF-e. O DIFAL depende de NCM, regime, perfil do comprador, base de cálculo, regras do estado, ST e FCP. As alíquotas internas são referências gerais de 2026 e precisam ser revalidadas em 2027.</div>
     <div class="grid g3" style="margin-bottom:16px">
@@ -1077,19 +1100,19 @@
     setText('stMonthly',e?brl(an.monthly):'—');setText('stMonthlySub',`${an.units.toLocaleString('pt-BR')} vendas/mês no preço de referência`);
     setText('stCapital',brl(an.capital));setText('stCapitalSub',an.stock?`${an.stock.toLocaleString('pt-BR')} un. × ${brl(an.cost)}${an.payback?` · retorno em ~${an.payback.toLocaleString('pt-BR',{maximumFractionDigits:1})} mês(es)`:''}`:'Informe o lote inicial');
     const icon={good:'✓',warn:'!',bad:'×',info:'i'};
-    $('studyInsights').innerHTML=an.ins.map(i=>`<li class="${i.c}"><span class="ic">${icon[i.c]}</span><span>${esc(i.t)}</span></li>`).join('');
+    $('studyInsights').innerHTML=insightsHTML(an.ins);
     // estatísticas
     const stat=(l,v)=>`<div><div class="small-label">${l}</div><div class="stv">${v}</div></div>`;
-    $('compStats').innerHTML=stat('Anúncios',st.n)+stat('Menor',st.min!=null?brl(st.min):'—')+stat('P25',st.p25!=null?brl(st.p25):'—')+stat('Mediana',st.median!=null?brl(st.median):'—')+stat('Média',st.mean!=null?brl(st.mean):'—')+stat('P75',st.p75!=null?brl(st.p75):'—')+stat('Usam Full',st.n?pct(100*st.fullShare):'—')+stat('Vendidos (soma)',st.sold.toLocaleString('pt-BR'));
+    $('compStats').innerHTML=stat('Anúncios',st.n)+stat('Menor',st.min!=null?brl(st.min):'—')+stat('Mediana',st.median!=null?brl(st.median):'—')+stat('Usam Full',st.n?pct(100*st.fullShare):'—');
     drawStrip(an);
     // preços candidatos
     const cands=[];const addC=(l,p,hint)=>{if(p!=null&&p>0&&!cands.some(c=>Math.abs(c.p-p)<.005))cands.push({l,p,hint})};
-    if(ready){addC('Menor preço da concorrência',st.min);addC('P25 da concorrência',st.p25);addC('Mediana da concorrência',st.median);addC('Média da concorrência',st.mean);addC('P75 da concorrência',st.p75);
-      addC('Seu preço planejado',an.planned||null);addC(`Sugerido p/ meta ${tgtText()} · 2026`,an.p26);addC(`Sugerido p/ meta ${tgtText()} · 2027`,an.p27);addC('Sugerido arredondado (,90)',an.r27);addC('Mínimo sem prejuízo',an.pb);
+    if(ready){addC('Menor preço da concorrência',st.min);addC('P25 da concorrência',st.p25);addC('Mediana da concorrência',st.median);
+      addC('Seu preço planejado',an.planned||null);addC(`Sugerido p/ meta ${tgtText()} · 2027`,an.p27);addC('Sugerido arredondado (,90)',an.r27);addC('Mínimo sem prejuízo',an.pb);
       if(an.ref>=79&&an.ref<110)addC('Logo abaixo do frete obrigatório',78.9)}
     cands.sort((a,b)=>a.p-b.p);
-    $('candRows').innerHTML=cands.length?cands.map(c=>{const r=studyEval(c.p,s);const cls=m=>m<0?'dangertext':m>=an.T?'positivetext':'';return `<tr class="${Math.abs(c.p-an.planned)<.005?'selected':''}"><td>${esc(c.l)}</td><td class="num strongcell">${brl(c.p)}</td><td class="num">${brl(r.fees.tariff)} <small>(${pct(r.fees.pctFee)}${r.fees.fixed?' + fixo':''})</small></td><td class="num">${brl(r.fees.freight)}</td><td class="num ${cls(r.a26.margin)}">${brl(r.a26.profit)}</td><td class="num">${pct(r.a26.margin)}</td><td class="num strongcell ${cls(r.a27.margin)}">${brl(r.a27.profit)}</td><td class="num">${pct(r.a27.margin)}</td><td class="num">${brl(r.a27.profit*an.units)}</td><td><button type="button" class="button soft small" data-useprice="${c.p.toFixed(2)}">Usar</button></td></tr>`}).join(''):`<tr><td colspan="10" class="empty"><strong>Sem preços para comparar</strong>Informe o custo do produto e registre concorrentes.</td></tr>`;
-    setText('candNote',`Destinos: ${(withState(studyOv(an.ref||100,s),()=>avgScenario(2027)).modeDescription||'').replace(/\.$/,'')}`);
+    $('candRows').innerHTML=cands.length?cands.map(c=>{const r=studyEval(c.p,s);const cls=m=>m<0?'dangertext':m>=an.T?'positivetext':'';return `<tr class="${Math.abs(c.p-an.planned)<.005?'selected':''}"><td>${esc(c.l)}</td><td class="num strongcell">${brl(c.p)}</td><td class="num ${cls(r.a26.margin)}">${pct(r.a26.margin)}</td><td class="num strongcell ${cls(r.a27.margin)}">${brl(r.a27.profit)}</td><td class="num">${pct(r.a27.margin)}</td><td class="num">${brl(r.a27.profit*an.units)}</td><td><button type="button" class="button soft small" data-useprice="${c.p.toFixed(2)}">Usar</button></td></tr>`}).join(''):`<tr><td colspan="7" class="empty"><strong>Sem preços para comparar</strong>Informe o custo do produto e registre concorrentes.</td></tr>`;
+    setText('candNote','Após tarifa, frete e tributos');
     // título e checklist
     const t=String(s.title||''),tc=$('titleCount');tc.textContent=`${t.length}/60`;tc.classList.toggle('over',t.length>60);
     const tips=[];if(t.length>60)tips.push('Título acima de 60 caracteres: o ML corta o excedente.');if(/promo|frete gr[aá]tis|oferta|desconto|barato/i.test(t))tips.push('Evite palavras de promoção/condição no título.');if(t.length>8&&t===t.toUpperCase()&&/[A-Z]/.test(t))tips.push('Evite título todo em maiúsculas.');
@@ -1099,6 +1122,8 @@
     renderAuto();
     $('studyChecklist').innerHTML=CHECKLIST.map(([k,l])=>`<label class="checkline"><input type="checkbox" data-check="${k}" ${s.checklist[k]?'checked':''}><span>${esc(l)}</span></label>`).join('');
   }
+  function insightsHTML(ins){const icon={good:'✓',warn:'!',bad:'×',info:'i'},rank={bad:0,warn:1,good:2,info:3};const list=[...ins].sort((a,b)=>rank[a.c]-rank[b.c]);const li=i=>`<li class="${i.c}"><span class="ic">${icon[i.c]}</span><span>${esc(i.t)}</span></li>`;
+    return list.slice(0,3).map(li).join('')+(list.length>3?`<li class="more"><details><summary>+ ${list.length-3} recomendação(ões)</summary><ul class="insights">${list.slice(3).map(li).join('')}</ul></details></li>`:'')}
   function studySummary(an){return{score:an.score,verdict:an.verdict.t,vcls:an.verdict.c,cost:an.cost,median:an.st.median,p27:an.p27,margin27:an.ev?an.ev.a27.margin:null,monthly:an.monthly,n:an.st.n,ref:an.ref}}
   function renderStudies(){const list=[...(state.studies||[])].sort((a,b)=>(b.summary?.score||0)-(a.summary?.score||0));
     $('studyRows').innerHTML=list.length?list.map((it,i)=>{const m=it.summary||{};return `<tr class="${it.id===S().id?'selected':''}"><td><span class="rankbadge">${i+1}</span>${esc(it.study?.name||'Sem nome')}</td><td class="num"><span class="scorechip ${m.vcls||'mid'}">${m.score??'—'}</span></td><td>${esc(m.verdict||'')}</td><td class="num">${brl(m.cost)}</td><td class="num">${m.median!=null?brl(m.median):'—'}</td><td class="num">${m.p27!=null?brl(m.p27):'Inatingível'}</td><td class="num">${m.margin27!=null?pct(m.margin27):'—'}</td><td class="num">${brl(m.monthly)}</td><td class="num">${m.n??0}</td><td>${esc(new Date(it.savedAt).toLocaleString('pt-BR'))}</td><td><div class="inputgroup" style="flex-wrap:nowrap"><button type="button" class="button soft small" data-loadstudy="${it.id}">Abrir</button><button type="button" class="button alt small" data-pricestudy="${it.id}">→ Precificar</button><button type="button" class="button danger small" data-delstudy="${it.id}" aria-label="Excluir estudo">×</button></div></td></tr>`}).join(''):`<tr><td colspan="11" class="empty"><strong>Nenhum estudo salvo</strong>Preencha um material e clique em “Salvar estudo” para comparar opções lado a lado.</td></tr>`}
@@ -1147,7 +1172,7 @@
     wrap.addEventListener('mouseleave',()=>tip.classList.remove('on'));
   }
   /* ===================== MAIS VENDIDOS DA CATEGORIA ===================== */
-  const ML_API='https://api.mercadolibre.com',AUTH_KEY='ccps_ml_auth_v1';
+  const ML_API='https://api.mercadolibre.com',AUTH_KEY='ccps_ml_auth_v1',DEFAULT_REDIRECT='https://www.google.com.br/';
   const B=()=>state.best;
   function getAuth(){let a={},sec='';try{a=JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')||{}}catch(e){}try{sec=sessionStorage.getItem(AUTH_KEY+'_secret')||''}catch(e){}if(!a.secret&&sec)a.secret=sec;return a}
   // Modo seguro: a Secret Key fica só nesta sessão do navegador, salvo se o usuário marcar "lembrar".
@@ -1156,6 +1181,8 @@
     el.className='authstatus'+(ok?' ok':'');el.innerHTML=`<i></i>${ok?`Conta conectada${a.expiresAt?` · expira ${new Date(a.expiresAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:''}`:a.refreshToken?'Token expirado · será renovado':'Sem token (use colar lista)'}`;
     for(const k of ['appId','secret','redirectUri']){const i=document.querySelector(`[data-auth="${k}"]`);if(i&&document.activeElement!==i)i.value=a[k]||''}
     const rm=$('mlRemember');if(rm)rm.checked=!!a.rememberSecret;renderSafe();
+    const tb=$('btnMLStatus');if(tb){tb.classList.toggle('ok',ok);tb.querySelector('span').textContent=ok?'Mercado Livre conectado':'Conectar Mercado Livre'}
+    const rd=$('mlRedirect');if(rd&&!rd.value&&document.activeElement!==rd)rd.value=DEFAULT_REDIRECT;
     $('curlCmd').value=`curl -X POST -H "accept: application/json" -H "content-type: application/x-www-form-urlencoded" "${ML_API}/oauth/token" -d "grant_type=authorization_code&client_id=${a.appId||'APP_ID'}&client_secret=${a.secret?'SUA_SECRET':'SECRET'}&code=${($('mlCode').value||'TG-...').trim()}&redirect_uri=${encodeURIComponent(a.redirectUri||'https://sua-url')}"`}
   function blog(msg,reset){const el=$('bestLog');el.classList.remove('hide');el.textContent=(reset?'':el.textContent+'\n')+msg;el.scrollTop=el.scrollHeight}
   async function oauthToken(params){const a=getAuth();let r;
@@ -1268,7 +1295,7 @@
     const top5=items.filter(x=>(x.pos||99)<=5).map(x=>safe(x.price)).sort((a,c)=>a-c),rest=items.filter(x=>(x.pos||99)>5).map(x=>safe(x.price)).sort((a,c)=>a-c);
     const med=quantile(prices,.5),m5=quantile(top5,.5),mr=quantile(rest,.5),under=items.length?items.filter(x=>safe(x.price)<79).length/items.length:0,full=items.length?items.filter(x=>x.full).length/items.length:0;
     const stat=(l,v)=>`<div><div class="small-label">${l}</div><div class="stv">${v}</div></div>`,f=v=>v==null?'—':brl(v);
-    $('bestStats').innerHTML=stat('Itens com preço',items.length)+stat('Faixa central (P25–P75)',prices.length>=3?`${f(quantile(prices,.25))} – ${f(quantile(prices,.75))}`:'—')+stat('Mediana geral',f(med))+stat('Mediana do top 5',f(m5))+stat('Menor / maior',prices.length?`${f(prices[0])} / ${f(prices[prices.length-1])}`:'—')+stat('Abaixo de R$ 79',items.length?pct(100*under):'—')+stat('Com Full',items.length?pct(100*full):'—')+stat('Vendidos (soma)',items.reduce((a,x)=>a+safe(x.sold),0).toLocaleString('pt-BR'));
+    $('bestStats').innerHTML=stat('Faixa dos líderes',prices.length>=3?`${f(quantile(prices,.25))} – ${f(quantile(prices,.75))}`:'—')+stat('Mediana',f(med))+stat('Mediana top 5',f(m5))+stat('Com Full',items.length?pct(100*full):'—');
     setText('bestXrayNote',items.length?`Meta de margem: ${tgtText()}`:'');
     // palavras dos títulos
     const count={},label={};for(const it of b.items||[]){const seen=new Set();for(const w of String(it.title||'').split(/[^\p{L}\p{N}]+/u)){const k=w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(k.length<3&&!/\d/.test(k)||STOP.has(k)||/^\d+$/.test(k)||seen.has(k))continue;seen.add(k);count[k]=(count[k]||0)+1;label[k]=label[k]||w}}
@@ -1291,7 +1318,7 @@
         else add('bad',`Nenhum item com custo informado atinge a meta de ${tgtText()} no preço dos líderes. Busque fornecedor mais barato ou outra subcategoria.`);
         const neg=ev.filter(x=>x.e.a27.profit<0);if(neg.length)add('bad',`${neg.length} item(ns) dariam prejuízo no preço atual do líder.`)}
     }
-    const icon={good:'✓',warn:'!',bad:'×',info:'i'};$('bestInsights').innerHTML=ins.map(i=>`<li class="${i.c}"><span class="ic">${icon[i.c]}</span><span>${esc(i.t)}</span></li>`).join('');
+    $('bestInsights').innerHTML=insightsHTML(ins);
   }
   function renderBest(){renderBestRows();renderBestXray();renderAuth()}
   function bestAsComp(it){return{title:it.title||'',price:safe(it.price)||'',sold:safe(it.sold)||'',type:'classic',full:!!it.full,free:false,url:it.url||''}}
@@ -1305,9 +1332,13 @@
     $('btnOpenBest').addEventListener('click',()=>{const id=String(B().categoryId||'').trim().toUpperCase();window.open(/^MLB\d+$/.test(id)?`https://www.mercadolivre.com.br/mais-vendidos/${id}`:'https://www.mercadolivre.com.br/mais-vendidos','_blank','noopener,noreferrer')});
     $('btnOpenSearch').addEventListener('click',()=>{const q=String(B().term||'').trim();if(!q){notify('Digite o material ou palavra-chave.');return}window.open('https://lista.mercadolivre.com.br/'+slugML(q),'_blank','noopener,noreferrer')});
     $('btnUseStudyName').addEventListener('click',()=>{if(!S().name){notify('O estudo atual ainda não tem nome.');return}B().term=S().name;fillBest();persist();notify('Termo copiado do estudo.')});
-    $('btnAuthorize').addEventListener('click',()=>{const a=getAuth();if(!a.appId||!a.redirectUri){notify('Preencha App ID e URL de redirecionamento.');return}window.open(`https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=${encodeURIComponent(a.appId)}&redirect_uri=${encodeURIComponent(a.redirectUri)}`,'_blank','noopener,noreferrer')});
-    $('btnExchange').addEventListener('click',async()=>{const a=getAuth(),code=$('mlCode').value.trim().replace(/^.*code=/,'').replace(/&.*$/,'');if(!a.appId||!a.secret||!a.redirectUri||!code){notify('Preencha App ID, Secret, URL de redirecionamento e o code.');return}
-      blog('Gerando token…',true);try{await oauthToken({grant_type:'authorization_code',code,redirect_uri:a.redirectUri});$('mlCode').value='';blog('Conta conectada.');notify('Conta do Mercado Livre conectada.')}catch(e){blog('Erro: '+e.message)}});
+    $('btnAuthorize').addEventListener('click',()=>{const a=getAuth();a.appId=$('mlAppId').value.trim();a.secret=$('mlSecret').value.trim()||a.secret;a.redirectUri=$('mlRedirect').value.trim()||DEFAULT_REDIRECT;setAuth(a);if(!a.appId){notify('Informe o App ID da sua aplicação.');$('mlAppId').focus();return}if(!a.secret){notify('Informe a Secret Key.');$('mlSecret').focus();return}window.open(`https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=${encodeURIComponent(a.appId)}&redirect_uri=${encodeURIComponent(a.redirectUri)}`,'_blank','noopener,noreferrer')});
+    const doExchange=async()=>{const a=getAuth();a.redirectUri=a.redirectUri||DEFAULT_REDIRECT;const code=$('mlCode').value.trim().replace(/^.*[?&]code=/,'').replace(/[&#].*$/,'');if(!a.appId||!a.secret||!code){notify('Preencha App ID, Secret Key e cole o endereço com o code.');return}
+      blog('Conectando…',true);try{await oauthToken({grant_type:'authorization_code',code,redirect_uri:a.redirectUri});$('mlCode').value='';blog('✓ Conta conectada. Já pode pesquisar.');notify('Mercado Livre conectado.');$('connectBox').open=false}catch(e){blog('Erro: '+e.message+' — confira App ID, Secret, URL de redirecionamento (igual à da aplicação) e gere um novo code: ele vale poucos minutos e só pode ser usado uma vez.')}};
+    $('btnExchange').addEventListener('click',doExchange);
+    $('mlCode').addEventListener('input',()=>{const v=$('mlCode').value;if(/code=TG-|^TG-/.test(v.trim()))setTimeout(doExchange,250)});
+    $('btnCopyRedirect').addEventListener('click',()=>{const v=$('mlRedirect').value||DEFAULT_REDIRECT;const a=getAuth();a.redirectUri=v;setAuth(a);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>notify('Endereço copiado.'),()=>fallbackCopy(v));else fallbackCopy(v)});
+    $('btnMLStatus').addEventListener('click',()=>{tab('best');const d=$('connectBox');d.open=!hasToken();setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),250)});
     $('btnRefresh').addEventListener('click',async()=>{blog('Renovando token…',true);try{await refreshToken();blog('Token renovado.')}catch(e){blog('Erro: '+e.message)}});
     $('btnLogout').addEventListener('click',()=>{if(!confirm('Apagar token e credenciais do Mercado Livre deste navegador?'))return;try{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY+'_secret')}catch(e){}apiCache.clear();renderAuth();notify('Credenciais removidas.')});
     $('btnSaveToken').addEventListener('click',()=>{const t=$('mlToken').value.trim();if(!t){notify('Cole o access token.');return}setAuth({...getAuth(),accessToken:t,expiresAt:Date.now()+6*3600*1000-60000});$('mlToken').value='';notify('Token salvo neste navegador.')});
@@ -1380,22 +1411,22 @@
     return Object.values(g).sort((a,b)=>(a.rank||99)-(b.rank||99)||b.count-a.count||a.min-b.min)}
   function renderAuto(){const el=$('autoPanel');if(!el)return;const s=S(),a=s.auto,on=state.autoSearch!==false;
     const head=`<div class="autohead"><div class="autostatus">${autoBusy?'<span class="spin"></span>':''}${esc(a?.status||(a?.listings?.length?`Encontrado no Mercado Livre · ${a.listings.length} anúncios · ${a.source}`:a?.categoryId?'Categoria e tarifa encontradas':'Pesquisa automática no Mercado Livre'))}</div><div class="inputgroup"><span class="lbadge full" title="Consultas só ao clicar, com ritmo limitado e somente leitura">🛡 modo seguro</span><button type="button" class="button small" id="btnAutoNow">⌕ Pesquisar no ML</button>${a?.at?'<button type="button" class="button alt small" id="btnAutoRefresh">⟳ Atualizar</button>':''}</div></div>`;
-    if(!a||(!a.categoryId&&!a.listings?.length&&!a.error)){el.innerHTML=`<div class="autopanel">${head}<div class="tiny" style="margin-top:6px">Digite o nome do material e clique em <strong>Pesquisar no ML</strong> (ou Enter): a ferramenta encontra a categoria, a tarifa oficial do anúncio, os anúncios à venda, os preços praticados e os vendedores concorrentes. Modo seguro: uma pesquisa por clique, consultas espaçadas e somente leitura.</div></div>`;return}
+    if(!a||(!a.categoryId&&!a.listings?.length&&!a.error)){el.innerHTML=`<div class="autopanel">${head}<div class="tiny" style="margin-top:6px">Digite o material e clique em <strong>Pesquisar no ML</strong> (ou Enter).</div></div>`;return}
     const list=a.listings||[],prices=list.filter(l=>l.use!==false).map(l=>safe(l.price)).filter(v=>v>0).sort((x,y)=>x-y),med=quantile(prices,.5),an=lastStudy;
     const leader=[...list].filter(l=>l.rank).sort((x,y)=>x.rank-y.rank)[0];
     let h=`<div class="autopanel">${head}`;
-    if(a.categoryId)h+=`<div class="tiny" style="margin-top:6px">Categoria: <strong>${esc(a.categoryPath||a.categoryName)}</strong> <span class="codechip">${esc(a.categoryId)}</span>${a.fees?` · Tarifa oficial da categoria (preço ${brl(a.fees.at)}): Clássico <strong>${pct(a.fees.classic?.pct)}</strong>${a.fees.premium?` · Premium <strong>${pct(a.fees.premium.pct)}</strong>`:''} — aplicada no estudo`:''}</div>`;
+    if(a.categoryId)h+=`<div class="tiny" style="margin-top:6px">Categoria: <strong>${esc(a.categoryPath||a.categoryName)}</strong> <span class="codechip">${esc(a.categoryId)}</span>${a.fees?` · Tarifa: Clássico <strong>${pct(a.fees.classic?.pct)}</strong>${a.fees.premium?` · Premium <strong>${pct(a.fees.premium.pct)}</strong>`:''}`:''}</div>`;
     if(a.error&&!list.length)h+=`<div class="sectionnote" style="margin-top:8px">${a.needToken?`<strong>Para listar os anúncios e os concorrentes automaticamente, conecte sua conta do Mercado Livre</strong> (a busca de anúncios da API exige token). A categoria${a.fees?' e a tarifa já foram preenchidas':' já foi encontrada'}. <button type="button" class="button soft small" id="btnGoConnect">Conectar conta →</button> <button type="button" class="button alt small" data-mllink="search">Abrir busca no ML ↗</button>`:`Não foi possível pesquisar: ${esc(a.error)}. Sem internet ou API indisponível: use “Buscar no Mercado Livre” e registre os concorrentes abaixo.`}</div>`;
     if(list.length){
       h+=`<div class="autosum"><div><div class="small-label">Preço de venda praticado</div><div class="av">${med!=null?brl(med):'—'}</div><div class="as">mediana de ${prices.length} anúncios · ${prices.length?`${brl(prices[0])} a ${brl(prices[prices.length-1])}`:''}</div></div>
         <div><div class="small-label">Preço p/ sua meta (2027)</div><div class="av">${an?.p27!=null?brl(an.p27):safe(s.cost)>0?'Inatingível':'Informe o custo'}</div><div class="as">${an?.p27!=null&&med?`${an.p27<=med?'abaixo':'acima'} da mediana em ${pct(Math.abs(100*(an.p27/med-1)))}`:'com tarifa, frete e tributos'}</div></div>
         <div><div class="small-label">${leader?'Mais vendido da categoria':'Concorrentes'}</div><div class="av">${leader?brl(leader.price):sellerGroups(list).length+' vendedores'}</div><div class="as">${leader?esc(String(leader.title).slice(0,60))+(leader.seller?' · '+esc(leader.seller):''):`${pct(100*list.filter(l=>l.full).length/list.length)} com Full · ${pct(100*list.filter(l=>l.type==='premium').length/list.length)} Premium`}</div></div></div>`;
-      const shown=autoShowAll?list:list.slice(0,8);
+      const shown=autoShowAll?list:list.slice(0,4);
       h+=`<div class="lcards">${shown.map((l,i)=>`<div class="lcard ${l.use===false?'off':''}">${l.thumb?`<img src="${esc(l.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">▦</div>'}<div class="lbadges">${l.rank?`<span class="lbadge top">★ ${l.rank}º mais vendido</span>`:''}${l.full?'<span class="lbadge full">FULL</span>':''}${l.type==='premium'?'<span class="lbadge prem">Premium</span>':''}${l.free?'<span class="lbadge">Frete grátis</span>':''}${l.original&&l.original>l.price?`<span class="lbadge off">−${Math.round(100*(1-l.price/l.original))}%</span>`:''}</div><div class="lt" title="${esc(l.title)}">${esc(l.title)}</div><div class="lp">${brl(l.price)}</div><div class="ls">${esc(l.official||l.seller||'Vendedor não identificado')}${l.sold?` · ${safe(l.sold).toLocaleString('pt-BR')} vend.`:''}</div><div class="lfoot"><label><input type="checkbox" data-luse="${i}" ${l.use!==false?'checked':''}> concorrente</label>${l.url?`<a class="tiny" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">ver ↗</a>`:''}</div></div>`).join('')}</div>`;
-      if(list.length>8)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="button alt small" id="btnAutoMore">${autoShowAll?'Mostrar menos':`Ver todos os ${list.length} anúncios`}</button></div>`;
+      if(list.length>4)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="button alt small" id="btnAutoMore">${autoShowAll?'Mostrar menos':`Ver todos os ${list.length} anúncios`}</button></div>`;
       const sg=sellerGroups(list.filter(l=>l.use!==false));
-      h+=`<div class="sectionlabel" style="margin-top:16px">Concorrentes que vendem este item (${sg.length} vendedores)</div><div class="tablewrap"><table class="table sellers" aria-label="Vendedores concorrentes"><thead><tr><th>Vendedor</th><th class="num">Anúncios</th><th class="num">Menor preço</th><th class="num">Maior preço</th><th>Full</th><th>Premium</th><th>Destaque</th></tr></thead><tbody>${sg.slice(0,15).map(g=>`<tr><td><strong>${esc(g.name)}</strong>${g.official&&g.official!==g.name?` <span class="lbadge">${esc(g.official)}</span>`:g.official?' <span class="lbadge">Loja oficial</span>':''}</td><td class="num">${g.count}</td><td class="num strongcell">${brl(g.min)}</td><td class="num">${brl(g.max)}</td><td>${g.full?`<span class="lbadge full">${g.full}/${g.count}</span>`:'—'}</td><td>${g.prem?`${g.prem}/${g.count}`:'—'}</td><td>${g.rank?`<span class="lbadge top">★ ${g.rank}º mais vendido</span>`:''}</td></tr>`).join('')}</tbody></table></div>`;
-      h+=`<div class="tiny" style="margin-top:6px">Os anúncios marcados entram automaticamente na tabela de concorrentes e na nota. Desmarque os que não são o mesmo material/medida. ${a.at?'Pesquisado em '+new Date(a.at).toLocaleString('pt-BR')+'.':''}</div>`;
+      h+=`<details class="adv"><summary>Concorrentes que vendem este item · ${sg.length} vendedores</summary><div class="advbody"><div class="tablewrap"><table class="table sellers" aria-label="Vendedores concorrentes"><thead><tr><th>Vendedor</th><th class="num">Anúncios</th><th class="num">Menor preço</th><th class="num">Maior preço</th><th>Full</th><th>Premium</th><th>Destaque</th></tr></thead><tbody>${sg.slice(0,15).map(g=>`<tr><td><strong>${esc(g.name)}</strong>${g.official&&g.official!==g.name?` <span class="lbadge">${esc(g.official)}</span>`:g.official?' <span class="lbadge">Loja oficial</span>':''}</td><td class="num">${g.count}</td><td class="num strongcell">${brl(g.min)}</td><td class="num">${brl(g.max)}</td><td>${g.full?`<span class="lbadge full">${g.full}/${g.count}</span>`:'—'}</td><td>${g.prem?`${g.prem}/${g.count}`:'—'}</td><td>${g.rank?`<span class="lbadge top">★ ${g.rank}º mais vendido</span>`:''}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+      h+=`<div class="tiny" style="margin-top:8px">Desmarque os anúncios que não forem o mesmo material.${a.at?' · '+new Date(a.at).toLocaleString('pt-BR'):''}</div>`;
     }
     el.innerHTML=h+'</div>';
   }
@@ -1404,7 +1435,7 @@
       if(t.closest('#btnAutoNow')){runAuto(false);return}
       if(t.closest('#btnAutoRefresh')){runAuto(true);return}
       if(t.closest('#btnAutoMore')){autoShowAll=!autoShowAll;renderAuto();return}
-      if(t.closest('#btnGoConnect')){tab('best');const d=document.querySelector('#pane-best details');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),300)}return}
+      if(t.closest('#btnGoConnect')){$('btnMLStatus').click();return}
       const ml=t.closest('[data-mllink]');if(ml){const name=String(S().name||'').trim();if(name)window.open('https://lista.mercadolivre.com.br/'+slugML(name),'_blank','noopener,noreferrer')}});
     $('autoPanel').addEventListener('change',e=>{
       const i=e.target.dataset.luse;if(i==null)return;const l=S().auto?.listings?.[+i];if(!l)return;l.use=e.target.checked;syncAutoComps();persist();renderComps();updateStudy()});
@@ -1434,6 +1465,11 @@
   $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
   $('btnApplySolve').addEventListener('click',()=>{if(!lastSolve||lastSolve.p27==null)return;const p=lastSolve.r27??lastSolve.p27;state.sale=p;fillFields();persist();render();notify(`Preço de venda ajustado para ${brl(p)} (meta ${tgtText()} em 2027).`)});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if($('pane-study').classList.contains('active'))saveStudy();else saveHistory()}});
+  // Layout limpo: avisos e premissas ficam recolhidos em "ⓘ Notas".
+  document.querySelectorAll('.pane .sectionnote, .pane .banner.warn, .pane .fcp-note, .pane .simple-simple-note').forEach(el=>{
+    if(el.closest('details'))return;const prev=el.previousElementSibling;
+    if(prev&&prev.matches('details.infonote')){prev.appendChild(el);return}
+    const d=document.createElement('details');d.className='infonote';d.innerHTML='<summary>ⓘ Notas e premissas</summary>';el.replaceWith(d);d.appendChild(el)});
   render();
   tab((location.hash||'').slice(1)||'home');
 })();
