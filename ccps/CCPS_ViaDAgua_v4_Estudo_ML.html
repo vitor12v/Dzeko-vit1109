@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a2b">
+<meta name="description" content="CCPS Via D’Água: compare lucro líquido de 2026 e 2027 após tributos, ICMS, DIFAL e FCP, e estude produtos para vender no Mercado Livre, em um HTML offline.">
+<title>CCPS • Via D’Água • Margem 2026 × 2027 + Estudo de Produto ML</title>
+<style>
+:root{--ink:#15233b;--sub:#65748a;--paper:#f4f7fc;--card:#fff;--line:#e2e9f2;--brand:#265cdb;--brand2:#18a5ac;--nav:#111b30;--green:#0f9468;--yellow:#b57a11;--red:#cb4758;--blue:#355fd4;--r:17px;--shadow:0 8px 28px rgba(29,53,92,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font:14px/1.5 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #86b6ff;outline-offset:2px}a{color:var(--brand)}.app{display:flex;min-height:100vh}.sidebar{flex:0 0 238px;background:var(--nav);color:#ccd7e9;padding:28px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;padding:2px 10px 31px}.brandmark{width:41px;height:41px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#4882ff,#26bdbe);box-shadow:0 7px 23px #1e63e34d;font-weight:900;font-size:16px;letter-spacing:-1.5px}.brandname{font-size:19px;font-weight:800;letter-spacing:-.5px}.brandsub{font-size:10px;color:#9aafcf;letter-spacing:1.6px;font-weight:800}.nav-title{padding:0 14px 7px;color:#6f84a6;font-size:10px;letter-spacing:1.8px;font-weight:900}.nav{display:grid;gap:7px}.navbutton{display:flex;align-items:center;gap:11px;width:100%;color:#b5c4dd;background:transparent;border:1px solid transparent;padding:12px 13px;border-radius:10px;text-align:left;font-weight:700;transition:.16s}.navbutton:hover{background:#1e2d48;color:white}.navbutton.active{background:#253c60;border-color:#3a5278;color:white}.navicon{font-size:17px;width:22px;text-align:center}.sidetip{margin-top:auto;border:1px solid #2c3d5c;background:#18263f;border-radius:13px;padding:14px;line-height:1.5}.sidetip strong{color:#fff;display:block;margin-bottom:5px}.sidetip small{color:#9fb1ce}.dot{display:inline-block;width:7px;height:7px;background:#38d49b;border-radius:50%;margin-right:6px}.main{width:100%;min-width:0;padding:0 35px 40px;max-width:1660px;margin:0 auto}.topbar{height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;color:var(--brand);font-weight:900;letter-spacing:1.65px;text-transform:uppercase}.topbar h1{font-size:23px;letter-spacing:-.8px;margin:1px 0 0}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.button{background:var(--brand);color:white;border:1px solid var(--brand);border-radius:10px;padding:10px 14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.button:hover{filter:brightness(.95)}.button.alt{background:white;color:var(--ink);border-color:var(--line)}.button.soft{background:#eff4ff;border-color:#d9e7ff;color:var(--brand)}.button.danger{background:#fff2f3;color:#bd344e;border-color:#f2cfd6}.button.small{padding:7px 10px;font-size:12px;border-radius:8px}.button:disabled{opacity:.45;cursor:not-allowed}.pane{display:none}.pane.active{display:block}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:29px 0 18px}.pagehead h2{font-size:25px;letter-spacing:-.8px;margin:0}.pagehead p{margin:6px 0 0;color:var(--sub)}.pill{border-radius:999px;padding:7px 10px;background:#e5f5ed;color:#127b57;font-weight:800;font-size:11px;white-space:nowrap}.pill.neutral{background:#eaf0f9;color:#52677e}.banner{border:1px solid #d5e2fb;background:linear-gradient(110deg,#eef4ff,#f7fbff);border-radius:14px;padding:13px 17px;color:#445c85;font-size:13px;margin-bottom:18px}.banner strong{color:#244b9a}.banner.warn{background:#fffaec;border-color:#f1dfaf;color:#806321}.banner.warn strong{color:#8d5c00}.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1.13fr) minmax(300px,.87fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;min-width:0}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.cardhead h3{font-size:16px;letter-spacing:-.35px;margin:0}.cardhead small{color:var(--sub)}.divider{height:1px;background:var(--line);margin:20px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{min-width:0}.field.span2{grid-column:span 2}.field label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#4d5e78;margin-bottom:7px}.field .hint{font-size:11px;font-weight:500;color:#8b99ad}.field input,.field select,.field .inputlike{width:100%;background:#fafcff;border:1px solid #d8e2ef;color:#1b2c47;border-radius:10px;min-height:42px;padding:9px 12px;outline:none;transition:.14s}.field input:focus,.field select:focus{border-color:#6395ef;box-shadow:0 0 0 3px #e5efff}.field input:disabled,.field select:disabled{opacity:.48;cursor:not-allowed}.field .prefix{position:relative}.field .prefix:before{content:attr(data-prefix);position:absolute;top:50%;transform:translateY(-50%);left:12px;color:#8c9ab0;font-weight:800;pointer-events:none}.field .prefix input{padding-left:38px}.field .suffix{position:relative}.field .suffix:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8c9ab0;font-weight:800}.field .suffix input{padding-right:25px}.muted{color:var(--sub)}.smalltext{font-size:12px;color:var(--sub)}.tiny{font-size:11px;color:var(--sub)}.sectionlabel{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:900;color:#8390a4;margin:20px 0 12px}.kpi{border:1px solid var(--line);background:white;border-radius:15px;padding:18px 19px;min-width:0}.kpi .klabel{font-size:12px;color:var(--sub);font-weight:700}.kpi .kval{font-size:27px;font-weight:900;letter-spacing:-.9px;margin:6px 0 2px;overflow-wrap:anywhere;line-height:1.18}.kpi .ksub{font-size:11px;color:var(--sub)}.kpi.strong{background:linear-gradient(140deg,#183666,#2358be);color:white;border-color:transparent}.kpi.strong .klabel,.kpi.strong .ksub{color:#d5e3ff}.status{display:inline-block;border-radius:8px;padding:4px 8px;font-weight:900;font-size:11px}.status.green{background:#def8eb;color:#068053}.status.yellow{background:#fff2ca;color:#97620c}.status.red{background:#ffebee;color:#c13249}.status.blue{background:#e4ebff;color:#234fc1}.resultbig{font-size:43px;line-height:1.12;font-weight:900;letter-spacing:-1.8px;margin:8px 0}.summaryrows{display:grid;gap:11px}.summaryrow{display:flex;justify-content:space-between;gap:10px;color:#617189;font-size:13px}.summaryrow strong{color:#1c2b45}.summaryrow.total{padding-top:12px;border-top:1px dashed #d8e2ed;color:var(--ink);font-weight:900}.bar-track{height:13px;background:#eaf0f7;border-radius:100px;overflow:hidden;display:flex;margin:15px 0 11px}.bar-seg{height:100%;min-width:0;transition:width .2s}.legend{display:flex;flex-wrap:wrap;gap:7px 17px;font-size:11px;color:var(--sub)}.legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:4px}.checkline{display:flex;align-items:start;gap:9px;font-size:12px;color:#52657e;padding:10px 0}.checkline input{accent-color:var(--brand);margin-top:3px;width:15px;height:15px;flex:0 0 auto}.inputgroup{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.sectionnote{margin-top:15px;padding:11px 13px;border-radius:10px;background:#f4f7fc;border:1px solid #e8edf5;font-size:12px;color:#627187}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:white}.table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.table th{text-align:left;background:#f6f9fd;color:#62738c;font-size:11px;letter-spacing:.2px;padding:12px 11px;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}.table td{padding:10px 11px;border-bottom:1px solid #edf1f6;color:#364760}.table tr:last-child td{border-bottom:0}.table tbody tr:hover{background:#f7faff}.table tbody tr.selected{background:#ecf3ff}.table .num{text-align:right;font-variant-numeric:tabular-nums}.table .strongcell{font-weight:900;color:#132b50}.table .ufbadge{border:1px solid #d9e3f2;background:#f6f9fe;padding:4px 6px;border-radius:6px;font-weight:900;font-size:11px;margin-right:6px}.ratefield{width:66px!important;padding:6px 5px!important;min-height:32px!important;border:1px solid #d7e2ee;border-radius:7px;text-align:right;font-size:12px;background:#fff}.ratefield:focus{outline:2px solid #83b5fa}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 14px}.toolbar .field{min-width:145px}.toolbar .field.grow{flex:1}.detailbox{border:1px solid #d7e6f8;border-radius:13px;background:#f6faff;padding:18px;margin-bottom:15px}.detailbox .big{font-size:32px;letter-spacing:-1px;font-weight:900}.detailbox .caption{font-size:12px;color:#64758e}.statrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0f6;font-size:12px}.statrow:last-child{border-bottom:0}.statrow strong{font-variant-numeric:tabular-nums}.infoicons{display:flex;gap:10px;align-items:flex-start}.infoicons .square{background:#e8f1ff;color:#2d64ce;width:37px;height:37px;display:grid;place-items:center;border-radius:10px;flex:0 0 auto;font-size:18px}.empty{text-align:center;padding:45px 20px;color:#8b98aa}.empty strong{display:block;color:#445572;font-size:15px}.toast{position:fixed;bottom:24px;right:24px;z-index:20;background:#172744;color:#fff;padding:13px 18px;border-radius:11px;box-shadow:0 16px 32px #17274433;opacity:0;transform:translateY(16px);transition:.18s;pointer-events:none;max-width:350px}.toast.on{opacity:1;transform:translateY(0)}.historycards{display:grid;gap:10px}.historyitem{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:11px;padding:14px;flex-wrap:wrap}.historyitem .hname{font-weight:900}.historyitem .hmeta{font-size:11px;color:var(--sub)}.historyitem .hnumber{font-size:17px;font-weight:900}.faded{opacity:.68}.help-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.help-card h3{margin:0 0 6px;font-size:14px}.help-card p{margin:0;color:var(--sub);font-size:13px}.sources{display:grid;gap:8px}.sources a{display:block;text-decoration:none;padding:11px 12px;border-radius:9px;background:#f6f9ff;border:1px solid #e4eaf5;font-weight:700}.sources a:hover{background:#e9f1ff}.footer{margin-top:24px;color:#8d9aad;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.hide{display:none!important}.right{text-align:right}.top-pipe{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.metricmini{font-size:11px;color:#8291aa}.metricmini strong{color:#456087}.codechip{font:11px ui-monospace,monospace;padding:4px 7px;background:#edf2fa;border-radius:5px}.sortselect{width:100%;padding:9px;border:1px solid #d8e2ef;border-radius:9px;background:white}.dangertext{color:#c03c50!important}.positivetext{color:#078661!important}.cap{text-transform:uppercase;font-size:10px;letter-spacing:1.2px;color:#8394ac;font-weight:900}.spacer{flex:1}.tabhelp{font-size:12px;line-height:1.65;color:#60728b}.mono{font-variant-numeric:tabular-nums}.placeholder{border:1px dashed #b9ccea;border-radius:11px;padding:16px;background:#f8fbff}.callouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.callout{background:#f6f9ff;border:1px solid #e0eaf6;border-radius:12px;padding:14px}.callout strong{font-size:12px}.callout div{font-size:11px;color:#6b7c94;margin-top:4px}.mobilemenu{display:none}
+@media(max-width:1200px){.sidebar{flex-basis:208px}.main{padding:0 22px 30px}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px 13px 6px;display:block}.brand{padding:5px 8px 14px}.brandmark{width:36px;height:36px}.brandname{font-size:17px}.nav-title,.sidetip{display:none}.nav{display:flex;gap:6px;overflow:auto;scrollbar-width:none;padding-bottom:8px}.nav::-webkit-scrollbar{display:none}.navbutton{flex:0 0 auto;width:auto;padding:9px 11px;font-size:12px;gap:5px}.navicon{font-size:15px;width:auto}.main{padding:0 15px 25px}.topbar{height:auto;min-height:78px;padding:12px 0;align-items:flex-start}.topbar h1{font-size:19px}.top-actions{justify-content:flex-end}.top-actions .button{font-size:11px;padding:8px}.pagehead{margin:22px 0 13px}.pagehead h2{font-size:22px}.g2,.g3,.grid.g3{grid-template-columns:1fr}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:13px}.kpi .kval{font-size:21px}.card{padding:17px}.resultbig{font-size:37px}.formgrid{gap:10px}.field input,.field select{min-height:43px}.pagehead .pill{display:none}.callouts{grid-template-columns:1fr}}
+@media(max-width:390px){.topbar{display:block}.top-actions{justify-content:flex-start;margin-top:9px}.grid.g4{grid-template-columns:1fr 1fr}.kpi .kval{font-size:19px}}
+@media print{.sidebar,.top-actions,.button,.toolbar,.footer{display:none!important}.app{display:block}.main{padding:0}.pane:not(.active){display:none}.card,.kpi{break-inside:avoid;box-shadow:none}body{background:white}}
+
+.compact-rate{display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.compact-rate input[type=checkbox]{accent-color:var(--brand);width:17px;height:17px;flex:0 0 auto}
+.fcp-note{background:#eef8ff;border:1px solid #cee4fb;color:#28527f;padding:13px 16px;border-radius:12px;margin:12px 0}
+.fixed-regime{background:#eaf5ff;border:1px solid #c8def8;border-radius:10px;padding:10px 12px;font-size:12px;color:#204b7d;margin-top:12px}
+.inline-check{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:700;color:#36537d}
+.inline-check input{accent-color:var(--brand)}
+
+/* Comparativo líquido anual da Visão geral */
+.years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.year-card{border:1px solid #dce5f3;background:#f7faff;border-radius:14px;padding:16px;min-width:0}
+.year-card.future{border-color:#b8cfee;background:linear-gradient(140deg,#eaf2ff,#f5fbff)}
+.year-head{font-weight:900;color:#38537b;font-size:13px}
+.year-net{font-size:30px;font-weight:900;letter-spacing:-1px;overflow-wrap:anywhere;color:#122c57;line-height:1.25;margin:8px 0}
+.year-sub{font-size:12px;color:#5b6f8b;margin:4px 0}
+.year-card .status{margin-top:4px}
+.compare-delta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#f3f6fb;border-radius:10px;padding:11px 13px;color:#4b6282;font-size:12px;margin-bottom:18px}
+.compare-delta strong{font-size:14px;color:#213a60}
+.avg-setup{background:#f7faff;border:1px solid #dfebfa;border-radius:11px;padding:12px;margin:0 0 8px}
+.avg-setup .field{margin-bottom:3px}
+.margin-mini{font-weight:800;font-size:15px}
+@media(max-width:970px){.years{grid-template-columns:1fr}.year-net{font-size:26px}}
+@media(max-width:780px){.years{grid-template-columns:repeat(2,minmax(0,1fr))}.year-net{font-size:23px}}
+@media(max-width:400px){.years{grid-template-columns:1fr}.year-net{font-size:27px}}
+
+/* Painel simplificado: visão em estilo de apresentação, quatro entradas apenas */
+.simple-hero{margin-top:26px;background:linear-gradient(120deg,#101c36 0%,#16376c 57%,#2266ba 100%);border:1px solid #2c5484;border-radius:24px;color:#fff;min-height:190px;padding:29px 32px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.simple-hero:after{content:"";pointer-events:none;position:absolute;width:275px;height:275px;border:1px solid #ffffff22;border-radius:50%;right:-80px;top:-133px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.simple-hero .simple-hero-content{position:relative;z-index:1;max-width:650px}
+.simple-hero .simple-overline{letter-spacing:2px;text-transform:uppercase;color:#9ddce4;font-size:11px;font-weight:900}
+.simple-hero h2{font-size:clamp(26px,3.3vw,42px);line-height:1.12;letter-spacing:-1.5px;margin:11px 0 12px}
+.simple-hero p{margin:0;color:#d9e7fc;font-size:14px;max-width:580px}
+.simple-hero .simple-hero-mark{font-size:85px;line-height:1;letter-spacing:-12px;font-weight:950;color:#cfefff;opacity:.35;flex:0 0 auto;padding-right:28px}
+.simple-workspace{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:17px;margin-top:17px;align-items:start}
+.simple-inputs,.simple-results{background:#fff;border:1px solid #dfe8f4;border-radius:21px;padding:24px;box-shadow:0 8px 30px #1b3a700c;min-width:0}
+.simple-card-title{font-size:19px;font-weight:900;letter-spacing:-.6px;margin:0}.simple-card-sub{font-size:12px;color:#72819a;margin:6px 0 19px}
+.simple-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.simple-input-grid .field label{font-size:12px;color:#314668}
+.simple-input-grid .field input{font-size:23px;font-weight:900;letter-spacing:-.5px;min-height:64px;background:#f8fbff;border:2px solid #dce8f6;border-radius:13px;padding-top:13px;padding-bottom:13px;padding-left:43px}
+.simple-input-grid .field input:focus{border-color:#467adf;box-shadow:0 0 0 3px #e4edff;background:white}
+.simple-input-grid .field .prefix:before{font-size:13px;left:13px}
+.simple-hint{display:flex;align-items:flex-start;gap:10px;border:1px solid #e3edf8;border-radius:12px;background:#f7faff;color:#5e718f;padding:13px 14px;margin-top:18px;font-size:12px;line-height:1.6}
+.simple-hint strong{color:#39567f}
+.simple-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.simple-outcome{background:#f7faff;border:1px solid #dce8fa;border-radius:17px;padding:18px;min-width:0;position:relative;overflow:hidden}
+.simple-outcome.next{background:#eaf3ff;border-color:#bdd5fa}
+.simple-outcome .simple-year{font-size:13px;font-weight:900;color:#405a81;letter-spacing:.2px}
+.simple-outcome .simple-year-descr{font-size:11px;color:#6d80a0;margin-top:3px}
+.simple-outcome .simple-money{font-size:clamp(23px,2.7vw,39px);font-weight:950;letter-spacing:-1.3px;line-height:1.23;overflow-wrap:anywhere;color:#102950;margin-top:18px;margin-bottom:6px}
+.simple-outcome .simple-money.negative{color:#c13750}
+.simple-outcome .simple-money.positive{color:#126d57}
+.simple-outcome .simple-caption{font-size:11px;color:#667b98;margin-bottom:10px}
+.simple-outcome .simple-margin{font-size:22px;font-weight:900;color:#193860}
+.simple-outcome .simple-taxline{border-top:1px solid #d9e5f3;margin-top:15px;padding-top:12px;color:#5e7291;font-size:12px;display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.simple-outcome .simple-taxline strong{color:#344a69}
+.simple-comparison{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e1e9f4;background:#f8fbff;border-radius:12px;margin-top:14px;padding:14px 16px;flex-wrap:wrap}
+.simple-comparison span{font-size:12px;color:#60718c}.simple-comparison strong{font-size:18px;color:#224575}
+.simple-summary{margin-top:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.simple-summary > div{padding:15px;border:1px solid #dfe8f4;background:#fff;border-radius:14px}
+.simple-summary .small-label{font-size:12px;color:#63768f}
+.simple-summary .simple-summary-num{font-size:20px;font-weight:900;letter-spacing:-.5px;color:#1b3353;margin-top:4px;overflow-wrap:anywhere}
+.simple-bottom{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:19px 0 12px;flex-wrap:wrap}
+.simple-bottom p{margin:0;color:#677a92;font-size:12px;max-width:750px}
+.simple-simple-note{border:1px solid #f2e2b3;background:#fffcf0;border-radius:11px;font-size:11px;color:#775e1f;padding:12px 15px;margin:0 0 15px}
+@media(max-width:1150px){.simple-workspace{grid-template-columns:1fr}}
+@media(max-width:780px){.simple-hero{min-height:auto;padding:23px 20px;border-radius:18px}.simple-hero .simple-hero-mark{display:none}.simple-workspace{gap:12px}.simple-inputs,.simple-results{padding:17px;border-radius:16px}.simple-input-grid .field input{font-size:21px;min-height:57px}.simple-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.simple-outcome{padding:14px}}
+@media(max-width:420px){.simple-input-grid{gap:10px}.simple-input-grid .field label{font-size:11px}.simple-input-grid .field input{font-size:19px;padding-left:35px}.simple-input-grid .field .prefix:before{left:8px;font-size:12px}.simple-outcomes{grid-template-columns:1fr}.simple-outcome .simple-money{font-size:32px}.simple-summary{grid-template-columns:1fr 1fr;gap:9px}.simple-summary .simple-summary-num{font-size:17px}}
+@media print{.simple-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.simple-input-grid input{border:1px solid #ccc!important}}
+
+/* v4 · melhorias gerais */
+.navbutton .navnew{margin-left:auto;font-size:9px;font-weight:900;letter-spacing:1px;background:#26bdbe;color:#062a2b;border-radius:6px;padding:2px 5px}
+.callouts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.callout div{font-variant-numeric:tabular-nums}
+.callout .cbig{font-size:16px;font-weight:900;color:#17325c;margin-top:5px}
+.sens{font-variant-numeric:tabular-nums}
+.sens td.base{font-weight:900;background:#f2f7ff}
+.monthgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.monthgrid > div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff}
+.monthgrid .small-label{font-size:11px;color:var(--sub)}
+.monthgrid .mval{font-size:19px;font-weight:900;letter-spacing:-.4px;margin-top:3px;overflow-wrap:anywhere}
+.field input:disabled.calc{opacity:1;background:#eef4fb;color:#3b5578;cursor:default}
+/* Estudo de produto ML */
+.study-hero{margin-top:26px;background:linear-gradient(120deg,#0f2a2c 0%,#12545a 55%,#1aa0a8 100%);border-radius:24px;color:#fff;padding:27px 30px;position:relative;overflow:hidden}
+.study-hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid #ffffff22;right:-70px;top:-120px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;pointer-events:none}
+.study-hero h2{font-size:clamp(24px,3vw,38px);letter-spacing:-1.3px;line-height:1.12;margin:9px 0 10px;position:relative}
+.study-hero p{margin:0;color:#d4f1f1;max-width:720px;position:relative}
+.study-hero .simple-overline{color:#a9f0ea}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative}
+.steps span{background:#ffffff1c;border:1px solid #ffffff2e;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800}
+.study-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,.9fr);gap:16px;margin-top:16px;align-items:start}
+.study-sticky{position:sticky;top:14px}
+.scorebox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.scorering{width:118px;height:118px;flex:0 0 auto}
+.scorering text{font-weight:900}
+.verdict{font-size:21px;font-weight:900;letter-spacing:-.5px;margin:2px 0 4px}
+.verdict.good{color:#0b7a55}.verdict.mid{color:#9a6508}.verdict.bad{color:#c13249}
+.confidence{font-size:11px;color:var(--sub)}
+.scoreparts{display:grid;gap:6px;margin-top:14px}
+.scorepart{display:grid;grid-template-columns:130px 1fr 46px;gap:8px;align-items:center;font-size:11px;color:#55677f}
+.scorepart .track{height:7px;border-radius:9px;background:#e9eff7;overflow:hidden}
+.scorepart .track i{display:block;height:100%;background:#2f6be0;border-radius:9px}
+.scorepart b{text-align:right;color:#20385d;font-variant-numeric:tabular-nums}
+.study-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.study-kpis > div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff;min-width:0}
+.study-kpis .small-label{font-size:11px;color:var(--sub)}
+.study-kpis .sval{font-size:19px;font-weight:900;letter-spacing:-.4px;color:#132b50;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.study-kpis .ssub{font-size:11px;color:var(--sub)}
+.study-kpis .hl{background:linear-gradient(140deg,#123a3d,#16727a);border-color:transparent}
+.study-kpis .hl .small-label,.study-kpis .hl .ssub{color:#c8eeee}.study-kpis .hl .sval{color:#fff}
+.insights{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.insights li{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.5;color:#3f5371;background:#f7faff;border:1px solid #e3ebf6;border-radius:10px;padding:9px 11px}
+.insights li .ic{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:900}
+.insights li.good .ic{background:#def8eb;color:#068053}.insights li.warn .ic{background:#fff2ca;color:#97620c}.insights li.bad .ic{background:#ffebee;color:#c13249}.insights li.info .ic{background:#e4ebff;color:#234fc1}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.linkrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.comp-table input[type=text],.comp-table input[type=number],.comp-table input[type=url],.comp-table select{width:100%;min-width:70px;padding:6px 7px;min-height:32px;border:1px solid #d7e2ee;border-radius:7px;font-size:12px;background:#fff}
+.comp-table td{padding:6px 7px}
+.comp-table .c-title{min-width:220px}
+.comp-table .c-num{width:105px}
+.comp-table input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px}
+.pastebox{width:100%;min-height:86px;border:1px dashed #b9ccea;border-radius:11px;padding:10px 12px;font:12px/1.5 ui-monospace,monospace;background:#f8fbff;resize:vertical}
+.statsgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.statsgrid > div{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fafcff;min-width:0}
+.statsgrid .small-label{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.statsgrid .stv{font-size:15px;font-weight:900;color:#17325c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.strip{width:100%;height:auto;display:block}
+.strip .axis text{font-size:11px;fill:#7b8aa1}
+.strip .mlabel{font-size:11px;font-weight:800;fill:#2a3f61}
+.strip circle.dot{fill:#2f6be0;fill-opacity:.82;stroke:#fff;stroke-width:2}
+.strip circle.dot:hover{fill-opacity:1;r:8}
+.stripwrap{position:relative;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.charttip{position:absolute;pointer-events:none;background:#172744;color:#fff;font-size:11px;padding:7px 9px;border-radius:8px;box-shadow:0 8px 20px #17274433;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:3}
+.charttip.on{opacity:1}
+.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.checkgrid .checkline{padding:7px 0}
+.titlecount{font-size:11px;font-weight:800}
+.titlecount.over{color:#c13249}
+.study-textarea{width:100%;min-height:90px;border:1px solid #d8e2ef;border-radius:10px;padding:10px 12px;background:#fafcff;font:inherit;resize:vertical}
+.rankbadge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#eaf0f9;font-weight:900;font-size:11px;color:#40557a;margin-right:6px}
+.scorechip{display:inline-block;min-width:38px;text-align:center;border-radius:7px;padding:3px 6px;font-weight:900;font-size:11px}
+.scorechip.good{background:#def8eb;color:#068053}.scorechip.mid{background:#fff2ca;color:#97620c}.scorechip.bad{background:#ffebee;color:#c13249}
+.study-layout > div{min-width:0}
+@media(max-width:1200px){.study-layout{grid-template-columns:minmax(0,1fr)}.study-sticky{position:static}.statsgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:780px){.study-hero{padding:22px 19px;border-radius:18px}.callouts.c3{grid-template-columns:1fr}.checkgrid{grid-template-columns:1fr}.statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.scorepart{grid-template-columns:105px 1fr 40px}.monthgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.study-kpis{grid-template-columns:1fr 1fr}.study-kpis .sval{font-size:16px}}
+@media print{.study-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.linkrow,.btnrow,.pastebox,.no-print{display:none!important}.study-layout{grid-template-columns:1fr}.study-sticky{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" aria-label="Navegação principal">
+  <div class="brand"><div class="brandmark">C<span style="font-size:11px">+</span></div><div><div class="brandname">CCPS</div><div class="brandsub">GESTÃO & MARGEM</div></div></div>
+  <div class="nav-title">MENU PRINCIPAL</div>
+  <nav class="nav" id="navigation">
+    <button class="navbutton active" data-tab="home"><span class="navicon">◈</span>Visão geral</button>
+    <button class="navbutton" data-tab="simple"><span class="navicon">▣</span>Modo simplificado</button>
+    <button class="navbutton" data-tab="study"><span class="navicon">◆</span>Estudo de produto ML<span class="navnew">NOVO</span></button>
+    <button class="navbutton" data-tab="commission"><span class="navicon">◎</span>Comissões</button>
+    <button class="navbutton" data-tab="tax"><span class="navicon">▦</span>Tributação & DIFAL</button>
+    <button class="navbutton" data-tab="history"><span class="navicon">◷</span>Histórico</button>
+    <button class="navbutton" data-tab="help"><span class="navicon">ⓘ</span>Orientações</button>
+  </nav>
+  <div class="sidetip"><strong><span class="dot"></span>Arquivo independente</strong><small>Funciona sem servidor, cadastro, assinatura ou Replit. Seus dados ficam armazenados neste navegador.</small></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow">Ferramenta de precificação</div><h1>Seu controle de margem</h1></div>
+    <div class="top-actions"><button class="button alt" id="btnCopy">⧉ Copiar resumo</button><button class="button" id="btnSave">＋ Salvar simulação</button></div>
+  </header>
+
+  <section id="pane-home" class="pane active">
+    <div class="pagehead"><div><h2>Visão geral</h2><p>Quanto sobra líquido por venda, já com comissões e tributos: compare 2026 e 2027.</p></div><span class="pill">● Cálculo local</span></div>
+    <div class="banner"><strong>Meta: margem líquida de <span class="tgtv">22%</span>.</strong> Os resultados de <strong>2026 e 2027 já descontam os tributos simulados</strong>, inclusive IRPJ/CSLL provisionados, ICMS, DIFAL e FCP quando cabíveis. A média inicial usa igualmente as 27 UFs; você pode escolher um destino ou ponderar pelas vendas. A margem operacional continua separada para conferência.</div>
+    <div class="grid split">
+      <div class="card"><div class="cardhead"><h3>Dados do produto</h3><small>Valores em R$</small></div>
+        <div class="formgrid">
+          <div class="field span2"><label for="product">Nome do produto ou SKU</label><input data-key="product" id="product" placeholder="Ex.: Válvula retenção 50 mm Tigre"></div>
+          <div class="field"><label for="sale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" type="number" min="0" step="0.01" id="sale"></div></div>
+          <div class="field"><label for="purchase">Custo de compra</label><div class="prefix" data-prefix="R$"><input data-key="purchase" type="number" min="0" step="0.01" id="purchase"></div></div>
+          <div class="field"><label for="freight">Frete Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="freight" type="number" min="0" step="0.01" id="freight"></div></div>
+          <div class="field"><label for="tariff">Tarifa Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="tariff" type="number" min="0" step="0.01" id="tariff"></div></div>
+          <div class="field"><label for="otherCosts">Outros custos por venda</label><div class="prefix" data-prefix="R$"><input data-key="otherCosts" type="number" min="0" step="0.01" id="otherCosts"></div></div>
+          <div class="field"><label for="packaging">Embalagem e insumos</label><div class="prefix" data-prefix="R$"><input data-key="packaging" id="packaging" type="number" min="0" step="0.01"></div></div>
+          <div class="field"><label for="ads">Publicidade / Ads (R$ por venda)</label><div class="prefix" data-prefix="R$"><input data-key="ads" id="ads" type="number" min="0" step="0.01"></div></div>
+          <div class="field"><label for="returnProvision">Provisão de devoluções</label><div class="prefix" data-prefix="R$"><input data-key="returnProvision" id="returnProvision" type="number" min="0" step="0.01"></div></div>
+          <div class="field"><label for="financialCosts">Despesas financeiras</label><div class="prefix" data-prefix="R$"><input data-key="financialCosts" id="financialCosts" type="number" min="0" step="0.01"></div></div>
+          <div class="field"><label for="commissionPct">Comissão sobre venda <span class="hint">aba Comissões</span></label><div class="suffix"><input data-key="commissionPct" type="number" min="0" max="100" step="0.01" id="commissionPct"></div></div>
+          <div class="field"><label for="tariffPct">Tarifa ML em % do preço <span class="hint">0 = usar R$ acima</span></label><div class="suffix"><input data-key="tariffPct" type="number" min="0" max="60" step="0.01" id="tariffPct"></div></div>
+          <div class="field"><label for="tariffFixed">Custo fixo ML por unidade <span class="hint">com tarifa em %</span></label><div class="prefix" data-prefix="R$"><input data-key="tariffFixed" type="number" min="0" step="0.01" id="tariffFixed"></div></div>
+          <div class="field"><label for="targetMargin">Meta de margem líquida</label><div class="suffix"><input data-key="targetMargin" type="number" min="0" max="90" step="0.5" id="targetMargin"></div></div>
+          <div class="field"><label for="unitsMonth">Vendas por mês <span class="hint">unidades</span></label><input data-key="unitsMonth" type="number" min="0" step="1" id="unitsMonth" inputmode="numeric"></div>
+        </div>
+        <div class="tiny" id="tariffModeNote" style="margin-top:8px"></div>
+        <div class="divider"></div>
+        <div class="inputgroup"><button class="button soft" id="btnCompetitors">⌕ Pesquisar concorrentes no ML</button><button class="button alt" id="btnClear">↺ Limpar valores</button></div>
+        <div class="sectionnote">A busca de concorrentes abre o Mercado Livre em outra aba e precisa de internet. Nenhum dado é enviado automaticamente.</div>
+      </div>
+      <div class="card"><div class="cardhead"><h3>Lucro final por venda, após impostos</h3><span id="homeStatus" class="status yellow">Meta 22%</span></div>
+        <div class="avg-setup">
+          <div class="field"><label for="homeAvgMode">Destino utilizado na previsão</label><select id="homeAvgMode" data-key="homeAvgMode">
+            <option value="equal">Média simples das 27 UFs</option>
+            <option value="selected">Apenas UF de destino escolhida</option>
+            <option value="weighted">Média ponderada por participação nas vendas</option>
+          </select></div>
+          <div class="tiny" id="homeAvgExplanation">Média não ponderada: cada UF conta 1/27.</div>
+        </div>
+        <div class="years" aria-label="Lucro líquido comparativo 2026 e 2027">
+          <div class="year-card"><div class="year-head">2026 · regime atual</div><div class="year-net mono" id="homeNet2026">R$ 0,00</div><div class="year-sub">Lucro após todos os tributos simulados</div><div class="margin-mini mono" id="homeMargin2026">0,00%</div><span id="homeStatus2026" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2026">R$ 0,00</strong></div></div>
+          <div class="year-card future"><div class="year-head">2027 · reforma tributária</div><div class="year-net mono" id="homeNet2027">R$ 0,00</div><div class="year-sub">Lucro após todos os tributos simulados</div><div class="margin-mini mono" id="homeMargin2027">0,00%</div><span id="homeStatus2027" class="status yellow">Margem líquida</span><div class="year-sub">Total de impostos: <strong id="homeTaxes2027">R$ 0,00</strong></div></div>
+        </div>
+        <div class="compare-delta"><span>Variação do lucro em 2027 vs. 2026</span><strong id="homeDifference">R$ 0,00</strong></div>
+        <div class="summaryrows">
+          <div class="summaryrow"><span>Receita de venda</span><strong id="homeSale">R$ 0,00</strong></div>
+          <div class="summaryrow"><span>Compra</span><strong id="homePurchase">R$ 0,00</strong></div>
+          <div class="summaryrow"><span>Frete + tarifa ML</span><strong id="homeML">R$ 0,00</strong></div>
+          <div class="summaryrow"><span>Outros custos operacionais</span><strong id="homeExtra">R$ 0,00</strong></div>
+          <div class="summaryrow"><span>Comissão total</span><strong id="homeCommission">R$ 0,00</strong></div>
+          <div class="summaryrow total"><span>Resultado operacional ANTES dos tributos</span><strong id="homeProfit">R$ 0,00</strong></div>
+          <div class="summaryrow"><span>Margem operacional (sem comissão e impostos)</span><strong id="homeMargin">0,00%</strong></div>
+        </div>
+        <div class="sectionlabel">Distribuição operacional da receita</div><div class="bar-track" id="costBar"></div>
+        <div class="legend"><span><i style="background:#3b69de"></i>Compra</span><span><i style="background:#36b1ba"></i>Frete + tarifa</span><span><i style="background:#f2b958"></i>Outros</span><span><i style="background:#25a476"></i>Resultado antes dos impostos</span></div>
+        <div class="divider"></div>
+        <div class="sectionlabel" style="margin-top:0">Preço ideal calculado (com todos os tributos)</div>
+        <div class="callouts c3"><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2026</strong><div class="cbig" id="solve2026">—</div><div id="solve2026sub">Considera impostos e média de destinos</div></div><div class="callout"><strong>Preço p/ margem <span class="tgtv">22%</span> · 2027</strong><div class="cbig" id="solve2027">—</div><div id="solve2027sub">Considera CBS/IBS projetados</div></div><div class="callout"><strong>Preço mínimo sem prejuízo</strong><div class="cbig" id="solveBreak">—</div><div>Lucro líquido zero em 2027</div></div></div>
+        <div class="callouts" style="margin-top:12px"><div class="callout"><strong>Ponto de equilíbrio operacional*</strong><div id="breakEven">R$ 0,00</div></div><div class="callout"><strong>Preço para margem operacional de <span class="tgtv">22%</span>*</strong><div id="targetPrice">R$ 0,00</div></div></div>
+        <div class="tiny" style="margin-top:11px">* Indicadores operacionais ignoram comissão e tributos. Os preços ideais acima já resolvem a conta completa (tarifa em %, impostos, DIFAL/FCP e IRPJ/CSLL) pelo mesmo motor da Tributação. <button type="button" class="button soft small" id="btnApplySolve" style="margin-left:4px">Usar preço p/ meta 2027</button></div>
+        <div class="sectionnote" id="homeTaxCaveat">Simulação gerencial. ICMS/FCP, NCM e créditos devem ser validados com a contabilidade antes de anunciar.</div>
+      </div>
+    </div>
+    <div class="sectionlabel">Resumo rápido</div>
+    <div class="grid g4">
+      <div class="kpi"><div class="klabel">Custos Mercado Livre</div><div class="kval mono" id="kpiML">R$ 0,00</div><div class="ksub">Frete + tarifa</div></div>
+      <div class="kpi"><div class="klabel">Comissão informada</div><div class="kval mono" id="kpiCommission">R$ 0,00</div><div class="ksub">A comissão também reduz ambos os líquidos</div></div>
+      <div class="kpi"><div class="klabel">Margem líquida 2026</div><div class="kval mono" id="kpiMargin2026">0,00%</div><div class="ksub">Impostos e comissão descontados</div></div>
+      <div class="kpi strong"><div class="klabel">Margem líquida 2027</div><div class="kval mono" id="kpiMargin2027">0,00%</div><div class="ksub" id="kpiNetLabel">Tributação projetada 2027</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><div class="cardhead"><h3>Projeção mensal deste produto</h3><small id="monthUnitsLabel">0 un./mês</small></div>
+        <div class="monthgrid">
+          <div><div class="small-label">Faturamento no mês</div><div class="mval mono" id="monthRevenue">R$ 0,00</div></div>
+          <div><div class="small-label">Impostos no mês (2027)</div><div class="mval mono" id="monthTaxes">R$ 0,00</div></div>
+          <div><div class="small-label">Lucro líquido no mês · 2026</div><div class="mval mono" id="monthNet2026">R$ 0,00</div></div>
+          <div><div class="small-label">Lucro líquido no mês · 2027</div><div class="mval mono" id="monthNet2027">R$ 0,00</div></div>
+        </div>
+        <div class="sectionnote" id="monthNote">Informe “Vendas por mês” nos dados do produto.</div>
+      </div>
+      <div class="card"><div class="cardhead"><h3>Sensibilidade de preço</h3><small>E se eu mudar o preço?</small></div>
+        <div class="tablewrap"><table class="table sens" aria-label="Sensibilidade do lucro ao preço"><thead><tr><th>Variação</th><th class="num">Preço</th><th class="num">Líquido 2026</th><th class="num">Margem 2026</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th></tr></thead><tbody id="sensRows"></tbody></table></div>
+        <p class="tiny">Com tarifa ML em %, a tarifa acompanha o preço; em R$, permanece fixa. Frete e custos fixos não mudam.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="pane-simple" class="pane" aria-label="Modo simplificado do CCPS">
+    <div class="simple-hero">
+      <div class="simple-hero-content">
+        <div class="simple-overline">CCPS • Calculadora expressa</div>
+        <h2>Seus números.<br>Seu lucro. Sem complicação.</h2>
+        <p>Altere só quatro valores. O lucro líquido e a margem de 2026 e 2027 aparecem na hora, com impostos e demais encargos já configurados.</p>
+      </div>
+      <div class="simple-hero-mark" aria-hidden="true">C+</div>
+    </div>
+    <div class="simple-workspace">
+      <div class="simple-inputs">
+        <h3 class="simple-card-title">01 <span style="color:#7c90af">/</span> Informe os valores</h3>
+        <p class="simple-card-sub">Apenas quatro campos editáveis. Valores por produto / venda.</p>
+        <div class="simple-input-grid">
+          <div class="field"><label for="simpleSale">Preço de venda</label><div class="prefix" data-prefix="R$"><input data-key="sale" id="simpleSale" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Preço de venda em reais"></div></div>
+          <div class="field"><label for="simplePurchase">Custo do produto</label><div class="prefix" data-prefix="R$"><input data-key="purchase" id="simplePurchase" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Custo do produto em reais"></div></div>
+          <div class="field"><label for="simpleTariff">Tarifa do Mercado Livre</label><div class="prefix" data-prefix="R$"><input data-key="tariff" id="simpleTariff" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Tarifa do Mercado Livre em reais"></div></div>
+          <div class="field"><label for="simpleFreight">Frete</label><div class="prefix" data-prefix="R$"><input data-key="freight" id="simpleFreight" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Frete em reais"></div></div>
+        </div>
+        <div class="simple-hint"><span aria-hidden="true">●</span><div><strong>Impostos e parâmetros automáticos.</strong> Esta página utiliza o Lucro Real, as alíquotas, o DIFAL/FCP, as comissões e os demais custos configurados na versão completa. Nada disso precisa ser digitado aqui.</div></div>
+      </div>
+      <div class="simple-results" aria-live="polite" aria-atomic="false">
+        <h3 class="simple-card-title">02 <span style="color:#7c90af">/</span> Quanto sobra?</h3>
+        <p class="simple-card-sub">Líquido estimado depois dos custos, comissões e impostos por venda.</p>
+        <div class="simple-outcomes">
+          <div class="simple-outcome">
+            <div class="simple-year">2026</div><div class="simple-year-descr">Regras atuais simuladas</div>
+            <div class="simple-money mono" id="simpleNet2026">R$ 0,00</div>
+            <div class="simple-caption">Lucro líquido estimado</div>
+            <div class="simple-margin mono" id="simpleMargin2026">0,00%</div>
+            <span class="status yellow" id="simpleStatus2026">Margem líquida</span>
+            <div class="simple-taxline"><span>Impostos estimados</span><strong id="simpleTaxes2026">R$ 0,00</strong></div>
+          </div>
+          <div class="simple-outcome next">
+            <div class="simple-year">2027</div><div class="simple-year-descr">Reforma tributária projetada</div>
+            <div class="simple-money mono" id="simpleNet2027">R$ 0,00</div>
+            <div class="simple-caption">Lucro líquido estimado</div>
+            <div class="simple-margin mono" id="simpleMargin2027">0,00%</div>
+            <span class="status yellow" id="simpleStatus2027">Margem líquida</span>
+            <div class="simple-taxline"><span>Impostos estimados</span><strong id="simpleTaxes2027">R$ 0,00</strong></div>
+          </div>
+        </div>
+        <div class="simple-comparison"><span>Diferença de lucro projetada para 2027</span><strong id="simpleDifference">R$ 0,00</strong></div>
+        <div class="simple-comparison"><span>Preço para atingir a meta em 2027</span><strong id="simpleSolve">—</strong></div>
+        <div class="simple-comparison"><span>Base de cálculo dos destinos</span><strong id="simpleAverageMode" style="font-size:12px;text-align:right">Média das 27 UFs</strong></div>
+      </div>
+    </div>
+    <div class="simple-summary" aria-label="Resumo de custos e encargos">
+      <div><div class="small-label">Receita de venda</div><div class="simple-summary-num mono" id="simpleSaleSummary">R$ 0,00</div></div>
+      <div><div class="small-label">Custo do produto</div><div class="simple-summary-num mono" id="simplePurchaseSummary">R$ 0,00</div></div>
+      <div><div class="small-label">Frete + tarifa ML</div><div class="simple-summary-num mono" id="simpleMLSummary">R$ 0,00</div></div>
+      <div><div class="small-label">Outros custos e despesas</div><div class="simple-summary-num mono" id="simpleOtherSummary">R$ 0,00</div></div>
+      <div><div class="small-label">Comissões adicionais</div><div class="simple-summary-num mono" id="simpleCommissionSummary">R$ 0,00</div></div>
+      <div><div class="small-label">Meta de margem líquida</div><div class="simple-summary-num mono" style="color:#147a66" id="simpleTarget">22,00%</div></div>
+    </div>
+    <div class="simple-bottom"><p><strong>Mais detalhes?</strong> Use a Visão Geral para ajustar encargos e a aba Tributação &amp; DIFAL para conferir as regras e os 27 destinos.</p><button type="button" class="button soft" id="simpleOpenFull">Abrir visão completa →</button></div>
+    <div class="simple-simple-note">Simulação gerencial, não apuração fiscal. FCP e DIFAL dependem do NCM, destinatário e operação; a CBS/IBS de 2027 são projeções editáveis no painel completo. Na média simples, cada UF tem o mesmo peso, independentemente do volume real de vendas.</div>
+  </section>
+
+  <section id="pane-study" class="pane" aria-label="Estudo de produto para vender no Mercado Livre">
+    <div class="study-hero">
+      <div class="simple-overline">CCPS • Estudo de material</div>
+      <h2>Vale a pena vender este material<br>no Mercado Livre?</h2>
+      <p>Informe o custo do fornecedor, as tarifas do anúncio e os concorrentes que você encontrou. O estudo calcula preço mínimo, preço para a meta, lucro líquido 2026/2027 com todos os tributos e dá uma nota de viabilidade.</p>
+      <div class="steps"><span>1 · Produto e custos</span><span>2 · Concorrentes</span><span>3 · Nota e preço</span><span>4 · Salvar e comparar</span></div>
+    </div>
+    <div class="study-layout">
+      <div>
+        <div class="card"><div class="cardhead"><h3>1 · Produto, custos e anúncio</h3><small id="studyIdLabel">Novo estudo</small></div>
+          <div class="formgrid">
+            <div class="field span2"><label for="stName">Material / produto</label><input id="stName" data-study="name" placeholder="Ex.: Registro de esfera PVC 50 mm soldável"></div>
+            <div class="field"><label for="stCategory">Categoria no ML</label><input id="stCategory" data-study="category" placeholder="Ex.: Construção › Hidráulica"></div>
+            <div class="field"><label for="stSupplier">Fornecedor</label><input id="stSupplier" data-study="supplier" placeholder="Opcional"></div>
+            <div class="field"><label for="stCost">Custo de compra por unidade</label><div class="prefix" data-prefix="R$"><input id="stCost" data-study="cost" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+            <div class="field"><label for="stPlanned">Seu preço planejado <span class="hint">0 = usar sugerido</span></label><div class="prefix" data-prefix="R$"><input id="stPlanned" data-study="plannedPrice" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+            <div class="field"><label for="stListing">Tipo de anúncio</label><select id="stListing" data-study="listingType"><option value="classic">Clássico</option><option value="premium">Premium (parcelamento sem juros)</option></select></div>
+            <div class="field"><label for="stLogistics">Logística</label><select id="stLogistics" data-study="logistics"><option value="coleta">Mercado Envios · Coleta / Agência</option><option value="full">Mercado Envios Full</option><option value="flex">Mercado Envios Flex</option><option value="own">Envio próprio / a combinar</option></select></div>
+            <div class="field"><label for="stFeeClassic">Tarifa Clássico (%)</label><div class="suffix"><input id="stFeeClassic" data-study="feeClassic" type="number" min="0" max="60" step="0.1"></div></div>
+            <div class="field"><label for="stFeePremium">Tarifa Premium (%)</label><div class="suffix"><input id="stFeePremium" data-study="feePremium" type="number" min="0" max="60" step="0.1"></div></div>
+            <div class="field"><label for="stFixedMode">Custo fixo abaixo de R$ 79</label><select id="stFixedMode" data-study="fixedFeeMode"><option value="auto">Automático pela faixa de preço (Flex/próprio)</option><option value="manual">Valor manual</option></select></div>
+            <div class="field"><label for="stFixedManual">Custo fixo manual por unidade</label><div class="prefix" data-prefix="R$"><input id="stFixedManual" data-study="fixedFeeManual" type="number" min="0" step="0.01"></div></div>
+            <div class="field"><label for="stFreightOver">Frete pago por você · venda ≥ R$ 79</label><div class="prefix" data-prefix="R$"><input id="stFreightOver" data-study="freightOver79" type="number" min="0" step="0.01"></div></div>
+            <div class="field"><label for="stFreightUnder">Envio/adicional por peso · venda &lt; R$ 79</label><div class="prefix" data-prefix="R$"><input id="stFreightUnder" data-study="freightUnder79" type="number" min="0" step="0.01"></div></div>
+            <div class="field"><label for="stPackaging">Embalagem e outros por unidade</label><div class="prefix" data-prefix="R$"><input id="stPackaging" data-study="packaging" type="number" min="0" step="0.01"></div></div>
+            <div class="field"><label for="stAds">Mercado Ads (% do preço)</label><div class="suffix"><input id="stAds" data-study="adsPct" type="number" min="0" max="80" step="0.1"></div></div>
+            <div class="field"><label for="stReturns">Provisão de devoluções (% do preço)</label><div class="suffix"><input id="stReturns" data-study="returnsPct" type="number" min="0" max="50" step="0.1"></div></div>
+            <div class="field"><label for="stUnits">Vendas esperadas por mês</label><input id="stUnits" data-study="unitsMonth" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="stStock">Lote inicial de compra (un.)</label><input id="stStock" data-study="stockQty" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="stDemand">Procura percebida</label><select id="stDemand" data-study="demand"><option value="low">Baixa · poucas vendas nos anúncios</option><option value="medium">Média</option><option value="high">Alta · líderes com milhares de vendas</option></select></div>
+            <div class="field"><label for="stResults">Resultados na busca do ML <span class="hint">nº exibido</span></label><input id="stResults" data-study="resultsCount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 1250"></div>
+          </div>
+          <div class="linkrow"><button type="button" class="button soft small" data-mllink="search">⌕ Buscar no Mercado Livre</button><button type="button" class="button soft small" data-mllink="price">↑ Ordenar por menor preço</button><button type="button" class="button soft small" data-mllink="pricedesc">↓ Ordenar por maior preço</button><button type="button" class="button soft small" data-mllink="trends">◔ Google Trends</button></div>
+          <div class="sectionnote">Tarifas do ML variam por categoria (referência 2026: Clássico ~10–14%, Premium ~15–19%). Acima de R$ 79 o frete grátis é obrigatório e parte do custo é sua; abaixo de R$ 79 pode haver custo fixo ou adicional por peso, conforme a logística. Confira os valores do seu anúncio no simulador de custos da Central de Vendedores. Comissões internas e tributos usam as configurações das abas Comissões e Tributação; os destinos seguem a opção escolhida na Visão geral.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>2 · Concorrentes encontrados no ML</h3><div class="smalltext">Abra a busca, anote os anúncios relevantes (mesmo material, medida e qualidade) e registre aqui.</div></div><div class="inputgroup"><button type="button" class="button small" id="btnAddComp">＋ Concorrente</button><button type="button" class="button danger small" id="btnClearComp">Limpar</button></div></div>
+          <details class="no-print" style="margin-bottom:12px"><summary class="smalltext" style="cursor:pointer;font-weight:800">Colar vários de uma vez</summary>
+            <p class="tiny">Uma linha por anúncio, no formato <span class="codechip">título | preço | vendidos</span> (também aceita ; ou tabulação). Ex.: <span class="codechip">Registro esfera 50mm Tigre | R$ 39,90 | +500 vendidos</span></p>
+            <textarea class="pastebox" id="compPaste" placeholder="Registro esfera 50mm Tigre | 39,90 | +500&#10;Registro soldável 50 mm Krona | 34,50 | +100&#10;Kit 2 registros 50mm | 72,00 | +50"></textarea>
+            <div class="btnrow" style="margin-top:8px"><button type="button" class="button soft small" id="btnPasteComp">Adicionar linhas coladas</button></div>
+          </details>
+          <div class="tablewrap"><table class="table comp-table" aria-label="Concorrentes"><thead><tr><th>#</th><th>Título / vendedor</th><th class="num">Preço (R$)</th><th class="num">Vendidos</th><th>Anúncio</th><th>Full</th><th>Frete grátis</th><th>Link</th><th></th></tr></thead><tbody id="compRows"></tbody></table></div>
+          <div class="statsgrid" id="compStats"></div>
+          <div class="sectionlabel" style="margin-top:6px">Onde seu preço fica na concorrência</div>
+          <div class="stripwrap" id="stripWrap"><svg class="strip" id="priceStrip" viewBox="0 0 800 150" role="img" aria-label="Distribuição de preços dos concorrentes"></svg><div class="charttip" id="stripTip"></div></div>
+          <p class="tiny" id="stripNote">Cada ponto é um concorrente. Faixa sombreada: metade central dos preços (P25–P75).</p>
+        </div>
+
+        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>3 · Preços candidatos</h3><small id="candNote">Lucro por venda, após tarifa, frete e tributos</small></div>
+          <div class="tablewrap"><table class="table" aria-label="Preços candidatos"><thead><tr><th>Cenário</th><th class="num">Preço</th><th class="num">Tarifa ML</th><th class="num">Frete/fixo</th><th class="num">Líquido 2026</th><th class="num">Margem 2026</th><th class="num">Líquido 2027</th><th class="num">Margem 2027</th><th class="num">Lucro/mês 2027</th><th></th></tr></thead><tbody id="candRows"></tbody></table></div>
+        </div>
+
+        <div class="card" style="margin-top:16px"><div class="cardhead"><h3>4 · Anúncio: título e checklist</h3><small id="checkCount">0/0</small></div>
+          <div class="field"><label for="stTitle">Título do anúncio <span class="titlecount" id="titleCount">0/60</span></label><input id="stTitle" data-study="title" maxlength="120" placeholder="Produto + marca + modelo + medida + característica principal"></div>
+          <div class="tiny" id="titleTips" style="margin:6px 0 12px">Use as palavras que o comprador digita. Evite “promoção”, “frete grátis” e caixa alta.</div>
+          <div class="checkgrid" id="studyChecklist"></div>
+          <div class="field" style="margin-top:12px"><label for="stNotes">Anotações do estudo</label><textarea class="study-textarea" id="stNotes" data-study="notes" placeholder="Prazo do fornecedor, pedido mínimo, variações (bitolas/cores), ideias de kit…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="study-sticky">
+        <div class="card" aria-live="polite"><div class="cardhead"><h3>Resultado do estudo</h3><span class="status blue" id="studyYearBadge">2026 e 2027</span></div>
+          <div class="scorebox"><svg class="scorering" id="scoreRing" viewBox="0 0 120 120" aria-hidden="true"></svg><div style="min-width:0;flex:1"><div class="cap">Nota de viabilidade</div><div class="verdict" id="studyVerdict">—</div><div class="confidence" id="studyConfidence"></div></div></div>
+          <div class="scoreparts" id="scoreParts"></div>
+          <div class="study-kpis">
+            <div class="hl"><div class="small-label">Preço p/ meta <span class="tgtv">22%</span> · 2027</div><div class="sval" id="stSuggested">—</div><div class="ssub" id="stSuggestedSub"></div></div>
+            <div><div class="small-label">Preço mínimo sem prejuízo</div><div class="sval" id="stBreak">—</div><div class="ssub">Lucro líquido zero (pior ano)</div></div>
+            <div><div class="small-label">Mediana dos concorrentes</div><div class="sval" id="stMedian">—</div><div class="ssub" id="stMedianSub"></div></div>
+            <div><div class="small-label">Preço de referência</div><div class="sval" id="stRef">—</div><div class="ssub" id="stRefSub"></div></div>
+            <div><div class="small-label">Líquido por venda · 2026</div><div class="sval" id="stNet26">—</div><div class="ssub" id="stMargin26"></div></div>
+            <div><div class="small-label">Líquido por venda · 2027</div><div class="sval" id="stNet27">—</div><div class="ssub" id="stMargin27"></div></div>
+            <div><div class="small-label">Lucro líquido por mês · 2027</div><div class="sval" id="stMonthly">—</div><div class="ssub" id="stMonthlySub"></div></div>
+            <div><div class="small-label">Capital do lote inicial</div><div class="sval" id="stCapital">—</div><div class="ssub" id="stCapitalSub"></div></div>
+          </div>
+          <ul class="insights" id="studyInsights"></ul>
+          <div class="btnrow"><button type="button" class="button" id="btnSaveStudy">＋ Salvar estudo</button><button type="button" class="button soft" id="btnStudyToPricing">→ Usar na precificação</button><button type="button" class="button alt" id="btnCopyStudy">⧉ Copiar</button><button type="button" class="button alt" id="btnPrintStudy">⎙ Imprimir</button><button type="button" class="button alt" id="btnNewStudy">↺ Novo</button></div>
+          <div class="tiny" style="margin-top:10px">Simulação gerencial. A nota resume margem no preço de referência (40), concorrência (20), procura (20), posição de preço (10) e retorno sobre o custo (10).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Estudos salvos · comparação de materiais</h3><div class="smalltext">Ranking pela nota de viabilidade. Carregue um estudo para editar ou envie para a precificação.</div></div><div class="inputgroup"><button type="button" class="button alt small" id="btnStudiesCSV">↓ Exportar CSV</button></div></div>
+      <div class="tablewrap"><table class="table" aria-label="Estudos salvos"><thead><tr><th>Material</th><th class="num">Nota</th><th>Veredito</th><th class="num">Custo</th><th class="num">Mediana conc.</th><th class="num">Preço p/ meta 2027</th><th class="num">Margem 2027 (ref.)</th><th class="num">Lucro/mês 2027</th><th class="num">Concorrentes</th><th>Salvo em</th><th></th></tr></thead><tbody id="studyRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="pane-commission" class="pane">
+    <div class="pagehead"><div><h2>Comissões</h2><p>Controle a comissão separadamente do cálculo principal, sem somar manualmente.</p></div><span class="pill neutral">Personalizável</span></div>
+    <div class="grid split">
+      <div class="card"><div class="cardhead"><h3>Configurar comissão</h3></div><div class="formgrid"><div class="field"><label for="commissionOnly">Percentual da venda</label><div class="suffix"><input data-key="commissionPct" id="commissionOnly" type="number" min="0" max="100" step="0.01"></div></div><div class="field"><label for="commissionFixed">Valor fixo adicional</label><div class="prefix" data-prefix="R$"><input data-key="commissionFixed" id="commissionFixed" type="number" min="0" step="0.01"></div></div></div><p class="smalltext">A comissão percentual e a comissão fixa são custos distintos das tarifas do Mercado Livre e são descontadas aqui e na aba tributária. Evite registrar a mesma taxa duas vezes.</p></div>
+      <div class="card"><div class="cardhead"><h3>Resultado após comissões</h3></div><div class="resultbig mono" id="commNet">R$ 0,00</div><div class="summaryrows"><div class="summaryrow"><span>Resultado operacional</span><strong id="commBefore">R$ 0,00</strong></div><div class="summaryrow"><span>Comissão percentual</span><strong id="commPercentVal">R$ 0,00</strong></div><div class="summaryrow"><span>Comissão fixa</span><strong id="commFixedVal">R$ 0,00</strong></div><div class="summaryrow total"><span>Margem depois da comissão</span><strong id="commMargin">0,00%</strong></div></div><div class="sectionnote">Nesta aba ainda não são abatidos DAS, CBS/IBS, ICMS próprio e DIFAL. Para isso use a simulação tributária.</div></div>
+    </div>
+  </section>
+
+  <section id="pane-tax" class="pane">
+    <div class="pagehead"><div><h2>Tributação 2026 / 2027 + DIFAL</h2><p>Compare os estados nos dois regimes: tributos estimados, resultado líquido e margem.</p></div><span class="pill neutral">2026 / Projeção 2027</span></div>
+    <div class="banner"><strong>Perfil desta versão:</strong> Via D’Água · CNPJ 16.637.264/0001-90 · Origem Santa Catarina · <strong>Lucro Real</strong>. O cálculo de IRPJ/CSLL por venda é uma provisão gerencial, não apuração oficial.</div>
+    <div class="banner warn"><strong>Atenção fiscal:</strong> esta é uma simulação gerencial, não um cálculo fiscal para emissão de NF-e. O DIFAL depende de NCM, regime, perfil do comprador, base de cálculo, regras do estado, ST e FCP. As alíquotas internas são referências gerais de 2026 e precisam ser revalidadas em 2027.</div>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="kpi"><div class="klabel">DIFAL do destino selecionado</div><div class="kval mono" id="taxDifal">R$ 0,00</div><div class="ksub" id="taxDifalPct">Diferença estimada: 0%</div></div>
+      <div class="kpi"><div class="klabel">Lucro líquido estimado</div><div class="kval mono" id="taxNet">R$ 0,00</div><div class="ksub" id="taxNetPct">Margem: 0%</div></div>
+      <div class="kpi strong"><div class="klabel">Tributos estimados (total)</div><div class="kval mono" id="taxTotal">R$ 0,00</div><div class="ksub">Tributos próprios + DIFAL devido pelo vendedor</div></div>
+    </div>
+    <div class="grid split">
+      <div class="card"><div class="cardhead"><h3>Perfil da operação</h3><small>Campos editáveis</small></div>
+        <div class="formgrid">
+          <div class="field span2"><label for="taxYearView">Ano exibido no detalhamento e na tabela</label><select id="taxYearView" data-key="taxYearView"><option value="2027">2027 · CBS/IBS projetados</option><option value="2026">2026 · PIS/Cofins vigentes</option></select></div>
+          <div class="field"><label for="originUf">UF de origem</label><select id="originUf" data-key="originUf"></select></div>
+          <div class="field"><label for="selectedUf">UF de destino</label><select id="selectedUf" data-key="selectedUf"></select></div>
+          <div class="field"><label for="taxRegime">Regime tributário</label><select id="taxRegime" data-key="taxRegime" disabled><option value="real">Lucro Real (confirmado)</option></select></div>
+          <div class="field"><label for="buyerType">Perfil do destinatário</label><select id="buyerType" data-key="buyerType"><option value="noncontrib">Consumidor final não contribuinte</option><option value="contrib">Consumidor final contribuinte</option><option value="resale">Revenda / operação comercial</option></select></div>
+          <div class="field"><label for="ncm">NCM (informativo)</label><input data-key="ncm" id="ncm" placeholder="Ex.: 3917.40.90" inputmode="numeric" maxlength="12"></div>
+          <div class="field"><label for="imported">Origem da mercadoria</label><select id="imported" data-key="imported"><option value="national">Nacional / regra comum</option><option value="imported">Importado sujeito a 4%</option></select></div>
+          <div class="field"><label for="difalPayer">DIFAL: custo de quem?</label><select id="difalPayer" data-key="difalPayer"><option value="auto">Automático conforme comprador</option><option value="seller">Vendedor</option><option value="buyer">Comprador / não descontar</option></select></div>
+          <div class="field"><label for="difalBase">Base DIFAL personalizada <span class="hint">0 = preço de venda</span></label><div class="prefix" data-prefix="R$"><input id="difalBase" type="number" data-key="difalBase" min="0" step="0.01"></div></div>
+          <div class="field span2"><label for="difalMethod">Fórmula do DIFAL</label><select id="difalMethod" data-key="difalMethod"><option value="single">Base única (valor × diferença de alíquotas)</option><option value="double">Base dupla / “por dentro” (exigida por várias UFs)</option></select></div>
+        </div>
+        <label class="checkline"><input id="difalEnabled" data-key="difalEnabled" type="checkbox"><span><strong>Simular DIFAL nas vendas a consumidor final entre estados.</strong><br>Para operações do Simples Nacional, confirme a incidência aplicável com a contabilidade.</span></label>
+        <label class="checkline"><input id="fcpEnabled" data-key="fcpEnabled" type="checkbox"><span><strong>Considerar FCP/FECP adicional</strong> quando exigido para o NCM. Referências de todas as UFs já preenchidas. Marque “incide” em cada UF apenas após conferir NCM/legislação; RJ/SE começam como cenário estimado.</span></label>
+        <div class="divider"></div>
+        <div class="cardhead" style="margin-bottom:12px"><h3>Tributos gerais, 2026 e nova reforma</h3><small>Valores simplificados por venda</small></div>
+        <div class="formgrid">
+          <div class="field"><label for="pisPct2026">PIS 2026 não cumulativo (%)</label><div class="suffix"><input id="pisPct2026" data-key="pisPct2026" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="cofinsPct2026">Cofins 2026 não cumulativa (%)</label><div class="suffix"><input id="cofinsPct2026" data-key="cofinsPct2026" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field span2"><label for="pisCofinsCredit2026">Créditos PIS/Cofins 2026 aproveitáveis por venda (R$)</label><div class="prefix" data-prefix="R$"><input id="pisCofinsCredit2026" data-key="pisCofinsCredit2026" type="number" min="0" step="0.01"></div></div>
+          <div class="field" id="dasField"><label for="dasPct">DAS efetivo do Simples</label><div class="suffix"><input id="dasPct" data-key="dasPct" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="icmsOwnMode">ICMS próprio: calcular débito</label><select id="icmsOwnMode" data-key="icmsOwnMode"><option value="auto">Automático (interestadual/interno referência)</option><option value="manual">Manual (%)</option></select></div>
+          <div class="field" id="icmsOwnField"><label for="icmsOwnPct">ICMS próprio manual (%)</label><div class="suffix"><input id="icmsOwnPct" data-key="icmsOwnPct" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="icmsCredit">Crédito ICMS por venda</label><div class="prefix" data-prefix="R$"><input id="icmsCredit" data-key="icmsCredit" type="number" min="0" step="0.01"></div></div>
+          <div class="field"><label for="extraTaxPct">Outros tributos efetivos* (%)</label><div class="suffix"><input id="extraTaxPct" data-key="extraTaxPct" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="extraTaxFixed">Outros tributos por venda (R$)</label><div class="prefix" data-prefix="R$"><input id="extraTaxFixed" data-key="extraTaxFixed" type="number" min="0" step="0.01"></div></div>
+          <div class="field" id="cbsModeField"><label for="cbsMode">CBS/IBS no Simples</label><select id="cbsMode" data-key="cbsMode"><option value="inside">No DAS (não somar à parte)</option><option value="regular">Regime regular (calcular separado)</option></select></div>
+          <div class="field"><label for="cbsReference">CBS referência provisória 2027</label><div class="suffix"><input data-key="cbsReference" type="number" min="0" max="100" step="0.01" id="cbsReference"></div></div>
+          <div class="field"><label for="cbsCredit">Crédito CBS aproveitável</label><div class="prefix" data-prefix="R$"><input data-key="cbsCredit" type="number" min="0" step="0.01" id="cbsCredit"></div></div>
+          <div class="field"><label for="ibsCredit">Crédito IBS aproveitável</label><div class="prefix" data-prefix="R$"><input data-key="ibsCredit" type="number" min="0" step="0.01" id="ibsCredit"></div></div>
+          <div class="field"><label for="icmsStManual">ICMS-ST atribuído à venda</label><div class="prefix" data-prefix="R$"><input id="icmsStManual" type="number" step="0.01" min="0" data-key="icmsStManual"></div></div>
+          <div class="field"><label for="ipiPerSale">IPI por venda (2026) / eventual IPI residual (2027)</label><div class="prefix" data-prefix="R$"><input id="ipiPerSale" type="number" step="0.01" min="0" data-key="ipiPerSale"></div></div>
+          <div class="field"><label for="is2027PerSale">Imposto Seletivo 2027 (R$)</label><div class="prefix" data-prefix="R$"><input id="is2027PerSale" type="number" step="0.01" min="0" data-key="is2027PerSale"></div></div>
+        </div>
+        <label class="checkline"><input type="checkbox" data-key="pisCofinsExcludeIcms"><span><strong>Excluir o ICMS destacado da base de PIS/Cofins em 2026</strong> (STF, Tema 69 — RE 574.706). Desmarque se a contabilidade não aplica a exclusão.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="cbsExcludeIcms"><span><strong>Excluir o ICMS da base de CBS/IBS em 2027</strong> (cenário; confirme o tratamento da LC 214/2025 com a contabilidade antes de usar).</span></label>
+        <label class="checkline"><input type="checkbox" data-key="ipi2027Enabled"><span><strong>Aplicar IPI residual também em 2027</strong> somente se a mercadoria estiver entre as hipóteses legais (ex.: itens alcançados pelas exceções da ZFM). Por padrão, o IPI informado aplica-se somente a 2026.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="cbsReduction"><span><strong>Aplicar redução de 0,1 ponto percentual na CBS em 2027</strong> (LC 214/2025, art. 347). Informe acima a alíquota de referência antes do redutor.</span></label>
+        <label class="checkline"><input type="checkbox" data-key="ibsEnabled"><span><strong>Incluir IBS transitório de 0,1%</strong> (0,05% estadual + 0,05% municipal) quando CBS/IBS forem calculados separadamente.</span></label>
+        <div class="sectionnote"><strong>2026:</strong> PIS de 1,65% e Cofins de 7,6% são alíquotas gerais não cumulativas, sujeitas a exceções. Informe os créditos realmente aproveitáveis; a simulação NÃO infere automaticamente crédito pela compra. CBS de teste (0,9%) e IBS de teste (0,1%) em 2026 não são somados novamente ao líquido por haver mecanismos de compensação/dispensa aplicáveis; valide o enquadramento. <strong>2027:</strong> PIS/Cofins saem, entram CBS/IBS projetados. O IPI informado não entra em 2027 salvo quando você marcar a hipótese legal específica.
+        </div><div class="sectionnote">Por padrão, o débito do ICMS próprio é estimado pela alíquota modal interna ou interestadual aplicável à UF; pode divergir do NCM/CFOP, benefícios e base fiscal. Informe crédito ICMS ou substitua a taxa manualmente. ICMS-ST e IPI entram somente quando informados; não são inferidos pelo CNPJ. Evite ICMS-ST, FCP-ST ou tarifas duplicadas. CBS de 11,3% é referência TCU de 28/10/2026, provisória e sujeita à resolução do Senado; o redutor de 0,1 ponto percentual é exibido separadamente. O modelo não substitui escrituração fiscal.</div>
+        <div class="divider"></div>
+        <div class="cardhead" style="margin-bottom:12px"><h3>Lucro Real · provisão IRPJ e CSLL</h3><small>Sobre lucro estimado, não faturamento</small></div>
+        <label class="checkline"><input id="irCsllEnabled" data-key="irCsllEnabled" type="checkbox"><span><strong>Provisionar IRPJ e CSLL sobre o resultado positivo desta venda</strong>. Não equivale à apuração fiscal da empresa, que depende de ajustes, compensações e lucro total do período.</span></label>
+        <div class="formgrid">
+          <div class="field"><label for="irpjPct">IRPJ básico (%)</label><div class="suffix"><input id="irpjPct" data-key="irpjPct" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="csllPct">CSLL (%)</label><div class="suffix"><input id="csllPct" data-key="csllPct" type="number" min="0" max="100" step="0.01"></div></div>
+          <div class="field"><label for="irpjAdditionalPct">Provisão adicional IRPJ (%)</label><div class="suffix"><input id="irpjAdditionalPct" data-key="irpjAdditionalPct" type="number" min="0" max="10" step="0.01"></div></div>
+          <div class="field"><label for="fiscalBaseAdjust">Ajuste fiscal alocado por venda</label><div class="prefix" data-prefix="R$"><input id="fiscalBaseAdjust" data-key="fiscalBaseAdjust" type="number" step="0.01"></div></div>
+        </div>
+        <div class="sectionnote">IRPJ básico 15% e CSLL 9% são referências gerais para pessoa jurídica comercial; o adicional de IRPJ de 10% incide somente sobre lucro tributável que ultrapassar R$ 20 mil por mês, observado o período de apuração. Deixe 0% até a contabilidade informar a parcela a provisionar. Prejuízo por item não permite concluir ausência de IRPJ/CSLL no período.</div>
+      </div>
+      <div class="card"><div class="cardhead"><h3>Detalhamento do destino</h3><small id="detailDestLabel">São Paulo · SP</small></div>
+        <div class="detailbox"><div class="caption">Lucro líquido estimado para <strong id="detailDestName">São Paulo</strong></div><div id="detailBig" class="big mono">R$ 0,00</div><div id="detailBadge" class="status yellow">Margem 0%</div></div>
+        <div class="summaryrows" id="taxBreakdown"></div>
+        <div class="divider"></div>
+        <div class="formgrid"><div class="field span2"><label for="manualDifal">Substituir DIFAL deste destino (opcional) <span class="hint">vazio = automático</span></label><div class="prefix" data-prefix="R$"><input type="number" min="0" step="0.01" id="manualDifal" placeholder="Sem ajuste manual"></div></div></div>
+        <div class="sectionnote" id="taxWarnings">O ICMS próprio e o DIFAL podem seguir regras distintas. Revise NCM e regime.</div>
+        <div class="divider"></div>
+        <div class="infoicons"><div class="square">ⓘ</div><div class="tabhelp"><strong>Como calculamos o líquido?</strong><br>Venda − compra − frete − tarifa − outros custos − comissão − tributos informados − DIFAL/FCP atribuídos ao vendedor. A diferença de alíquotas usa uma fórmula simples, que <strong>não substitui</strong> a base fiscal legal de cada UF.</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Comparativo dos 27 destinos</h3><div class="smalltext">ICMS e FCP de referência preenchidos nas 27 UFs. Use a caixa “Incide” em cada destino para incluir FCP no resultado.</div></div><div class="inputgroup"><button class="button alt small" id="btnCSV">↓ Exportar CSV</button><button class="button alt small" id="btnResetRates">↺ Restaurar alíquotas</button></div></div>
+      <div class="fcp-note"><strong>Média para a Visão Geral:</strong> a opção "Média simples" atribui o mesmo peso às 27 UFs. Para resultados mais representativos, escolha "Média ponderada" e informe os pesos das vendas na coluna "Peso" abaixo. Os valores são normalizados automaticamente (não precisam somar exatamente 100). Nenhum peso preenchido? O sistema volta à média simples e avisa. <strong>O lucro mostrado é por venda, não lucro consolidado da empresa.</strong></div>
+      <div class="fcp-note"><strong>FCP pré-preenchido ≠ FCP devido.</strong> A alíquota mostrada é uma referência estadual para produtos abrangidos. A cobrança depende de NCM, destinação, substituição tributária e normas estaduais. RJ (2%) e SE (1%) começam marcados para comparação gerencial por terem incidência mais ampla; reveja mesmo nesses estados. Em outros, a caixa “Incide” começa desmarcada para não presumir incidência sobre tubos, válvulas e conexões.</div>
+      <div class="toolbar"><div class="field grow"><label for="ufSearch">Buscar destino</label><input id="ufSearch" placeholder="Digite UF ou estado"></div><div class="field"><label for="ufSort">Ordenar por</label><select id="ufSort"><option value="uf">Estado (A–Z)</option><option value="netDesc">Maior lucro líquido</option><option value="netAsc">Menor lucro líquido</option><option value="difalDesc">Maior DIFAL</option><option value="difalAsc">Menor DIFAL</option></select></div></div>
+      <div class="tablewrap"><table class="table" aria-label="Tabela de DIFAL por estado"><thead><tr><th>Destino</th><th class="num">ICMS %</th><th class="num">FCP ref. %</th><th>Incide?</th><th class="num">Inter. %</th><th class="num">Dif. %</th><th class="num">DIFAL (R$)</th><th class="num">FCP aplicado (R$)</th><th class="num">Peso vendas</th><th class="num">Lucro líquido</th><th class="num">Margem</th><th></th></tr></thead><tbody id="ufRows"></tbody></table></div>
+      <p class="smalltext" id="tableFoot">DIFAL e FCP referem-se à operação; o lucro líquido abate apenas a parcela atribuída ao vendedor. Para vendas internas e revendas, a incidência automática do DIFAL fica zerada. FCP pré-preenchido só entra na conta quando ativado para a UF e operação.</p>
+    </div>
+  </section>
+
+  <section id="pane-history" class="pane"><div class="pagehead"><div><h2>Histórico de simulações</h2><p>Salve produtos e retome as configurações usadas. Armazenamento local, neste aparelho.</p></div></div>
+    <div class="card"><div class="cardhead"><h3>Simulações salvas <span class="metricmini" id="historyCount"></span></h3><div class="inputgroup"><button class="button alt small" id="btnExportBackup">↓ Exportar backup</button><button class="button alt small" id="btnImportBackup">↑ Importar backup</button><input type="file" id="fileBackup" accept="application/json,.json" class="hide"><button class="button danger small" id="btnClearHistory">Limpar histórico</button></div></div><div id="historyList" class="historycards"></div></div>
+  </section>
+
+  <section id="pane-help" class="pane"><div class="pagehead"><div><h2>Orientações e fontes</h2><p>Entenda os limites do cálculo e a transição tributária.</p></div></div>
+    <div class="grid g2">
+      <div class="help-card"><h3>Estudo de produto no Mercado Livre</h3><p>Antes de comprar estoque, cadastre o material, o custo do fornecedor e os concorrentes que você encontrou no ML (preço, vendidos, Full, tipo de anúncio). O estudo calcula a tarifa do ML pelo percentual do anúncio, o custo fixo abaixo de R$ 79, o frete obrigatório acima de R$ 79 e todos os tributos configurados, encontra o preço mínimo e o preço da meta e dá uma nota de 0 a 100. Salve vários estudos para comparar e envie o melhor para a precificação.</p></div>
+      <div class="help-card"><h3>Preço ideal automático</h3><p>A Visão geral agora calcula o preço que atinge a meta de margem líquida em 2026 e 2027, já com tarifa em %, ICMS, DIFAL/FCP, PIS/Cofins ou CBS/IBS e IRPJ/CSLL. A meta pode ser alterada no campo “Meta de margem líquida”. Atalho: Ctrl+S salva a simulação (ou o estudo, na aba de estudo).</p></div>
+      <div class="help-card"><h3>Modo simplificado</h3><p>Acesse pelo menu para digitar apenas quatro valores: venda, custo do produto, tarifa ML e frete. Os dois resultados líquidos de 2026 e 2027 usam exatamente os mesmos encargos, tributos e configurações da Visão Geral. Ao alterar valores em qualquer uma das duas abas, os campos são sincronizados.</p></div>
+      <div class="help-card"><h3>1. Margem operacional e margem líquida</h3><p>A margem operacional ignora a comissão e os tributos. A Visão geral compara o lucro final e a margem líquida por venda de 2026 e 2027, já considerando comissões e tributos configurados, com a meta configurável (padrão 22%) para ambos os anos.</p></div>
+      <div class="help-card"><h3>2. DIFAL + FCP por estado</h3><p>As alíquotas de FCP ficam preenchidas por UF, mas só são cobradas no líquido quando a incidência estiver marcada e a operação for elegível. Valores com base única são estimativas: confira a base por dentro, ST, NCM e regras locais.</p></div>
+      <div class="help-card"><h3>3. O que muda em 2027?</h3><p>A CBS substitui PIS/Cofins no novo regime. O IBS tem alíquota transitória de 0,1% (0,05% estadual e 0,05% municipal) em 2027–2028. ICMS e DIFAL continuam na transição. A referência CBS do TCU (11,3%) não é definitiva; confira resolução do Senado. A estimativa não substitui créditos fiscais nem apuração tributária.</p></div>
+      <div class="help-card"><h3>7. Como funciona a média por estados?</h3><p>O sistema compara a média aritmética dos 27 destinos, o estado selecionado ou a média ponderada pelos percentuais de venda informados na tabela. A média de estados não substitui o mix real de clientes, NCM ou CFOP. Use a média ponderada quando tiver histórico de pedidos.</p></div>
+      <div class="help-card"><h3>8. PIS/Cofins 2026 e CBS/IBS 2027</h3><p>Em 2026 use as alíquotas PIS/Cofins aplicáveis ao produto e informe os créditos aproveitáveis. A CBS e o IBS de teste têm regras de compensação/dispensa, não devem ser cobrados em dobro. Em 2027 o simulador os substitui pela CBS provisória e pelo IBS transitório, abatendo somente créditos informados.</p></div>
+      <div class="help-card"><h3>4. Lucro Real confirmado</h3><p>Para o CNPJ informado o regime foi fixado em Lucro Real. A provisão de IRPJ 15% e CSLL 9% usa lucro unitário estimado e pode diferir bastante da apuração ajustada por trimestre ou ano; aloque o adicional de 10% só com orientação da contabilidade.</p></div>
+      <div class="help-card"><h3>5. Onde ficam os dados?</h3><p>O histórico e as alterações ficam no armazenamento local do navegador, quando disponível. Não há sincronização entre dispositivos. Exporte um backup para preservar ou levar os dados a outro computador. O arquivo funciona offline.</p></div>
+      <div class="help-card"><h3>6. Preciso do Replit?</h3><p>Não. Este HTML contém a interface e os cálculos. Abra o arquivo diretamente no Chrome, Edge, Firefox ou outro navegador moderno. Os links externos para fontes e Mercado Livre precisam de internet.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Fontes para conferência</h3><small>Revisão das referências: 05/11/2026</small></div>
+      <div class="sources">
+        <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/reforma-tributaria-do-consumo/entenda">Receita Federal — regras da transição em 2026 e 2027 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/beneficios-fiscais/perguntas-e-respostas-reducao-dos-incentivos-e-beneficios-tributarios-v3-final.pdf/%40%40download/file">Receita Federal — alíquotas PIS/Cofins de referência 2026 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html">Lei Complementar 214/2025 atualizada — arts. 344 e 347 (Câmara dos Deputados) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo">TCU — referência CBS de 11,3%, 28/10/2026 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/pgfn/pt-br/cidadania-tributaria/por-assunto/simples-nacional">PGFN — Simples Nacional e DIFAL (temas 517 e 1284) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://noticias.stf.jus.br/postsnoticias/stf-define-regras-para-cobranca-do-icms-difal-a-consumidor-final-nao-contribuinte/">STF — regras do DIFAL para consumidor final não contribuinte ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www2.camara.leg.br/legin/fed/ressen/1989/resolucao-22-19-maio-1989-481183-publicacaooriginal-1-pl.html">Senado, Resolução 22/1989 — alíquotas interestaduais 7% e 12% ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://legis.senado.leg.br/norma/586999/publicacao?tipoDocumento=RSF&tipoTexto=ATU">Senado, Resolução 13/2012 — alíquota de 4% para importados nas hipóteses legais ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ajudanota.com.br/tabela-icms">Tabela comparativa de referência ICMS geral 2026 (fonte secundária) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=%2FNJarYc9nus%3D">Portal NF-e — tabela FCP por UF (última publicada consultada: 25/02/2025) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://ajuda.contaazul.com/hc/pt-br/articles/360004967711-NF-e-o-que-%C3%A9-que-como-funciona-o-Fundo-de-Combate-%C3%A0-Pobreza-FCP">Faixas de FCP por UF para referência; conferir por produto (fonte secundária) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/simples/pt-br/assuntos/orientacao-tributaria/tributos/IRPJ">Receita Federal — IRPJ, alíquota básica e adicional ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/tributos/CSLL">Receita Federal — CSLL sobre o lucro ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://vendedores.mercadolivre.com.br/">Mercado Livre — Central de Vendedores (tarifas por categoria e simulador de custos) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.mercadolivre.com.br/ajuda">Mercado Livre — Central de ajuda do vendedor (frete, Full, custos abaixo de R$ 79) ↗</a>
+      </div>
+      <div class="sectionnote">Para definir a tributação efetiva de um NCM e operação, valide com contador/SEFAZ estadual. Este programa não consulta bases fiscais em tempo real nem transmite NF-e.</div>
+    </div>
+  </section>
+  <div class="footer"><span>CCPS v4 · Via D’Água · Lucro Real · Líquido 2026 × 2027 · Estudo de produto ML · 03/12/2026</span><span>Gerenciador de custos, margens e simulações · Sem conexão obrigatória</span></div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+(function(){
+  const UF = [
+    ['AC','Acre',19],['AL','Alagoas',20.5],['AP','Amapá',18],['AM','Amazonas',20],
+    ['BA','Bahia',20.5],['CE','Ceará',20],['DF','Distrito Federal',20],['ES','Espírito Santo',17],
+    ['GO','Goiás',19],['MA','Maranhão',23],['MT','Mato Grosso',17],['MS','Mato Grosso do Sul',17],
+    ['MG','Minas Gerais',18],['PA','Pará',19],['PB','Paraíba',20],['PR','Paraná',19.5],
+    ['PE','Pernambuco',20.5],['PI','Piauí',22.5],['RJ','Rio de Janeiro',20],['RN','Rio Grande do Norte',20],
+    ['RO','Rondônia',19.5],['RR','Roraima',20],['RS','Rio Grande do Sul',17],['SC','Santa Catarina',17],
+    ['SE','Sergipe',19],['SP','São Paulo',18],['TO','Tocantins',20]
+  ];
+  // FCP de referência: faixas gerais para produtos sujeitos ao adicional; não equivale à incidência em todos os NCMs.
+  // Tabela pública NF-e (última referência localizada: fev/2025) e guias estaduais, a conferir em 2027.
+  const FCP_REF = {AC:2,AL:1,AP:0,AM:2,BA:2,CE:2,DF:2,ES:2,GO:2,MA:2,MT:2,MS:2,MG:2,PA:0,PB:2,PR:2,PE:2,PI:2,RJ:2,RN:2,RO:2,RR:2,RS:2,SC:0,SE:1,SP:2,TO:2};
+  const FCP_WIDE = {RJ:true,SE:true};
+  const DEFAULT = {
+    product:'',sale:100,purchase:50,freight:10,tariff:13,otherCosts:0,packaging:0,ads:0,returnProvision:0,financialCosts:0,
+    homeAvgMode:'equal',taxYearView:'2027',ufWeights:{},pisPct2026:1.65,cofinsPct2026:7.6,pisCofinsCredit2026:0,ipi2027Enabled:false,is2027PerSale:0,
+    commissionPct:0,commissionFixed:0,originUf:'SC',selectedUf:'SP',taxRegime:'real',
+    buyerType:'noncontrib',ncm:'',imported:'national',difalPayer:'auto',difalBase:0,
+    difalEnabled:true,fcpEnabled:true,dasPct:0,icmsOwnMode:'auto',icmsOwnPct:0,icmsCredit:0,icmsStManual:0,ipiPerSale:0,extraTaxPct:0,extraTaxFixed:0,
+    cbsMode:'inside',cbsReference:11.3,cbsReduction:true,ibsEnabled:true,cbsCredit:0,ibsCredit:0,
+    irCsllEnabled:true,irpjPct:15,csllPct:9,irpjAdditionalPct:0,fiscalBaseAdjust:0,
+    rates:{},fcpRates:{},fcpApplies:{...FCP_WIDE},manualDifal:{},history:[],
+    tariffPct:0,tariffFixed:0,targetMargin:22,unitsMonth:0,difalMethod:'single',pisCofinsExcludeIcms:true,cbsExcludeIcms:false,
+    study:null,studies:[]
+  };
+  // Estudo de produto ML: valores iniciais. Tarifas são referências 2026 editáveis (variam por categoria).
+  const STUDY_DEFAULT={id:'',name:'',category:'',supplier:'',cost:0,plannedPrice:0,listingType:'classic',feeClassic:12,feePremium:17,logistics:'coleta',
+    fixedFeeMode:'auto',fixedFeeManual:0,freightOver79:22,freightUnder79:0,packaging:0,adsPct:0,returnsPct:0,unitsMonth:30,stockQty:50,
+    demand:'medium',resultsCount:0,title:'',notes:'',competitors:[],checklist:{}};
+  // Custo fixo por unidade abaixo de R$ 79 (Flex / envio próprio), referência de mercado 2026: [limite, valor].
+  const ML_FIXED_BANDS=[[19,6.25],[49,6.65],[79,7.75]];
+  const CHECKLIST=[
+    ['title','Título com produto, marca, modelo e medida (até 60 caracteres)'],
+    ['photos','Mínimo de 6 fotos nítidas; principal com fundo branco'],
+    ['sheet','Ficha técnica completa (atributos obrigatórios e opcionais)'],
+    ['gtin','Código universal (GTIN/EAN) informado ou dispensa justificada'],
+    ['fiscal','NCM, origem e CEST conferidos com a contabilidade'],
+    ['package','Peso e dimensões da embalagem corretos (afetam o frete)'],
+    ['desc','Descrição com aplicações, medidas, normas e compatibilidade'],
+    ['variations','Variações (bitola, cor, kit) agrupadas no mesmo anúncio'],
+    ['stock','Estoque e prazo de despacho configurados'],
+    ['warranty','Garantia e emissão de nota fiscal informadas'],
+    ['launch','Estratégia de lançamento definida (preço de entrada, Ads, kits)'],
+    ['supplier','Fornecedor com reposição e pedido mínimo confirmados']
+  ];
+  const KEY = 'ccps_offline_2026_2027_v3';
+  const OLD_KEY = 'ccps_offline_v2027_2';
+  const ANCIENT_KEY = 'ccps_offline_v2027_1';
+  const $ = id => document.getElementById(id);
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+  const n = v => {const x = typeof v==='number'?v:Number(String(v??'').replace(',','.'));return Number.isFinite(x)?x:0};
+  const safe = v => Math.max(0,n(v));
+  const pct = v => `${n(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%`;
+  const brl = v => n(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const esc = s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const ufName = u=>(UF.find(x=>x[0]===u)||['',u])[1];
+  let state = clone(DEFAULT), toastId, lastSolve=null;
+  try{
+    const v2=localStorage.getItem(KEY),legacy2=localStorage.getItem(OLD_KEY),stored=JSON.parse(v2||legacy2||localStorage.getItem(ANCIENT_KEY)||'null');
+    if(stored&&typeof stored==='object'&&!Array.isArray(stored)){
+      state={...clone(DEFAULT),...stored,rates:stored.rates||{},fcpRates:stored.fcpRates||{},manualDifal:stored.manualDifal||{},history:Array.isArray(stored.history)?stored.history:[],ufWeights:stored.ufWeights&&typeof stored.ufWeights==='object'?stored.ufWeights:{}};
+      if(!v2&&!legacy2){state.fcpEnabled=true;state.fcpApplies={...FCP_WIDE};state.irCsllEnabled=true;}
+      state.fcpApplies=state.fcpApplies&&typeof state.fcpApplies==='object'?state.fcpApplies:{...FCP_WIDE};
+    }
+  }catch(e){}
+  function normalize(st){
+    st.taxRegime='real';
+    st.fcpApplies=st.fcpApplies&&typeof st.fcpApplies==='object'?st.fcpApplies:{...FCP_WIDE};
+    for(const k of ['rates','fcpRates','manualDifal','ufWeights'])st[k]=st[k]&&typeof st[k]==='object'&&!Array.isArray(st[k])?st[k]:{};
+    st.history=Array.isArray(st.history)?st.history:[];
+    st.studies=Array.isArray(st.studies)?st.studies:[];
+    st.study=normStudy(st.study);
+    return st;
+  }
+  function normStudy(x){const o={...clone(STUDY_DEFAULT),...(x&&typeof x==='object'?clone(x):{})};o.competitors=Array.isArray(o.competitors)?o.competitors:[];o.checklist=o.checklist&&typeof o.checklist==='object'?o.checklist:{};return o}
+  normalize(state);
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function notify(message){const t=$('toast');t.textContent=message;t.classList.add('on');clearTimeout(toastId);toastId=setTimeout(()=>t.classList.remove('on'),3000)}
+  const target=()=>{const t=n(state.targetMargin);return t>0&&t<90?t:22};
+  const tgtText=()=>`${target().toLocaleString('pt-BR',{maximumFractionDigits:2})}%`;
+  function marginStatus(v){const T=target();if(Math.abs(v-T)<0.005)return {text:'Na meta · '+tgtText(),cls:'green'};if(v>T)return{text:'Acima da meta',cls:'blue'};if(v>=10)return{text:'Abaixo da meta',cls:'yellow'};return{text:'Margem crítica',cls:'red'}}
+  function setText(id,v){const e=$(id);if(e)e.textContent=v}
+  function comm(){const price=safe(state.sale);return{percent:price*safe(state.commissionPct)/100,fixed:safe(state.commissionFixed),total:price*safe(state.commissionPct)/100+safe(state.commissionFixed)}}
+  function core(){const sale=safe(state.sale),purchase=safe(state.purchase),freight=safe(state.freight),tariff=safe(state.tariff),generalOther=safe(state.otherCosts),packaging=safe(state.packaging),ads=safe(state.ads),returns=safe(state.returnProvision),financial=safe(state.financialCosts),others=generalOther+packaging+ads+returns+financial,tariffByPct=safe(state.tariffPct)>0,tariffCalc=tariffByPct?sale*safe(state.tariffPct)/100+safe(state.tariffFixed):tariff,op=sale-purchase-freight-tariffCalc-others;
+    return{sale,purchase,freight,tariff:tariffCalc,tariffByPct,others,generalOther,packaging,ads,returns,financial,op,margin:sale?100*op/sale:0,commission:comm()}}
+  const sSouthEast = new Set(['PR','SC','RS','SP','RJ','MG']);
+  function interstate(origin,dest){if(origin===dest)return 0;if(state.imported==='imported')return 4;if(sSouthEast.has(origin)&&!sSouthEast.has(dest))return 7;return 12}
+  function isBuyerPayer(){return state.difalPayer==='buyer'||(state.difalPayer==='auto'&&state.buyerType==='contrib')}
+  function calc(uf, year=2027){
+    year=Number(year)===2026?2026:2027;
+    const base=core(),same=state.originUf===uf,
+      internal=safe(state.rates[uf]??UF.find(x=>x[0]===uf)?.[2]??0),fcpRate=safe(state.fcpRates[uf]??FCP_REF[uf]??0),
+      inter=interstate(state.originUf,uf),diff=Math.max(0,internal-inter),difalBase=safe(state.difalBase)>0?safe(state.difalBase):base.sale;
+    const eligible=Boolean(state.difalEnabled)&&!same&&state.buyerType!=='resale';
+    // Base única: valor × (interna − interestadual). Base dupla: retira o ICMS de origem e inclui o ICMS interno "por dentro".
+    const doubleBase=state.difalMethod==='double'&&internal<100?(difalBase-difalBase*inter/100)/(1-internal/100):difalBase;
+    const autoDifal=eligible?(state.difalMethod==='double'?Math.max(0,doubleBase*internal/100-difalBase*inter/100):difalBase*diff/100):0;
+    const manual=Object.prototype.hasOwnProperty.call(state.manualDifal,uf)&&state.manualDifal[uf]!==''&&state.manualDifal[uf]!==null;
+    const difal=manual&&eligible?safe(state.manualDifal[uf]):autoDifal;
+    const fcpPotential=eligible?(state.difalMethod==='double'?doubleBase:difalBase)*fcpRate/100:0;
+    const fcpApplies=Boolean(state.fcpApplies?.[uf]);
+    const fcp=eligible&&state.fcpEnabled&&fcpApplies?fcpPotential:0;
+    const sellerDifal=isBuyerPayer()?0:difal,sellerFcp=isBuyerPayer()?0:fcp;
+    const simple=state.taxRegime==='simples',das=simple?base.sale*safe(state.dasPct)/100:0;
+    const icmsPct=state.icmsOwnMode==='auto'?(same?internal:inter):safe(state.icmsOwnPct);
+    const icmsDebit=simple?0:base.sale*icmsPct/100;
+    const icmsCredit=Math.min(icmsDebit,safe(state.icmsCredit));
+    const icmsOwn=Math.max(0,icmsDebit-icmsCredit);
+    const icmsSt=safe(state.icmsStManual);
+    const ipi=year===2026||state.ipi2027Enabled?safe(state.ipiPerSale):0;
+    const selective=year===2027?safe(state.is2027PerSale):0;
+    const otherTax=base.sale*safe(state.extraTaxPct)/100+safe(state.extraTaxFixed);
+    // 2026 PIS/COFINS: valores brutos separados e crédito único informado pelo usuário.
+    // Tema 69/STF: ICMS destacado fora da base de PIS/Cofins (opção ativável).
+    const pisBase=Math.max(0,base.sale-(state.pisCofinsExcludeIcms?icmsDebit:0));
+    const pisGross=year===2026&&!simple?pisBase*safe(state.pisPct2026)/100:0;
+    const cofinsGross=year===2026&&!simple?pisBase*safe(state.cofinsPct2026)/100:0;
+    const pisCofinsCredit=year===2026?Math.min(pisGross+cofinsGross,safe(state.pisCofinsCredit2026)):0;
+    const pisCofins=Math.max(0,pisGross+cofinsGross-pisCofinsCredit);
+    // 2026 CBS/IBS de teste: para cenário padrão de operações regulares em conformidade,
+    // recolhimentos são compensáveis com PIS/COFINS ou dispensados; zero custo incremental.
+    const test2026Note=year===2026?'CBS 0,9% + IBS 0,1% em 2026: não somados novamente devido a compensação/dispensa nas hipóteses legais.':null;
+    const regularCBS=year===2027&&(!simple||state.cbsMode==='regular');
+    const effectiveCBS=regularCBS?Math.max(0,safe(state.cbsReference)-(state.cbsReduction?.1:0)):0;
+    const cbsBase=Math.max(0,base.sale-(state.cbsExcludeIcms?icmsDebit:0));
+    const cbsGross=regularCBS?cbsBase*effectiveCBS/100:0;
+    const ibsGross=regularCBS&&state.ibsEnabled?cbsBase*.001:0;
+    const cbsCredit=Math.min(cbsGross,safe(state.cbsCredit));
+    const ibsCredit=Math.min(ibsGross,safe(state.ibsCredit));
+    const cbs=cbsGross-cbsCredit,ibs=ibsGross-ibsCredit;
+    const ownSalesTaxes=das+icmsOwn+otherTax+pisCofins+cbs+ibs+icmsSt+ipi+selective;
+    const profitBeforeIncomeTax=base.op-base.commission.total-ownSalesTaxes-sellerDifal-sellerFcp;
+    // Provisão unitária de Lucro Real, não apuração fiscal trimestral/anual.
+    const taxableProxy=Math.max(0,profitBeforeIncomeTax+n(state.fiscalBaseAdjust));
+    const irpj=state.irCsllEnabled?taxableProxy*safe(state.irpjPct)/100:0;
+    const irpjExtra=state.irCsllEnabled?taxableProxy*Math.min(10,safe(state.irpjAdditionalPct))/100:0;
+    const csll=state.irCsllEnabled?taxableProxy*safe(state.csllPct)/100:0;
+    const ownTaxes=ownSalesTaxes+irpj+irpjExtra+csll;
+    const taxes=ownTaxes+sellerDifal+sellerFcp;
+    const profit=profitBeforeIncomeTax-irpj-irpjExtra-csll;
+    const marginal=base.sale?profit/base.sale*100:0;
+    return{year,uf,name:ufName(uf),internal,fcpRate,fcpPotential,fcpApplies,inter,diff,difalBase,difal,fcp,eligible,manual:manual&&eligible,
+      sellerDifal,sellerFcp,das,icmsPct,icmsDebit,icmsCredit,icmsOwn,icmsSt,ipi,selective,otherTax,
+      pisGross,cofinsGross,pisCofinsCredit,pisCofins,test2026Note,effectiveCBS,cbsGross,ibsGross,cbsCredit,ibsCredit,cbs,ibs,
+      ownSalesTaxes,profitBeforeIncomeTax,taxableProxy,irpj,irpjExtra,csll,ownTaxes,taxes,profit,margin:marginal,base};
+  }
+  function avgScenario(year){
+    if(state.homeAvgMode==='selected'){
+      const t=calc(state.selectedUf,year);
+      return {...t,modeDescription:`Destino único: ${t.name} (${t.uf}).`,nUfs:1};
+    }
+    const rows=UF.map(([code])=>calc(code,year));
+    const weights=rows.map(t=>safe(state.ufWeights?.[t.uf]));
+    const sum=weights.reduce((a,b)=>a+b,0);
+    const useWeights=state.homeAvgMode==='weighted'&&sum>0;
+    const combined=rows.reduce((a,t,i)=>{
+      const w=useWeights?weights[i]/sum:1/rows.length;
+      for(const key of ['profit','taxes','ownSalesTaxes','sellerDifal','sellerFcp','pisCofins','cbs','ibs','icmsOwn','irpj','irpjExtra','csll','taxableProxy','profitBeforeIncomeTax'])a[key]=(a[key]||0)+t[key]*w;
+      return a;
+    },{});
+    return {...combined,year,margin:core().sale?100*combined.profit/core().sale:0,nUfs:rows.length,
+      modeDescription:useWeights?`Média ponderada de ${weights.filter(w=>w>0).length} UFs com peso informado (pesos normalizados automaticamente).`:state.homeAvgMode==='weighted'?'Nenhum peso informado: usando média simples das 27 UFs até preencher a coluna Peso vendas.':'Média simples das 27 UFs (cada destino pesa 1/27).'};
+  }
+  // Executa um cálculo com valores temporários (sem alterar nem salvar o estado real).
+  function withState(ov,fn){const saved=state;state={...saved,...ov};try{return fn()}finally{state=saved}}
+  // Menor preço que atinge a margem alvo. A margem cresce com o preço dentro de cada faixa; "breaks" são os degraus (ex.: R$ 79).
+  function solvePrice(fn,goal,breaks,hi){
+    const edges=[0.01,...breaks.filter(b=>b>0.01&&b<hi).sort((a,b)=>a-b),hi];
+    for(let i=0;i<edges.length-1;i++){
+      let lo=edges[i],up=edges[i+1]-0.005;if(up<=lo)continue;
+      if(fn(up)<goal)continue;
+      if(fn(lo)>=goal)return Math.ceil(lo*100)/100;
+      for(let k=0;k<44;k++){const mid=(lo+up)/2;if(fn(mid)>=goal)up=mid;else lo=mid}
+      return Math.ceil(up*100)/100;
+    }
+    return null;
+  }
+  // Arredonda para final ,90 quando isso não piora a margem (preço psicológico).
+  function psych(p,fn,goal){if(p==null)return null;const r=Math.ceil(p+0.1)-0.1;return r>=p&&fn(r)>=goal-1e-9?Math.round(r*100)/100:p}
+  function homeMarginAt(year){return p=>withState({sale:p},()=>avgScenario(year).margin)}
+  function homeHi(){const d=core();return Math.max(500,40*(d.purchase+d.freight+d.others+safe(state.tariffFixed)+(safe(state.tariffPct)>0?0:d.tariff)+safe(state.commissionFixed))+100)}
+  function homeSolve(){const hi=homeHi(),T=target(),f26=homeMarginAt(2026),f27=homeMarginAt(2027);
+    const p26=solvePrice(f26,T,[],hi),p27=solvePrice(f27,T,[],hi),pb=solvePrice(p=>Math.min(f26(p),f27(p)),0,[],hi);
+    return{p26,p27,pb,r26:psych(p26,f26,T),r27:psych(p27,f27,T)}}
+  function fillFields(){document.querySelectorAll('[data-key]').forEach(el=>{const key=el.dataset.key;if(key in state){if(el.type==='checkbox')el.checked=!!state[key];else el.value=state[key]??''}})}
+  function selectUFs(){for(const id of ['originUf','selectedUf']){$(id).innerHTML=UF.map(([code,name])=>`<option value="${code}">${name} (${code})</option>`).join('')}}
+  function updateHome(){
+    const d=core(),a26=avgScenario(2026),a27=avgScenario(2027),s26=marginStatus(a26.margin),s27=marginStatus(a27.margin);
+    setText('homeMargin',pct(d.margin));
+    setText('homeSale',brl(d.sale));setText('homePurchase',brl(d.purchase));setText('homeML',brl(d.freight+d.tariff));
+    setText('homeExtra',brl(d.others));setText('homeProfit',brl(d.op));setText('homeCommission',brl(d.commission.total));
+    setText('homeNet2026',brl(a26.profit));setText('homeNet2027',brl(a27.profit));
+    setText('homeMargin2026',`Margem líquida: ${pct(a26.margin)}`);setText('homeMargin2027',`Margem líquida: ${pct(a27.margin)}`);
+    setText('homeTaxes2026',brl(a26.taxes));setText('homeTaxes2027',brl(a27.taxes));
+    setText('kpiMargin2026',pct(a26.margin));setText('kpiMargin2027',pct(a27.margin));
+    setText('homeDifference',`${a27.profit>=a26.profit?'+ ':'− '}${brl(Math.abs(a27.profit-a26.profit))}`);
+    for(const [yr,st] of [[2026,s26],[2027,s27]]){
+      const el=$('homeStatus'+yr);el.className='status '+st.cls;el.textContent=st.text;
+    }
+    $('homeStatus').className='status '+s27.cls;
+    setText('homeStatus',`2027: ${s27.text}`);
+    setText('homeAvgExplanation',a26.modeDescription);
+    setText('kpiNetLabel',a27.nUfs===1?`Destino ${state.selectedUf}`:'Média estimada dos destinos');
+    setText('homeTaxCaveat','2026: PIS/Cofins não cumulativos (créditos somente se informados), ICMS, DIFAL/FCP quando cabíveis e IRPJ/CSLL provisionados. 2027: CBS/IBS projetados substituem PIS/Cofins, demais tributos seguem parâmetros informados. Média é uma aproximação gerencial; confirme NCM, créditos, incidência de FCP e regras estaduais.');
+    setText('breakEven',brl(d.purchase+d.freight+d.tariff+d.others));
+    setText('kpiML',brl(d.freight+d.tariff));setText('kpiCommission',brl(d.commission.total));
+    const items=[{value:d.purchase,color:'#3b69de'},{value:d.freight+d.tariff,color:'#36b1ba'},{value:d.others,color:'#f2b958'},{value:Math.max(0,d.op),color:'#25a476'}];
+    const total=Math.max(d.sale,items.reduce((s,x)=>s+x.value,0),.01);
+    $('costBar').innerHTML=items.map(i=>`<div class="bar-seg" style="width:${i.value/total*100}%;background:${i.color}"></div>`).join('');
+    setText('targetPrice',brl((d.purchase+d.freight+d.tariff+d.others)/Math.max(.01,1-target()/100)));
+    const sol=homeSolve();lastSolve=sol;
+    const solTxt=p=>p==null?'Inatingível':brl(p);
+    setText('solve2026',solTxt(sol.p26));setText('solve2027',solTxt(sol.p27));setText('solveBreak',sol.pb==null?'Inatingível':brl(sol.pb));
+    const gap=(p,r)=>p==null?'Os percentuais (tarifa, impostos, comissão) consomem a meta.':(r&&r!==p?`Arredondado: ${brl(r)}. `:'')+(d.sale>0?`${p>=d.sale?'+':'−'} ${pct(Math.abs(100*(p-d.sale)/d.sale))} vs. preço atual`:'');
+    setText('solve2026sub',gap(sol.p26,sol.r26));setText('solve2027sub',gap(sol.p27,sol.r27));
+    $('btnApplySolve').disabled=sol.p27==null;
+    document.querySelectorAll('.tgtv').forEach(el=>el.textContent=tgtText());
+    // tarifa por percentual: mostra o valor calculado nos campos de tarifa em R$
+    document.querySelectorAll('[data-key="tariff"]').forEach(el=>{el.disabled=d.tariffByPct;el.classList.toggle('calc',d.tariffByPct);if(d.tariffByPct)el.value=d.tariff.toFixed(2);else if(document.activeElement!==el)el.value=state.tariff??''});
+    setText('tariffModeNote',d.tariffByPct?`Tarifa ML calculada: ${pct(state.tariffPct)} de ${brl(d.sale)} + ${brl(state.tariffFixed)} fixo = ${brl(d.tariff)} (campo em R$ bloqueado).`:'Tarifa ML informada em R$. Preencha “Tarifa ML em %” para que ela acompanhe o preço nas simulações.');
+    // projeção mensal
+    const units=safe(state.unitsMonth);setText('monthUnitsLabel',`${units.toLocaleString('pt-BR')} un./mês`);
+    setText('monthRevenue',brl(d.sale*units));setText('monthTaxes',brl(a27.taxes*units));
+    const extra=(a)=>state.irCsllEnabled&&safe(state.irpjAdditionalPct)===0?Math.max(0,(a.taxableProxy||0)*units-20000)*.10:0;
+    const x26=extra(a26),x27=extra(a27);
+    setText('monthNet2026',brl(a26.profit*units-x26));setText('monthNet2027',brl(a27.profit*units-x27));
+    setText('monthNote',units?`Considerando ${units.toLocaleString('pt-BR')} vendas/mês com o mesmo mix de destinos.${x27>0||x26>0?` Inclui adicional de IRPJ (10% sobre o lucro tributável que passar de R$ 20 mil/mês), como se este fosse o único produto: ${brl(x26)} em 2026 e ${brl(x27)} em 2027.`:' Lucro tributável abaixo de R$ 20 mil/mês: sem adicional de IRPJ neste produto.'}`:'Informe “Vendas por mês” nos dados do produto para projetar o resultado mensal.');
+    // sensibilidade
+    const steps=[-15,-10,-5,0,5,10,15];
+    $('sensRows').innerHTML=steps.map(v=>{const p=d.sale*(1+v/100);const r=withState({sale:p},()=>({a:avgScenario(2026),b:avgScenario(2027)}));const cls=x=>x<0?'dangertext':x>=target()?'positivetext':'';return `<tr><td class="${v===0?'base':''}">${v===0?'Preço atual':(v>0?'+':'')+v+'%'}</td><td class="num ${v===0?'base':''}">${brl(p)}</td><td class="num ${cls(r.a.margin)}">${brl(r.a.profit)}</td><td class="num">${pct(r.a.margin)}</td><td class="num ${cls(r.b.margin)}">${brl(r.b.profit)}</td><td class="num">${pct(r.b.margin)}</td></tr>`}).join('');
+  }
+
+  function updateSimple(){
+    const d=core(),a26=avgScenario(2026),a27=avgScenario(2027);
+    setText('simpleNet2026',brl(a26.profit));setText('simpleNet2027',brl(a27.profit));
+    setText('simpleMargin2026',pct(a26.margin));setText('simpleMargin2027',pct(a27.margin));
+    setText('simpleTaxes2026',brl(a26.taxes));setText('simpleTaxes2027',brl(a27.taxes));
+    setText('simpleDifference',(a27.profit>=a26.profit?'+ ':'− ')+brl(Math.abs(a27.profit-a26.profit)));
+    setText('simpleSaleSummary',brl(d.sale));setText('simplePurchaseSummary',brl(d.purchase));
+    setText('simpleMLSummary',brl(d.freight+d.tariff));setText('simpleOtherSummary',brl(d.others));setText('simpleCommissionSummary',brl(d.commission.total));
+    setText('simpleAverageMode',a26.modeDescription);
+    setText('simpleTarget',pct(target()));
+    setText('simpleSolve',lastSolve?(lastSolve.p27==null?'Inatingível':brl(lastSolve.p27)):'—');
+    for(const [year,t] of [[2026,a26],[2027,a27]]){
+      const s=marginStatus(t.margin),badge=$('simpleStatus'+year),money=$('simpleNet'+year);
+      badge.className='status '+s.cls;badge.textContent=s.text;
+      money.classList.toggle('negative',t.profit<0);money.classList.toggle('positive',t.profit>=0);
+    }
+  }
+
+  function updateCommission(){const d=core(),c=d.commission,after=d.op-c.total;setText('commNet',brl(after));setText('commBefore',brl(d.op));setText('commPercentVal',brl(c.percent));setText('commFixedVal',brl(c.fixed));setText('commMargin',pct(d.sale?100*after/d.sale:0))}
+  function adaptTaxInputs(){const simp=state.taxRegime==='simples';$('dasField').classList.toggle('hide',!simp);$('icmsOwnField').classList.toggle('hide',simp);$('cbsModeField').classList.toggle('hide',!simp);const reg=!simp||state.cbsMode==='regular';$('icmsOwnPct').disabled=state.icmsOwnMode==='auto';for(const id of ['cbsReference','cbsCredit','ibsCredit']){$(id).disabled=!reg}document.querySelectorAll('[data-key="ibsEnabled"],[data-key="cbsReduction"]').forEach(el=>el.disabled=!reg)}
+  function updateTax(){const year=Number(state.taxYearView)===2026?2026:2027,t=calc(state.selectedUf,year),st=marginStatus(t.margin);setText('taxDifal',brl(t.difal));setText('taxDifalPct',`Diferença: ${pct(t.diff)} · ${t.inter}% interestadual · FCP ref. ${pct(t.fcpRate)} ${t.fcpApplies?'(marcado)':'(conferir NCM)'}`);setText('taxNet',brl(t.profit));setText('taxNetPct',`Margem ${year}: ${pct(t.margin)}`);setText('taxTotal',brl(t.taxes));setText('detailDestLabel',`${t.name} · ${t.uf} · ${year}`);setText('detailDestName',t.name);setText('detailBig',brl(t.profit));$('detailBadge').className='status '+st.cls;setText('detailBadge',`Margem ${pct(t.margin)} · ${st.text}`);
+    const rows=[['Receita da venda',t.base.sale,false],['Compra',-t.base.purchase,false],['Frete ML',-t.base.freight,false],['Tarifa ML',-t.base.tariff,false],['Outros custos gerais',-t.base.generalOther,false],['Embalagem',-t.base.packaging,false],['Publicidade/Ads',-t.base.ads,false],['Provisão devoluções',-t.base.returns,false],['Despesas financeiras',-t.base.financial,false],['Comissão total',-t.base.commission.total,false],['DAS (Simples)',-t.das,false],[`ICMS próprio ${pct(t.icmsPct)} (após crédito)`, -t.icmsOwn,false],['ICMS-ST',-t.icmsSt,false],['IPI',-t.ipi,false],['Imposto seletivo 2027',-t.selective,false],['PIS 2026 (bruto)',-t.pisGross,true],['Cofins 2026 (bruto)',-t.cofinsGross,true],['Crédito PIS/Cofins 2026',t.pisCofinsCredit,true],['PIS/Cofins 2026 líquidos',-t.pisCofins,false],['Outros tributos',-t.otherTax,false],['CBS líquida de crédito',-t.cbs,false],['IBS líquido de crédito',-t.ibs,false],['DIFAL da operação',-t.difal,true],['DIFAL a cargo do vendedor',-t.sellerDifal,false],['FCP da operação',-t.fcp,true],['FCP a cargo do vendedor',-t.sellerFcp,false],['Lucro antes IRPJ/CSLL',t.profitBeforeIncomeTax,true],['IRPJ provisão',-t.irpj,false],['IRPJ adicional provisão',-t.irpjExtra,false],['CSLL provisão',-t.csll,false]];
+    $('taxBreakdown').innerHTML=rows.map(([label,value,note])=>`<div class="summaryrow ${note?'faded':''}"><span>${esc(label)}${note?' (informativo)':''}</span><strong>${value<0?'− ':''}${brl(Math.abs(value))}</strong></div>`).join('')+`<div class="summaryrow total"><span>Lucro líquido estimado</span><strong>${brl(t.profit)}</strong></div>`;
+    $('manualDifal').value=Object.prototype.hasOwnProperty.call(state.manualDifal,state.selectedUf)?state.manualDifal[state.selectedUf]:'';
+    const warnings=[];warnings.push('Via D’Água: regime Lucro Real confirmado. IRPJ/CSLL exibidos como provisão sobre o lucro unitário e não como apuração contábil-fiscal do período.');
+    if(state.icmsOwnMode==='manual'&&safe(state.icmsOwnPct)===0)warnings.push('ICMS próprio manual está em 0%: configure o débito e crédito real para não superestimar o lucro.');else if(state.icmsOwnMode==='auto')warnings.push('ICMS próprio estimado automaticamente com alíquota geral de referência; créditos ICMS e NCM real não são inferidos, revise-os.');
+    if(!t.eligible)warnings.push(t.uf===state.originUf?'Venda dentro da UF de origem: sem DIFAL interestadual.':'Perfil revenda: DIFAL não é calculado automaticamente; examine ST e ICMS próprios.');
+    if(isBuyerPayer()&&t.eligible)warnings.push('DIFAL é mostrado, mas não reduz lucro do vendedor porque foi atribuído ao comprador.');
+    if(t.manual)warnings.push('DIFAL substituído por valor manual neste destino.');
+    if(state.fcpEnabled)warnings.push('FCP de referência está preenchido nas 27 UFs; somente as UFs com “Incide” marcado entram no cálculo. Confirme NCM e regras da UF, inclusive FCP-ST e base apropriada.');
+    if(year===2027){warnings.push(`CBS projetada em ${pct(t.effectiveCBS)}, sujeita à fixação oficial; IBS ${state.ibsEnabled?'0,10%':'desativado'}. Não há PIS/Cofins nessa projeção. Revise os créditos reais.`);}
+    else{warnings.push(`2026: PIS ${pct(state.pisPct2026)} e Cofins ${pct(state.cofinsPct2026)} para regime não cumulativo, sujeito a exceções por NCM; crédito informado ${brl(t.pisCofinsCredit)}. ${t.test2026Note}`);}
+
+    setText('taxWarnings',warnings.join(' '));adaptTaxInputs()}
+  function sortUF(rows){const x=$('ufSort').value;rows.sort((a,b)=>x==='netDesc'?b.profit-a.profit:x==='netAsc'?a.profit-b.profit:x==='difalDesc'?b.difal-a.difal:x==='difalAsc'?a.difal-b.difal:a.name.localeCompare(b.name,'pt-BR'));return rows}
+  function updateTable(){const query=$('ufSearch').value.trim().toLowerCase();const data=sortUF(UF.map(r=>calc(r[0],state.taxYearView)).filter(t=>t.uf.toLowerCase().includes(query)||t.name.toLowerCase().includes(query)));
+    $('ufRows').innerHTML=data.map(t=>`<tr class="${t.uf===state.selectedUf?'selected':''}"><td><span class="ufbadge">${t.uf}</span>${esc(t.name)}</td><td class="num"><input class="ratefield" aria-label="ICMS interno ${esc(t.uf)}" type="number" step="0.1" min="0" max="100" data-rate="${t.uf}" value="${t.internal}"></td><td class="num"><input class="ratefield" aria-label="FCP referência ${esc(t.uf)}" type="number" step="0.1" min="0" max="20" data-fcp="${t.uf}" value="${t.fcpRate}"></td><td><label class="inline-check" title="Aplicar o FCP à venda quando o NCM estiver sujeito"><input aria-label="Incidência do FCP em ${esc(t.uf)}" type="checkbox" data-fcp-applies="${t.uf}" ${t.fcpApplies?'checked':''} ${t.fcpRate===0?'disabled':''}> ${t.fcpApplies?'Sim':'Conferir'}</label></td><td class="num">${pct(t.inter)}</td><td class="num">${t.eligible?pct(t.diff):'—'}</td><td class="num strongcell">${brl(t.difal)}${t.manual?' *':''}</td><td class="num">${brl(t.fcp)}${(!t.fcp&&t.fcpPotential>0)?` <small title="FCP potencial se aplicável: ${brl(t.fcpPotential)}">(pot. ${brl(t.fcpPotential)})</small>`:''}</td><td class="num"><input class="ratefield" title="Peso da UF na média ponderada de vendas" aria-label="Peso vendas ${esc(t.uf)}" type="number" step="0.1" min="0" max="100000" data-weight="${t.uf}" value="${safe(state.ufWeights?.[t.uf])}"></td><td class="num strongcell ${t.profit<0?'dangertext':'positivetext'}">${brl(t.profit)}</td><td class="num">${pct(t.margin)}</td><td><button class="button soft small" data-goto="${t.uf}" aria-label="Detalhar ${esc(t.name)}">Ver</button></td></tr>`).join('')||`<tr><td colspan="12" class="empty">Nenhum estado encontrado.</td></tr>`;
+    setText('tableFoot',`${data.length} destino(s). Ano ${state.taxYearView}. Informe Peso vendas para usar a média ponderada; pesos são normalizados. A alíquota FCP está preenchida mas é uma referência para mercadorias eventualmente sujeitas. FCP só entra no lucro quando marcado para a UF e elegível na operação. Difal com *: ajuste manual.`)
+  }
+  function renderHistory(){const items=state.history||[];setText('historyCount',`(${items.length})`);$('historyList').innerHTML=items.length?items.map(item=>{const s=item.snapshot||{},stamp=new Date(item.created).toLocaleString('pt-BR');return `<div class="historyitem"><div><div class="hname">${esc(s.product||'Produto sem nome')}</div><div class="hmeta">${esc(stamp)} · ${esc(s.originUf||'SC')} → ${esc(s.selectedUf||'SP')} · Venda ${brl(s.sale||0)}</div></div><div class="top-pipe"><div><div class="hnumber">${brl(item.profit||0)}</div><div class="hmeta right">2027 · margem ${pct(item.margin||0)}${item.profit26!=null?` · 2026: ${brl(item.profit26)} (${pct(item.margin26)})`:''}</div></div><button class="button soft small" data-load="${item.id}">Carregar</button><button class="button danger small" data-delete="${item.id}" aria-label="Excluir">×</button></div></div>`}).join(''):`<div class="empty"><strong>Nenhuma simulação salva</strong>Preencha o produto e clique em “Salvar simulação” no topo.</div>`}
+  function render(){updateHome();updateSimple();updateCommission();updateTax();updateTable();renderHistory();updateStudy();renderStudies()}
+  function tab(name){if(!$('pane-'+name))name='home';document.querySelectorAll('.navbutton').forEach(el=>{const on=el.dataset.tab===name;el.classList.toggle('active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.pane').forEach(el=>el.classList.toggle('active',el.id==='pane-'+name));try{history.replaceState(null,'','#'+name)}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
+  function download(filename,content,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  function csvCell(v){const t=String(v??'');return '"'+t.replace(/"/g,'""')+'"'}
+  function exportCsv(){const columns=['UF','Estado','ICMS interno (%)','FCP referência (%)','FCP marcado como incidente','FCP potencial (R$)','Alíquota interestadual (%)','Diferença (%)','DIFAL operação (R$)','FCP operação (R$)','DIFAL vendedor (R$)','FCP vendedor (R$)','IRPJ provisão (R$)','IRPJ adicional (R$)','CSLL provisão (R$)','PIS/Cofins 2026 (R$)','CBS 2027 (R$)','IBS 2027 (R$)','Peso vendas (valor informado)','Tributos próprios (R$)','Lucro líquido estimado (R$)','Margem líquida (%)'];const rows=UF.map(u=>{const t=calc(u[0],state.taxYearView);return[t.uf,t.name,t.internal,t.fcpRate,t.fcpApplies?"SIM":"NÃO",t.fcpPotential,t.inter,t.diff,t.difal,t.fcp,t.sellerDifal,t.sellerFcp,t.irpj,t.irpjExtra,t.csll,t.pisCofins,t.cbs,t.ibs,safe(state.ufWeights?.[t.uf]),t.ownTaxes,t.profit,t.margin]});const csv='\ufeff'+[columns,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v)).join(';')).join('\r\n');download('CCPS_DIFAL_'+state.taxYearView+'_por_UF.csv',csv,'text/csv;charset=utf-8');notify('Tabela CSV exportada.')}
+  function saveHistory(){const t=avgScenario(2027),t26=avgScenario(2026);const snapshot=clone(state);delete snapshot.history;delete snapshot.studies;delete snapshot.study;state.history.unshift({id:String(Date.now())+String(Math.floor(Math.random()*10000)),created:new Date().toISOString(),profit:t.profit,margin:t.margin,profit26:t26.profit,margin26:t26.margin,snapshot});state.history=state.history.slice(0,200);persist();renderHistory();notify('Simulação salva neste navegador.')}
+  function copySummary(){const t=calc(state.selectedUf,state.taxYearView),d=core(),a26=avgScenario(2026),a27=avgScenario(2027);const content=`CCPS · ${state.product||'Produto sem nome'}\nVenda: ${brl(d.sale)}\nCompra: ${brl(d.purchase)}\nFrete ML: ${brl(d.freight)}\nTarifa ML: ${brl(d.tariff)}\nOutros custos (total): ${brl(d.others)}\nEmbalagem: ${brl(d.packaging)}\nPublicidade: ${brl(d.ads)}\nProvisão devoluções: ${brl(d.returns)}\nDespesas financeiras: ${brl(d.financial)}\nMargem operacional (sem comissões/tributos): ${pct(d.margin)}\nComissões: ${brl(d.commission.total)}\nOrigem: ${state.originUf} · Destino: ${state.selectedUf}\nDIFAL estimado: ${brl(t.difal)}\nFCP estimado: ${brl(t.fcp)}\nIRPJ provisão: ${brl(t.irpj)}\nCSLL provisão: ${brl(t.csll)}\nTributos atribuídos ao vendedor: ${brl(t.taxes)}\nLucro líquido simulado: ${brl(t.profit)}\nMargem líquida simulada para UF de destino ${t.uf} em ${state.taxYearView}: ${pct(t.margin)}\nVisão Geral (${a26.modeDescription}):\n2026 líquido ${brl(a26.profit)} | margem ${pct(a26.margin)} | impostos ${brl(a26.taxes)}\n2027 líquido ${brl(a27.profit)} | margem ${pct(a27.margin)} | impostos ${brl(a27.taxes)}\nSimulação gerencial; conferir legislação e NCM.`;
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(content).then(()=>notify('Resumo copiado.'),()=>fallbackCopy(content));else fallbackCopy(content)}
+  function fallbackCopy(content){const input=document.createElement('textarea');input.value=content;document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}input.remove();notify(ok?'Resumo copiado.':'Não foi possível copiar automaticamente.')} 
+  /* ===================== ESTUDO DE PRODUTO · MERCADO LIVRE ===================== */
+  const S=()=>state.study;
+  const newId=()=>String(Date.now())+String(Math.floor(Math.random()*10000));
+  function studyFees(p,s=S()){
+    const pctFee=safe(s.listingType==='premium'?s.feePremium:s.feeClassic),under=p<79;
+    let fixed=0;
+    if(under)fixed=s.fixedFeeMode==='manual'?safe(s.fixedFeeManual):(['flex','own'].includes(s.logistics)?(ML_FIXED_BANDS.find(b=>p<b[0])||[0,0])[1]:0);
+    const freight=under?safe(s.freightUnder79):safe(s.freightOver79);
+    return{pctFee,fixed,tariff:p*pctFee/100+fixed,freight};
+  }
+  function studyOv(p,s=S()){const f=studyFees(p,s);return{sale:p,purchase:safe(s.cost),freight:f.freight,tariff:f.tariff,tariffPct:0,tariffFixed:0,otherCosts:safe(s.packaging),packaging:0,ads:p*safe(s.adsPct)/100,returnProvision:p*safe(s.returnsPct)/100,financialCosts:0,difalBase:0,manualDifal:{}}}
+  function studyEval(p,s=S()){const fees=studyFees(p,s);return withState(studyOv(p,s),()=>({p,fees,a26:avgScenario(2026),a27:avgScenario(2027)}))}
+  const studyMarginFn=(year,s=S())=>p=>withState(studyOv(p,s),()=>avgScenario(year).margin);
+  const STUDY_BREAKS=[19,49,79];
+  function quantile(a,q){if(!a.length)return null;const pos=(a.length-1)*q,lo=Math.floor(pos),hi=Math.ceil(pos);return a[lo]+(a[hi]-a[lo])*(pos-lo)}
+  function compStats(s=S()){
+    const list=s.competitors.filter(c=>safe(c.price)>0),prices=list.map(c=>safe(c.price)).sort((a,b)=>a-b),share=f=>list.length?list.filter(f).length/list.length:0;
+    return{n:list.length,list,prices,min:prices[0]??null,max:prices[prices.length-1]??null,p25:quantile(prices,.25),median:quantile(prices,.5),p75:quantile(prices,.75),
+      mean:prices.length?prices.reduce((a,b)=>a+b,0)/prices.length:null,fullShare:share(c=>c.full),premiumShare:share(c=>c.type==='premium'),freeShare:share(c=>c.free),
+      sold:list.reduce((a,c)=>a+safe(c.sold),0),topSold:list.reduce((a,c)=>Math.max(a,safe(c.sold)),0)};
+  }
+  function studyAnalysis(s=S()){
+    const T=target(),st=compStats(s),cost=safe(s.cost),planned=safe(s.plannedPrice),units=safe(s.unitsMonth),stock=safe(s.stockQty);
+    const hi=Math.max(500,40*(cost+safe(s.packaging)+safe(s.freightOver79)+10)+100);
+    const f26=studyMarginFn(2026,s),f27=studyMarginFn(2027,s),worst=p=>Math.min(f26(p),f27(p));
+    const ready=cost>0;
+    const p26=ready?solvePrice(f26,T,STUDY_BREAKS,hi):null,p27=ready?solvePrice(f27,T,STUDY_BREAKS,hi):null,pb=ready?solvePrice(worst,0,STUDY_BREAKS,hi):null;
+    const r27=psych(p27,f27,T);
+    const ref=planned>0?planned:(st.median??r27??p27);
+    const refSource=planned>0?'Seu preço planejado':st.median!=null?'Mediana dos concorrentes':'Preço sugerido p/ meta 2027';
+    const ev=ready&&ref?studyEval(ref,s):null;
+    // nota de viabilidade (0–100)
+    const mRef=ev?Math.min(ev.a26.margin,ev.a27.margin):0;
+    const sMargin=ev?Math.max(0,Math.min(40,40*mRef/T)):0;
+    const rc=safe(s.resultsCount);
+    let sComp=rc>0?(rc<100?20:rc<500?16:rc<2000?12:rc<10000?7:4):st.n>0?(st.n<=5?16:st.n<=15?12:st.n<=30?9:6):10;
+    if(st.fullShare>.5)sComp-=4;if(st.topSold>=5000)sComp-=3;sComp=Math.max(0,sComp);
+    let sDemand={low:6,medium:13,high:20}[s.demand]??13;if(st.sold>=1000&&s.demand!=='high')sDemand=Math.min(20,sDemand+3);
+    const fitPrice=planned>0?planned:(r27??p27);
+    let sFit=fitPrice==null?0:5;
+    if(st.median&&fitPrice){const ratio=fitPrice/st.median;sFit=ratio<=1?10:ratio<=1.05?8:ratio<=1.1?6:ratio<=1.2?3:0}
+    const roi=ev&&cost>0?100*ev.a27.profit/cost:0;
+    const sRoi=roi>=50?10:roi>=30?7:roi>=15?4:roi>0?2:0;
+    const score=ready?Math.round(sMargin+sComp+sDemand+sFit+sRoi):0;
+    const verdict=!ready?{t:'Preencha o custo',c:'mid'}:score>=70?{t:'Recomendado testar',c:'good'}:score>=50?{t:'Viável com ajustes',c:'mid'}:{t:'Não recomendado',c:'bad'};
+    const confidence=st.n>=8?`Confiança alta · ${st.n} concorrentes registrados`:st.n>=3?`Confiança média · ${st.n} concorrentes (ideal: 8 ou mais)`:'Confiança baixa · registre concorrentes para validar o preço';
+    const monthly=ev?ev.a27.profit*units:0,capital=stock*cost,monthsStock=units>0?stock/units:null,payback=monthly>0?capital/monthly:null;
+    // recomendações automáticas
+    const ins=[],add=(c,t)=>ins.push({c,t});
+    if(!ready)add('info','Informe o custo de compra por unidade para iniciar o estudo.');
+    else{
+      if(p27==null)add('bad',`Meta de ${tgtText()} inatingível: tarifa, Ads, devoluções, comissões e impostos em % consomem a margem. Reduza percentuais ou reveja a meta.`);
+      if(st.median&&p27){const g=100*(p27/st.median-1);
+        if(g>10)add('bad',`O preço para a meta (${brl(p27)}) fica ${pct(g)} acima da mediana dos concorrentes (${brl(st.median)}). Negocie o custo (alvo: ~${brl(cost*st.median/p27)}), reduza frete/Ads ou venda em kit.`);
+        else if(g>0)add('warn',`Preço da meta ${pct(g)} acima da mediana: competitivo apenas com boa reputação, Full ou anúncio Premium.`);
+        else add('good',`A meta é atingida ${pct(-g)} abaixo da mediana (${brl(st.median)}): há espaço para competir por preço ou ganhar margem extra.`)}
+      if(st.min&&pb&&st.min<pb)add('warn',`O concorrente mais barato (${brl(st.min)}) vende abaixo do seu preço mínimo sem prejuízo (${brl(pb)}). Verifique se é o mesmo material/qualidade.`);
+      if(ref&&ref>=70&&ref<79)add('info','Preço perto de R$ 79: a partir desse valor o frete grátis é obrigatório e o custo de envio passa para você.');
+      if(ref&&ref>=79&&ref<95){const below=studyEval(78.9,s);if(below.a27.profit>ev.a27.profit)add('warn',`Vender a R$ 78,90 renderia ${brl(below.a27.profit)} por venda em 2027 (contra ${brl(ev.a27.profit)}) por evitar o frete obrigatório. Avalie.`)}
+      if(st.n>0&&st.fullShare>.5)add('warn',`${pct(100*st.fullShare)} dos concorrentes usam Full: entrega rápida é o padrão nesta busca. Considere o Full.`);
+      if(st.n>0&&st.premiumShare>.5&&s.listingType==='classic')add('info','A maioria dos concorrentes usa anúncio Premium (parcelamento sem juros). Simule o Premium para comparar.');
+      if(st.n>0&&st.n<5)add('info','Poucos concorrentes registrados: colete ao menos 8 anúncios equivalentes para uma nota confiável.');
+      if(safe(s.adsPct)===0)add('info','Nenhum valor para Mercado Ads: no lançamento costuma ser necessário investir em anúncios. Simule alguns % do preço.');
+      if(ev){
+        if(ev.a27.profit<0)add('bad',`No preço de referência há prejuízo de ${brl(Math.abs(ev.a27.profit))} por venda em 2027.`);
+        const d=ev.a27.profit-ev.a26.profit;if(Math.abs(d)>=.01)add(d>=0?'good':'warn',`Com a reforma (2027) o lucro por venda ${d>=0?'aumenta':'cai'} ${brl(Math.abs(d))} no preço de referência.`);
+        if(roi>0)add(roi>=30?'good':'info',`Retorno de ${pct(roi)} sobre o custo por unidade vendida (2027).`);
+      }
+      if(capital>0&&monthsStock)add('info',`Lote inicial de ${stock.toLocaleString('pt-BR')} un. custa ${brl(capital)} e gira em ~${monthsStock.toLocaleString('pt-BR',{maximumFractionDigits:1})} mês(es)${payback?`; o lucro paga o lote em ~${payback.toLocaleString('pt-BR',{maximumFractionDigits:1})} mês(es)`:''}.`);
+    }
+    return{T,st,cost,planned,units,stock,p26,p27,pb,r27,ref,refSource,ev,score,verdict,confidence,parts:[['Margem no preço ref.',sMargin,40],['Concorrência',sComp,20],['Procura',sDemand,20],['Posição de preço',sFit,10],['Retorno s/ custo',sRoi,10]],roi,monthly,capital,monthsStock,payback,ins};
+  }
+  function scoreRing(score,cls,ready){const r=50,c=2*Math.PI*r,col={good:'#0f9468',mid:'#b57a11',bad:'#cb4758'}[cls];
+    return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#e9eff7" stroke-width="11"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*score/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" font-size="30" fill="#132b50">${ready?score:'—'}</text><text x="60" y="84" text-anchor="middle" font-size="11" fill="#7b8aa1">de 100</text>`}
+  function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+  function drawStrip(an){
+    const svg=$('priceStrip'),W=800,L=24,Rt=24,axisY=124,st=an.st,s=S();
+    const marks=[];
+    if(an.pb)marks.push({x:an.pb,label:'Mínimo '+brl(an.pb),col:'#8794a8',dash:'4 4'});
+    if(an.p27)marks.push({x:an.p27,label:'Meta 2027 '+brl(an.p27),col:'#132b50',dash:''});
+    if(an.planned>0)marks.push({x:an.planned,label:'Seu preço '+brl(an.planned),col:'#13878f',dash:''});
+    const vals=[...st.prices,...marks.map(m=>m.x)];
+    if(!vals.length){svg.innerHTML='<text x="400" y="80" text-anchor="middle" class="mlabel" style="fill:#7b8aa1">Preencha o custo e registre concorrentes para ver o gráfico</text>';return}
+    let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<2){lo-=5;hi+=5}const pad=(hi-lo)*.08;lo=Math.max(0,lo-pad);hi+=pad;
+    const X=v=>L+(v-lo)/(hi-lo)*(W-L-Rt);let h='';
+    const step=niceStep((hi-lo)/5);h+='<g class="axis">';
+    for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){h+=`<line x1="${X(v)}" x2="${X(v)}" y1="${axisY}" y2="${axisY+4}" stroke="#c6d2e2"/><text x="${X(v)}" y="${axisY+17}" text-anchor="middle">${brl(v).replace(',00','')}</text>`}
+    h+=`<line x1="${L}" x2="${W-Rt}" y1="${axisY}" y2="${axisY}" stroke="#c6d2e2"/></g>`;
+    if(st.p25!=null&&st.n>=3)h+=`<rect x="${X(st.p25)}" y="60" width="${Math.max(2,X(st.p75)-X(st.p25))}" height="58" rx="4" fill="#e7eefc"/>`;
+    if(st.median!=null)h+=`<line x1="${X(st.median)}" x2="${X(st.median)}" y1="60" y2="${axisY}" stroke="#2f6be0" stroke-width="2"/><text x="${X(st.median)}" y="56" text-anchor="middle" font-size="10" fill="#2f6be0" font-weight="800">mediana</text>`;
+    if(79>lo&&79<hi)h+=`<line x1="${X(79)}" x2="${X(79)}" y1="60" y2="${axisY}" stroke="#b9c5d6" stroke-dasharray="2 3"/><text x="${X(79)+4}" y="${axisY-6}" font-size="10" fill="#8794a8">R$ 79</text>`;
+    // pontos (empilha os que se sobrepõem)
+    const lanes=[];const dots=st.list.map(c=>({c,x:X(safe(c.price))})).sort((a,b)=>a.x-b.x);
+    for(const d of dots){let lane=0;while(lanes[lane]!=null&&d.x-lanes[lane]<13)lane++;lanes[lane]=d.x;d.y=89+(lane%2?1:-1)*Math.ceil(lane/2)*12;d.y=Math.max(66,Math.min(112,d.y))}
+    for(const d of dots){const tip=`${esc(d.c.title||'Concorrente')} · ${brl(d.c.price)}${safe(d.c.sold)?` · ${safe(d.c.sold).toLocaleString('pt-BR')} vendidos`:''}${d.c.full?' · Full':''}`;
+      h+=`<circle class="dot" cx="${d.x}" cy="${d.y}" r="6"/><circle cx="${d.x}" cy="${d.y}" r="11" fill="transparent" data-tip="${tip}"><title>${tip}</title></circle>`}
+    // marcadores com rótulos sem colisão
+    const rows=[];marks.sort((a,b)=>a.x-b.x).forEach(m=>{const x=X(m.x),w=m.label.length*6.3+8;let r=0;while(rows[r]!=null&&x-w/2<rows[r]+4)r++;rows[r]=x+w/2;const y=14+r*15;
+      const anchor=x<70?'start':x>W-70?'end':'middle';h+=`<line x1="${x}" x2="${x}" y1="${y+4}" y2="${axisY}" stroke="${m.col}" stroke-width="2" ${m.dash?`stroke-dasharray="${m.dash}"`:''}/><text class="mlabel" x="${x}" y="${y}" text-anchor="${anchor}">${m.label}</text>`});
+    svg.innerHTML=h;
+  }
+  function renderComps(){const s=S();
+    $('compRows').innerHTML=s.competitors.length?s.competitors.map((c,i)=>`<tr><td>${i+1}</td><td class="c-title"><input type="text" data-ci="${i}" data-cf="title" value="${esc(c.title)}" placeholder="Título ou vendedor"></td><td class="c-num"><input type="number" min="0" step="0.01" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td class="c-num"><input type="number" min="0" step="1" data-ci="${i}" data-cf="sold" value="${esc(c.sold)}" placeholder="0"></td><td><select data-ci="${i}" data-cf="type"><option value="classic" ${c.type!=='premium'?'selected':''}>Clássico</option><option value="premium" ${c.type==='premium'?'selected':''}>Premium</option></select></td><td><input type="checkbox" data-ci="${i}" data-cf="full" ${c.full?'checked':''} aria-label="Full"></td><td><input type="checkbox" data-ci="${i}" data-cf="free" ${c.free?'checked':''} aria-label="Frete grátis"></td><td style="min-width:150px"><div class="inputgroup" style="flex-wrap:nowrap"><input type="url" data-ci="${i}" data-cf="url" value="${esc(c.url)}" placeholder="https://…">${/^https?:\/\//i.test(c.url||'')?`<a class="button alt small" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir anúncio">↗</a>`:''}</div></td><td><button type="button" class="button danger small" data-delcomp="${i}" aria-label="Remover concorrente">×</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty"><strong>Nenhum concorrente registrado</strong>Use “Buscar no Mercado Livre”, anote os anúncios equivalentes e clique em “＋ Concorrente” ou cole vários de uma vez.</td></tr>`}
+  function fillStudy(){const s=S();document.querySelectorAll('[data-study]').forEach(el=>{const v=s[el.dataset.study];el.value=v??''});renderComps()}
+  let lastStudy=null;
+  function updateStudy(){
+    const s=S(),an=studyAnalysis(s),st=an.st,ready=an.cost>0;lastStudy=an;
+    setText('studyIdLabel',s.id?'Estudo salvo · edições pendentes ficam no rascunho':'Novo estudo (rascunho)');
+    $('scoreRing').innerHTML=scoreRing(an.score,an.verdict.c,ready);
+    const v=$('studyVerdict');v.textContent=an.verdict.t;v.className='verdict '+an.verdict.c;
+    setText('studyConfidence',ready?an.confidence:'Os resultados aparecem assim que o custo for informado.');
+    $('scoreParts').innerHTML=an.parts.map(([l,val,max])=>`<div class="scorepart"><span>${l}</span><div class="track"><i style="width:${ready?100*val/max:0}%"></i></div><b>${ready?Math.round(val):0}/${max}</b></div>`).join('');
+    const sol=(p)=>p==null?(ready?'Inatingível':'—'):brl(p);
+    setText('stSuggested',sol(an.p27));setText('stSuggestedSub',an.r27&&an.r27!==an.p27?`Arredondado: ${brl(an.r27)} · 2026: ${sol(an.p26)}`:`2026: ${sol(an.p26)}`);
+    setText('stBreak',sol(an.pb));
+    setText('stMedian',st.median!=null?brl(st.median):'—');setText('stMedianSub',st.n?`${st.n} concorrente(s) · ${brl(st.min)} a ${brl(st.max)}`:'Sem concorrentes registrados');
+    setText('stRef',an.ref&&ready?brl(an.ref):'—');setText('stRefSub',an.refSource);
+    const e=an.ev;
+    setText('stNet26',e?brl(e.a26.profit):'—');setText('stMargin26',e?`Margem ${pct(e.a26.margin)} · impostos ${brl(e.a26.taxes)}`:'');
+    setText('stNet27',e?brl(e.a27.profit):'—');setText('stMargin27',e?`Margem ${pct(e.a27.margin)} · impostos ${brl(e.a27.taxes)}`:'');
+    for(const [id,val] of [['stNet26',e?.a26.profit],['stNet27',e?.a27.profit]]){const el=$(id);el.style.color=val<0?'#c13750':''}
+    setText('stMonthly',e?brl(an.monthly):'—');setText('stMonthlySub',`${an.units.toLocaleString('pt-BR')} vendas/mês no preço de referência`);
+    setText('stCapital',brl(an.capital));setText('stCapitalSub',an.stock?`${an.stock.toLocaleString('pt-BR')} un. × ${brl(an.cost)}${an.payback?` · retorno em ~${an.payback.toLocaleString('pt-BR',{maximumFractionDigits:1})} mês(es)`:''}`:'Informe o lote inicial');
+    const icon={good:'✓',warn:'!',bad:'×',info:'i'};
+    $('studyInsights').innerHTML=an.ins.map(i=>`<li class="${i.c}"><span class="ic">${icon[i.c]}</span><span>${esc(i.t)}</span></li>`).join('');
+    // estatísticas
+    const stat=(l,v)=>`<div><div class="small-label">${l}</div><div class="stv">${v}</div></div>`;
+    $('compStats').innerHTML=stat('Anúncios',st.n)+stat('Menor',st.min!=null?brl(st.min):'—')+stat('P25',st.p25!=null?brl(st.p25):'—')+stat('Mediana',st.median!=null?brl(st.median):'—')+stat('Média',st.mean!=null?brl(st.mean):'—')+stat('P75',st.p75!=null?brl(st.p75):'—')+stat('Usam Full',st.n?pct(100*st.fullShare):'—')+stat('Vendidos (soma)',st.sold.toLocaleString('pt-BR'));
+    drawStrip(an);
+    // preços candidatos
+    const cands=[];const addC=(l,p,hint)=>{if(p!=null&&p>0&&!cands.some(c=>Math.abs(c.p-p)<.005))cands.push({l,p,hint})};
+    if(ready){addC('Menor preço da concorrência',st.min);addC('P25 da concorrência',st.p25);addC('Mediana da concorrência',st.median);addC('Média da concorrência',st.mean);addC('P75 da concorrência',st.p75);
+      addC('Seu preço planejado',an.planned||null);addC(`Sugerido p/ meta ${tgtText()} · 2026`,an.p26);addC(`Sugerido p/ meta ${tgtText()} · 2027`,an.p27);addC('Sugerido arredondado (,90)',an.r27);addC('Mínimo sem prejuízo',an.pb);
+      if(an.ref>=79&&an.ref<110)addC('Logo abaixo do frete obrigatório',78.9)}
+    cands.sort((a,b)=>a.p-b.p);
+    $('candRows').innerHTML=cands.length?cands.map(c=>{const r=studyEval(c.p,s);const cls=m=>m<0?'dangertext':m>=an.T?'positivetext':'';return `<tr class="${Math.abs(c.p-an.planned)<.005?'selected':''}"><td>${esc(c.l)}</td><td class="num strongcell">${brl(c.p)}</td><td class="num">${brl(r.fees.tariff)} <small>(${pct(r.fees.pctFee)}${r.fees.fixed?' + fixo':''})</small></td><td class="num">${brl(r.fees.freight)}</td><td class="num ${cls(r.a26.margin)}">${brl(r.a26.profit)}</td><td class="num">${pct(r.a26.margin)}</td><td class="num strongcell ${cls(r.a27.margin)}">${brl(r.a27.profit)}</td><td class="num">${pct(r.a27.margin)}</td><td class="num">${brl(r.a27.profit*an.units)}</td><td><button type="button" class="button soft small" data-useprice="${c.p.toFixed(2)}">Usar</button></td></tr>`}).join(''):`<tr><td colspan="10" class="empty"><strong>Sem preços para comparar</strong>Informe o custo do produto e registre concorrentes.</td></tr>`;
+    setText('candNote',`Destinos: ${(withState(studyOv(an.ref||100,s),()=>avgScenario(2027)).modeDescription||'').replace(/\.$/,'')}`);
+    // título e checklist
+    const t=String(s.title||''),tc=$('titleCount');tc.textContent=`${t.length}/60`;tc.classList.toggle('over',t.length>60);
+    const tips=[];if(t.length>60)tips.push('Título acima de 60 caracteres: o ML corta o excedente.');if(/promo|frete gr[aá]tis|oferta|desconto|barato/i.test(t))tips.push('Evite palavras de promoção/condição no título.');if(t.length>8&&t===t.toUpperCase()&&/[A-Z]/.test(t))tips.push('Evite título todo em maiúsculas.');
+    const words=t.toLowerCase().split(/\s+/).filter(w=>w.length>3),dup=words.filter((w,i)=>words.indexOf(w)!==i);if(dup.length)tips.push(`Palavra repetida: “${dup[0]}”.`);
+    setText('titleTips',tips.length?tips.join(' '):'Use as palavras que o comprador digita: produto + marca + modelo + medida. Evite “promoção”, “frete grátis” e caixa alta.');
+    const done=CHECKLIST.filter(([k])=>s.checklist[k]).length;setText('checkCount',`${done}/${CHECKLIST.length} itens`);
+    $('studyChecklist').innerHTML=CHECKLIST.map(([k,l])=>`<label class="checkline"><input type="checkbox" data-check="${k}" ${s.checklist[k]?'checked':''}><span>${esc(l)}</span></label>`).join('');
+  }
+  function studySummary(an){return{score:an.score,verdict:an.verdict.t,vcls:an.verdict.c,cost:an.cost,median:an.st.median,p27:an.p27,margin27:an.ev?an.ev.a27.margin:null,monthly:an.monthly,n:an.st.n,ref:an.ref}}
+  function renderStudies(){const list=[...(state.studies||[])].sort((a,b)=>(b.summary?.score||0)-(a.summary?.score||0));
+    $('studyRows').innerHTML=list.length?list.map((it,i)=>{const m=it.summary||{};return `<tr class="${it.id===S().id?'selected':''}"><td><span class="rankbadge">${i+1}</span>${esc(it.study?.name||'Sem nome')}</td><td class="num"><span class="scorechip ${m.vcls||'mid'}">${m.score??'—'}</span></td><td>${esc(m.verdict||'')}</td><td class="num">${brl(m.cost)}</td><td class="num">${m.median!=null?brl(m.median):'—'}</td><td class="num">${m.p27!=null?brl(m.p27):'Inatingível'}</td><td class="num">${m.margin27!=null?pct(m.margin27):'—'}</td><td class="num">${brl(m.monthly)}</td><td class="num">${m.n??0}</td><td>${esc(new Date(it.savedAt).toLocaleString('pt-BR'))}</td><td><div class="inputgroup" style="flex-wrap:nowrap"><button type="button" class="button soft small" data-loadstudy="${it.id}">Abrir</button><button type="button" class="button alt small" data-pricestudy="${it.id}">→ Precificar</button><button type="button" class="button danger small" data-delstudy="${it.id}" aria-label="Excluir estudo">×</button></div></td></tr>`}).join(''):`<tr><td colspan="11" class="empty"><strong>Nenhum estudo salvo</strong>Preencha um material e clique em “Salvar estudo” para comparar opções lado a lado.</td></tr>`}
+  function parseBR(v){let t=String(v??'').replace(/[^\d.,-]/g,'');if(!t)return 0;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if((t.match(/\./g)||[]).length>1||/\.\d{3}$/.test(t))t=t.replace(/\./g,'');return n(t)}
+  function parseSold(v){const t=String(v??'').toLowerCase();const m=t.match(/(\d+(?:[.,]\d+)?)\s*(mil|k)?/);if(!m)return 0;let x=m[2]?n(m[1].replace(',','.'))*1000:parseBR(m[1]);return Math.round(x)}
+  function parsePaste(text){const out=[];for(const raw of String(text).split(/\r?\n/)){const line=raw.trim();if(!line)continue;const parts=line.split(/\t|\||;/).map(x=>x.trim());let title='',price=0,sold=0;
+      if(parts.length>=2){title=parts[0];price=parseBR(parts[1]);sold=parseSold(parts[2]||'')}
+      else{const pm=line.match(/R\$\s*([\d.]+(?:,\d{1,2})?)/i)||line.match(/(\d+(?:[.,]\d{1,2})?)/);price=pm?parseBR(pm[1]):0;const sm=line.match(/\+?\s*(\d+(?:[.,]\d+)?\s*(?:mil|k)?)\s*vendid/i);sold=sm?parseSold(sm[1]):0;title=line.replace(/R\$\s*[\d.,]+/i,'').replace(/\+?\s*\d+(?:[.,]\d+)?\s*(?:mil|k)?\s*vendid\w*/i,'').trim()}
+      if(price>0)out.push({title:title.slice(0,140),price:Math.round(price*100)/100,sold,type:'classic',full:/\bfull\b/i.test(line),free:/frete gr[aá]tis/i.test(line),url:''})}
+    return out}
+  function slugML(t){return String(t).trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function saveStudy(){const s=S();if(!String(s.name||'').trim()){notify('Dê um nome ao material antes de salvar.');$('stName').focus();return}
+    const an=studyAnalysis(s);if(!s.id)s.id=newId();const entry={id:s.id,savedAt:new Date().toISOString(),study:clone(s),summary:studySummary(an)};
+    const i=state.studies.findIndex(x=>x.id===s.id);if(i>=0)state.studies[i]=entry;else state.studies.unshift(entry);state.studies=state.studies.slice(0,150);persist();updateStudy();renderStudies();notify(i>=0?'Estudo atualizado.':'Estudo salvo para comparação.')}
+  function studyToPricing(s=S()){const an=studyAnalysis(s),p=an.planned>0?an.planned:(an.r27??an.p27??an.st.median);if(!(an.cost>0)||!p){notify('Informe o custo e tenha um preço de referência para precificar.');return}
+    const f=studyFees(p,s);Object.assign(state,{product:s.name||state.product,sale:Math.round(p*100)/100,purchase:safe(s.cost),freight:f.freight,tariffPct:f.pctFee,tariffFixed:f.fixed,tariff:Math.round(f.tariff*100)/100,otherCosts:0,packaging:safe(s.packaging),ads:Math.round(p*safe(s.adsPct))/100,returnProvision:Math.round(p*safe(s.returnsPct))/100,financialCosts:0,unitsMonth:safe(s.unitsMonth)});
+    fillFields();persist();render();tab('home');notify(`Precificação preenchida com ${brl(p)} a partir do estudo.`)}
+  function copyStudy(){const s=S(),an=lastStudy||studyAnalysis(s),st=an.st,e=an.ev;
+    const txt=`CCPS · Estudo de produto ML\nMaterial: ${s.name||'—'}${s.category?` (${s.category})`:''}\nCusto: ${brl(an.cost)} · Anúncio ${s.listingType==='premium'?'Premium':'Clássico'} · Logística ${({coleta:'Coleta/Agência',full:'Full',flex:'Flex',own:'Envio próprio'})[s.logistics]||s.logistics}\nNota: ${an.score}/100 · ${an.verdict.t} · ${an.confidence}\nConcorrentes: ${st.n} · menor ${st.min!=null?brl(st.min):'—'} · mediana ${st.median!=null?brl(st.median):'—'} · maior ${st.max!=null?brl(st.max):'—'} · Full ${pct(100*st.fullShare)}\nPreço p/ meta ${tgtText()}: 2026 ${an.p26!=null?brl(an.p26):'inatingível'} · 2027 ${an.p27!=null?brl(an.p27):'inatingível'}\nPreço mínimo sem prejuízo: ${an.pb!=null?brl(an.pb):'—'}\nPreço de referência (${an.refSource}): ${an.ref?brl(an.ref):'—'}\n${e?`Líquido 2026: ${brl(e.a26.profit)} (${pct(e.a26.margin)}) · 2027: ${brl(e.a27.profit)} (${pct(e.a27.margin)})\nLucro/mês 2027: ${brl(an.monthly)} · Lote inicial: ${brl(an.capital)}\n`:''}Recomendações:\n${an.ins.map(i=>'• '+i.t).join('\n')}\nSimulação gerencial; conferir tarifas do ML, NCM e tributação.`;
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>notify('Estudo copiado.'),()=>fallbackCopy(txt));else fallbackCopy(txt)}
+  function exportStudiesCsv(){if(!state.studies.length){notify('Nenhum estudo salvo para exportar.');return}const cols=['Material','Categoria','Fornecedor','Nota','Veredito','Custo (R$)','Concorrentes','Mediana concorrência (R$)','Preço p/ meta 2027 (R$)','Margem 2027 no preço ref. (%)','Lucro/mês 2027 (R$)','Salvo em'];
+    const rows=state.studies.map(x=>{const m=x.summary||{},s=x.study||{};return[s.name,s.category,s.supplier,m.score,m.verdict,m.cost,m.n,m.median,m.p27,m.margin27,m.monthly,new Date(x.savedAt).toLocaleString('pt-BR')]});
+    const csv='﻿'+[cols,...rows].map(r=>r.map(v=>csvCell(typeof v==='number'?v.toFixed(2).replace('.',','):v??'')).join(';')).join('\r\n');download('CCPS_estudos_ML.csv',csv,'text/csv;charset=utf-8');notify('Estudos exportados em CSV.')}
+  function bindStudy(){
+    document.querySelectorAll('[data-study]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{S()[el.dataset.study]=el.value;persist();updateStudy()}));
+    $('compRows').addEventListener('input',e=>{const i=e.target.dataset.ci,f=e.target.dataset.cf;if(i==null||!f)return;const c=S().competitors[+i];if(!c)return;c[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;persist();updateStudy()});
+    $('compRows').addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.tagName==='SELECT'){const i=e.target.dataset.ci,f=e.target.dataset.cf;const c=S().competitors[+i];if(!c)return;c[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;persist();updateStudy()}else if(e.target.dataset.cf==='url')renderComps()});
+    $('compRows').addEventListener('click',e=>{const b=e.target.closest('[data-delcomp]');if(!b)return;S().competitors.splice(+b.dataset.delcomp,1);persist();renderComps();updateStudy()});
+    $('btnAddComp').addEventListener('click',()=>{S().competitors.push({title:'',price:'',sold:'',type:'classic',full:false,free:false,url:''});persist();renderComps();updateStudy();const inputs=$('compRows').querySelectorAll('[data-cf="title"]');inputs[inputs.length-1]?.focus()});
+    $('btnClearComp').addEventListener('click',()=>{if(!S().competitors.length||!confirm('Remover todos os concorrentes deste estudo?'))return;S().competitors=[];persist();renderComps();updateStudy()});
+    $('btnPasteComp').addEventListener('click',()=>{const items=parsePaste($('compPaste').value);if(!items.length){notify('Nenhuma linha com preço reconhecida.');return}S().competitors.push(...items);$('compPaste').value='';persist();renderComps();updateStudy();notify(`${items.length} concorrente(s) adicionado(s).`)});
+    document.querySelectorAll('[data-mllink]').forEach(b=>b.addEventListener('click',()=>{const name=String(S().name||'').trim();if(!name){notify('Informe o nome do material para pesquisar.');$('stName').focus();return}
+      const slug=slugML(name),k=b.dataset.mllink,url=k==='trends'?'https://trends.google.com.br/trends/explore?geo=BR&q='+encodeURIComponent(name):k==='price'?`https://lista.mercadolivre.com.br/${slug}_OrderId_PRICE_NoIndex_True`:k==='pricedesc'?`https://lista.mercadolivre.com.br/${slug}_OrderId_PRICE*DESC_NoIndex_True`:`https://lista.mercadolivre.com.br/${slug}`;window.open(url,'_blank','noopener,noreferrer')}));
+    $('candRows').addEventListener('click',e=>{const b=e.target.closest('[data-useprice]');if(!b)return;S().plannedPrice=b.dataset.useprice;$('stPlanned').value=b.dataset.useprice;persist();updateStudy();notify('Preço planejado atualizado.')});
+    $('studyChecklist').addEventListener('change',e=>{const k=e.target.dataset.check;if(!k)return;S().checklist[k]=e.target.checked;persist();updateStudy()});
+    $('btnSaveStudy').addEventListener('click',saveStudy);$('btnStudyToPricing').addEventListener('click',()=>studyToPricing());$('btnCopyStudy').addEventListener('click',copyStudy);
+    $('btnPrintStudy').addEventListener('click',()=>window.print());$('btnStudiesCSV').addEventListener('click',exportStudiesCsv);
+    $('btnNewStudy').addEventListener('click',()=>{const s=S();if((s.name||safe(s.cost)||s.competitors.length)&&!confirm('Começar um novo estudo? O rascunho atual será descartado (estudos salvos permanecem).'))return;const keep=clone(S());state.study=normStudy({feeClassic:keep.feeClassic,feePremium:keep.feePremium,logistics:keep.logistics,listingType:keep.listingType,freightOver79:keep.freightOver79,adsPct:keep.adsPct,returnsPct:keep.returnsPct});fillStudy();persist();updateStudy();renderStudies();$('stName').focus()});
+    $('studyRows').addEventListener('click',e=>{const l=e.target.closest('[data-loadstudy]'),d=e.target.closest('[data-delstudy]'),p=e.target.closest('[data-pricestudy]');
+      if(l){const it=state.studies.find(x=>x.id===l.dataset.loadstudy);if(!it)return;state.study=normStudy(it.study);fillStudy();persist();updateStudy();renderStudies();window.scrollTo({top:0,behavior:'smooth'});notify('Estudo carregado.')}
+      if(p){const it=state.studies.find(x=>x.id===p.dataset.pricestudy);if(it)studyToPricing(normStudy(it.study))}
+      if(d){const it=state.studies.find(x=>x.id===d.dataset.delstudy);if(!it||!confirm(`Excluir o estudo “${it.study?.name||'sem nome'}”?`))return;state.studies=state.studies.filter(x=>x.id!==it.id);if(S().id===it.id)S().id='';persist();updateStudy();renderStudies();notify('Estudo excluído.')}});
+    // tooltip do gráfico
+    const wrap=$('stripWrap'),tip=$('stripTip');
+    wrap.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}const r=wrap.getBoundingClientRect();tip.textContent=t.dataset.tip;tip.classList.add('on');const x=Math.min(r.width-tip.offsetWidth-6,Math.max(6,e.clientX-r.left+12));tip.style.left=x+'px';tip.style.top=Math.max(4,e.clientY-r.top-34)+'px'});
+    wrap.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  }
+  selectUFs();fillFields();fillStudy();bindStudy();
+  document.getElementById('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(btn)tab(btn.dataset.tab)});
+  document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{
+    const key=el.dataset.key;let val=el.type==='checkbox'?el.checked:el.value;state[key]=val;
+    // Valores compartilhados entre Modo Simplificado, Visão Geral e Comissões: sincroniza sem perder foco.
+    document.querySelectorAll('[data-key]').forEach(other=>{if(other!==el && other.dataset.key===key){if(other.type==='checkbox')other.checked=!!val;else other.value=val}});
+    persist();render();
+  }));
+  $('manualDifal').addEventListener('input',e=>{const val=e.target.value;if(val==='')delete state.manualDifal[state.selectedUf];else state.manualDifal[state.selectedUf]=safe(val);persist();updateHome();updateTax();updateTable()});
+  $('ufRows').addEventListener('change',e=>{const rate=e.target.dataset.rate,fcp=e.target.dataset.fcp,weight=e.target.dataset.weight;if(weight){state.ufWeights[weight]=safe(e.target.value);persist();render();notify('Peso da UF atualizado na média ponderada.');return;}if(rate){state.rates[rate]=Math.min(100,safe(e.target.value))}else if(fcp){state.fcpRates[fcp]=Math.min(20,safe(e.target.value))}else if(e.target.dataset.fcpApplies){state.fcpApplies[e.target.dataset.fcpApplies]=e.target.checked}else return;persist();render();notify('Alíquota atualizada. Revise a incidência para seu NCM.')});
+  $('ufRows').addEventListener('click',e=>{const btn=e.target.closest('[data-goto]');if(!btn)return;state.selectedUf=btn.dataset.goto;$('selectedUf').value=state.selectedUf;persist();render();$('detailBig').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('ufSearch').addEventListener('input',updateTable);$('ufSort').addEventListener('change',updateTable);
+  $('simpleOpenFull').addEventListener('click',()=>tab('home'));
+  $('btnSave').addEventListener('click',saveHistory);$('btnCopy').addEventListener('click',copySummary);$('btnCSV').addEventListener('click',exportCsv);
+  $('btnClear').addEventListener('click',()=>{if(!confirm('Limpar os valores da precificação? As alíquotas e o histórico serão mantidos.'))return;for(const key of ['product','sale','purchase','freight','tariff','otherCosts','packaging','ads','returnProvision','financialCosts','commissionPct','commissionFixed'])state[key]=DEFAULT[key];fillFields();persist();render();notify('Valores restaurados.')});
+  $('btnCompetitors').addEventListener('click',()=>{const search=String(state.product||'').trim();if(!search){notify('Informe o nome do produto para pesquisar.');$('product').focus();return}const url='https://lista.mercadolivre.com.br/'+encodeURIComponent(search);window.open(url,'_blank','noopener,noreferrer')});
+  $('btnResetRates').addEventListener('click',()=>{if(!confirm('Restaurar ICMS e FCP de referência das 27 UFs e reativar a incidência inicial somente em RJ e SE?'))return;state.rates={};state.fcpRates={};state.fcpApplies={...FCP_WIDE};persist();render();notify('ICMS/FCP restaurados, com incidência separada por UF.')});
+  $('btnExportBackup').addEventListener('click',()=>{download('CCPS_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'CCPS',version:4,exportedAt:new Date().toISOString(),state},null,2),'application/json');notify('Backup gerado.')});
+  $('btnImportBackup').addEventListener('click',()=>$('fileBackup').click());
+  $('fileBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.app!=='CCPS'||!parsed.state||typeof parsed.state!=='object'||!Array.isArray(parsed.state.history))throw new Error('Arquivo não é um backup CCPS válido.');if(!confirm('Importar backup e substituir os dados atuais deste navegador?'))return;state=normalize({...clone(DEFAULT),...parsed.state});selectUFs();fillFields();fillStudy();persist();render();notify('Backup importado.')}catch(err){notify('Erro ao importar: '+err.message)}finally{e.target.value=''}});
+  $('historyList').addEventListener('click',e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-delete]');if(load){const item=state.history.find(h=>h.id===load.dataset.load);if(!item)return;const keep={history:state.history,studies:state.studies,study:state.study};state=normalize({...clone(DEFAULT),...clone(item.snapshot),...keep});fillFields();persist();render();tab('home');notify('Simulação carregada.')}if(del){state.history=state.history.filter(h=>h.id!==del.dataset.delete);persist();renderHistory();notify('Registro excluído.')}});
+  $('btnClearHistory').addEventListener('click',()=>{if(!state.history.length)return;if(confirm('Apagar todo o histórico salvo neste navegador?')){state.history=[];persist();renderHistory();notify('Histórico apagado.')}});
+  $('btnApplySolve').addEventListener('click',()=>{if(!lastSolve||lastSolve.p27==null)return;const p=lastSolve.r27??lastSolve.p27;state.sale=p;fillFields();persist();render();notify(`Preço de venda ajustado para ${brl(p)} (meta ${tgtText()} em 2027).`)});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if($('pane-study').classList.contains('active'))saveStudy();else saveHistory()}});
+  render();
+  tab((location.hash||'').slice(1)||'home');
+})();
+</script>
+</body>
+</html>
