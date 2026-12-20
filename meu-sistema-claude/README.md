@@ -3,7 +3,8 @@
 Cinco projetos num lugar só: **Jarvis** (rotina), **Segundo cérebro** (contexto), **Painel da vida**, **Agente de conteúdo** e **Time de agentes**.
 Tudo roda no seu computador, dentro do Claude Pro, **sem gasto extra**: os scripts usam só o Python que vem pronto, sem instalar pacote nenhum e sem internet.
 
-> ⚠️ **Este repositório no GitHub é PÚBLICO.** O que é pessoal (números do painel, dinheiro, `entrada/`, `saida/`) já fica fora do git pelo `.gitignore`. Mesmo assim, `02-segundo-cerebro/` (perfil, trabalho, collabs) vai para o GitHub. Se não quiser isso, deixe o repositório privado nas configurações do GitHub.
+> 🔒 **Este repositório deve ficar PRIVADO** (pedido do SC em 20/12/2026). Para conferir: GitHub → repositório → Settings → General → "Danger Zone" → visibilidade = Private.
+> Mesmo privado, o que é mais pessoal (números do painel, dinheiro, `entrada/`, `saida/`) continua fora do git pelo `.gitignore`, por segurança.
 
 ---
 

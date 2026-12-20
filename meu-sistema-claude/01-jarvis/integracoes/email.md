@@ -12,7 +12,7 @@ status: nao-conectado
 
 ## O que eu NUNCA faço sem sua ordem expressa
 - Responder, enviar, encaminhar, apagar, arquivar, marcar como lido, criar filtro.
-- Copiar conteúdo de e-mail para arquivos do projeto (o repositório pode ser público).
+- Copiar conteúdo de e-mail para arquivos do projeto (por segurança, mesmo com o repositório privado).
 
 ## Como conectar (checklist)
 - [ ] Em claude.ai → Configurações → Conectores, veja se o conector oficial do Gmail aparece para a sua conta Pro (gratuito, sem custo extra). Se não aparecer, não conecte nada pago: fica manual.

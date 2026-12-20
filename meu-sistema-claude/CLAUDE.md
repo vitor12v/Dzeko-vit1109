@@ -11,7 +11,7 @@ Responda em português, curto e direto.
 
 ## Regras que não quebram
 1. **Gasto zero além do Claude Pro.** Nada de API paga, assinatura, crédito extra, ferramenta paga. Instalar qualquer coisa: **pedir aprovação antes**, explicando para que serve.
-2. **Nunca gravar** senha, token, chave de API ou dado bancário em arquivo do projeto. Este repositório é **público** no GitHub.
+2. **Nunca gravar** senha, token, chave de API ou dado bancário em arquivo do projeto. O repositório deve ser **privado**; mesmo assim, dado pessoal (painel, dinheiro, `entrada/`, `saida/`) nunca vai para o git. Se notar que o repositório está público, avise o SC.
 3. **Não publicar, agendar, enviar mensagem, apagar** nada sem ordem expressa do SC. Você prepara; SC e Raul aprovam.
 4. **Não acessar** e-mail, WhatsApp, agenda, Notion, Drive, Instagram, TikTok ou YouTube sem o SC conectar e autorizar **cada um** (status em `01-jarvis/integracoes/*.md`). Nunca finja que está conectado.
 5. **Não inventar** número, fato, métrica, gasto, venda ou compromisso. Faltou dado → campo vazio `[PREENCHER]` e avise o que falta.

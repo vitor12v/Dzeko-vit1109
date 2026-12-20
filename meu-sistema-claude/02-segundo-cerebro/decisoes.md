@@ -12,3 +12,4 @@
 | 2026-12-20 | Shorts do O Lado do Mapa são só do Raul até 31/12/2026; Claude só sugere tema. | `canais.md`, `grades-e-pendencias.md` |
 | 2026-12-20 | Grade do @scteexplica: 12h, 18h e 21h. | `grades-e-pendencias.md` |
 | 2026-12-20 | E-mail, WhatsApp, agenda, Notion, Drive, Instagram, TikTok e YouTube só entram se o SC conectar e autorizar cada um. | `01-jarvis/integracoes/` |
+| 2026-12-20 | Tudo privado: o repositório no GitHub deve ser privado e ninguém além do SC tem acesso. Dado pessoal continua fora do git. | `CLAUDE.md`, `README.md` |

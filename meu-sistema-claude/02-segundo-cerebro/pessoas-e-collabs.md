@@ -1,6 +1,6 @@
 # Pessoas e collabs
 
-> Só entra o que o SC **confirmar**. Nada de contato, telefone ou e-mail aqui (este repositório pode ser público).
+> Só entra o que o SC **confirmar**. Nada de contato, telefone ou e-mail aqui (por segurança, mesmo com o repositório privado).
 
 ## Equipe fixa
 | Pessoa | Papel | Observação |
