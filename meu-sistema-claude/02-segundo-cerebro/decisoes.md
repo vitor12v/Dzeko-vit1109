@@ -18,3 +18,4 @@
 | 2026-12-20 | Drive conectado só na pasta `JARVIS - Raul e Claude` (ponte com o Muse). O Claude lê a fila, cria arquivos de status/entrega e nunca apaga, move ou compartilha. | `01-jarvis/integracoes/drive.md`, `muse-raul.md` |
 | 2026-12-20 | O Muse atualiza de hora em hora o que fazer. O Claude confere a ponte no Drive uma vez por hora (tarefa agendada na nuvem, roda mesmo com o PC desligado; cada conferência gasta um pouco do limite do Claude Pro e espera se o limite acabar). Sem novidade = resposta de uma linha. | `01-jarvis/integracoes/drive.md` |
 | 2026-12-20 | Garimpo da usina (T-006) é do Muse: ele lê os reels/Shorts em alta e passa links + números na ponte. O Claude não lê Instagram/YouTube; analisa o que o Muse mandar e faz a aposta e o roteiro. | `muse-raul.md` |
+| 2026-12-20 | Meta do @scteexplica passa a ser **10.000 seguidores** (substitui 100.000 até 31/12/2026). Prazo da nova meta: não definido. | `perfil.md`, `painel.json` |

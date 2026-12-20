@@ -172,13 +172,17 @@ def alertas(dados, hoje, integ):
     import cerebro
     A = []
     ms, mo = dados["metas"]["scteexplica"], dados["metas"]["oladodomapa"]
-    d1 = (comum.para_data(ms["prazo"]) - hoje).days
+    pz = comum.para_data(ms.get("prazo"))
+    d1 = (pz - hoje).days if pz else None
+    rot = f"Meta {comum.num_br(ms['meta_seguidores'])}"
     if ms.get("seguidores_atual") is None:
-        A.append(f"- Meta 100 mil: {d1} dias até {comum.para_data(ms['prazo']):%d/%m/%Y}. Seguidores atuais não preenchidos.")
+        quando = f"{d1} dias até {pz:%d/%m/%Y}" if pz else "sem prazo definido"
+        A.append(f"- {rot}: {quando}. Seguidores atuais não preenchidos.")
     else:
         falta = max(0, ms["meta_seguidores"] - ms["seguidores_atual"])
-        ritmo = f" ≈ {comum.num_br(-(-falta // d1))}/dia" if d1 > 0 and falta else ""
-        A.append(f"- Meta 100 mil: faltam {comum.num_br(falta)} em {d1} dias{ritmo} (número de {ms.get('atualizado_em') or '?'}).")
+        ritmo = f" ≈ {comum.num_br(-(-falta // d1))}/dia" if d1 and d1 > 0 and falta else ""
+        quando = f" em {d1} dias{ritmo}" if pz else " (sem prazo definido)"
+        A.append(f"- {rot}: faltam {comum.num_br(falta)}{quando} (número de {ms.get('atualizado_em') or '?'}).")
     d2 = (comum.para_data(mo["prazo"]) - hoje).days
     ins, hrs = mo.get("inscritos_atual"), mo.get("horas_atual")
     if ins is None or hrs is None:
@@ -252,6 +256,8 @@ def faltando(cerebro):
     itens = []
     if ms.get("seguidores_atual") is None:
         itens.append("Seguidores atuais do @scteexplica")
+    if not ms.get("prazo"):
+        itens.append("Prazo da meta de 10.000 seguidores (ou confirmar que é sem prazo)")
     if mo.get("inscritos_atual") is None:
         itens.append("Inscritos atuais do O Lado do Mapa")
     if mo.get("horas_atual") is None:

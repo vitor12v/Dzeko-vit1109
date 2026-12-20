@@ -55,7 +55,7 @@ def checar():
     mo = dados["metas"]["oladodomapa"]
     conferir = [
         (comum.num_br(ms["meta_seguidores"]), "meta de seguidores"),
-        (comum.para_data(ms["prazo"]).strftime("%d/%m/%Y"), "prazo dos seguidores"),
+        (comum.para_data(ms["prazo"]).strftime("%d/%m/%Y") if ms.get("prazo") else "[PREENCHER]", "prazo dos seguidores"),
         (comum.num_br(mo["meta_inscritos"]) + " inscritos", "meta de inscritos"),
         (comum.num_br(mo["meta_horas"]) + " horas", "meta de horas"),
         (comum.para_data(mo["prazo"]).strftime("%d/%m/%Y"), "prazo da monetização"),

@@ -9,8 +9,8 @@
   "metas": {
     "scteexplica": {
       "rotulo": "Seguidores @scteexplica",
-      "meta_seguidores": 100000,
-      "prazo": "2026-12-31",
+      "meta_seguidores": 10000,
+      "prazo": null,
       "seguidores_atual": null,
       "atualizado_em": null
     },

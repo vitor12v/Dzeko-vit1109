@@ -166,7 +166,7 @@ input,select{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px
 const MODELO = {
   config: { grade_fixa: { scteexplica: ["12:00", "18:00", "21:00"] } },
   metas: {
-    scteexplica: { meta_seguidores: 100000, prazo: "2026-12-31", seguidores_atual: null, atualizado_em: null },
+    scteexplica: { meta_seguidores: 10000, prazo: null, seguidores_atual: null, atualizado_em: null },
     oladodomapa: { meta_inscritos: 1000, meta_horas: 4000, prazo: "2027-01-25", requisito_conferido: false,
       fonte_requisito: "https://support.google.com/youtube/answer/72851", inscritos_atual: null, horas_atual: null, atualizado_em: null }
   },
@@ -356,7 +356,7 @@ function desenharMetas() {
   const ds = dias(H, s.prazo);
   $("#seg-detalhe").textContent = (s.seguidores_atual == null ? `Meta ${num(s.meta_seguidores)} · `
     : `${pct.toFixed(1).replace(".", ",")}% de ${num(s.meta_seguidores)} · faltam ${num(Math.max(0, s.meta_seguidores - s.seguidores_atual))} · `)
-    + (ds >= 0 ? `${ds} dias até ${dataBR(s.prazo)}` : `prazo ${dataBR(s.prazo)} passou`)
+    + (!s.prazo ? "sem prazo definido" : ds >= 0 ? `${ds} dias até ${dataBR(s.prazo)}` : `prazo ${dataBR(s.prazo)} passou`)
     + (s.atualizado_em ? ` · número de ${dataBR(s.atualizado_em)}` : "");
   const linha = (rot, atual, meta, un) => el("li", {}, el("span", { class: "grow" }, rot),
     el("span", {}, atual == null ? el("span", { class: "vazio" }, "preencher") : `${num(atual, 1)} / ${num(meta)} ${un}`));
