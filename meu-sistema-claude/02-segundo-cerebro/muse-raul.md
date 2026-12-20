@@ -6,6 +6,7 @@
 ## Papel
 | Muse (Raul) | Claude (corpo) | SC |
 |---|---|---|
+| Faz o **garimpo** da usina (reels e Shorts em alta, com link, números e hora da leitura) | Analisa o garimpo e transforma em aposta e roteiro | |
 | Escolhe pauta, ângulo, gancho, tom | Pesquisa fatos com fonte, escreve roteiro, dublagem, legenda, plano visual e montagem | Dono dos canais |
 | Dubla o @scteexplica | Entrega vídeo **sem narração final** + `roteiro-dublagem.txt` | Aprova junto com o Muse |
 | Produz os Shorts do O Lado do Mapa até 31/12/2026 | Só sugere tema de Short | **Publica** |
