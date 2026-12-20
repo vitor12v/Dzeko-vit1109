@@ -12,3 +12,10 @@ No Windows dá para dar dois cliques em `atalhos-windows/abrir-painel.bat`.
 - **Dados:** `dados/painel.json` (criado vazio a partir de `dados/painel.exemplo.json`; fora do GitHub). Cada salvamento guarda cópia em `dados/backups/` (últimas 30). Pode editar o JSON à mão também; `null` = não preenchido.
 - **Honesto:** só funciona com o comando rodando e o computador ligado. No modo `--celular`, qualquer pessoa da sua rede **com a chave** abre; a chave muda a cada vez e não fica gravada. Não use em Wi-Fi público. Nada vai para a internet.
 - **Aprovar não publica.** Só muda o `status:` do arquivo em `saida/`.
+
+## Versão no app do Claude (sem computador)
+- Página privada no Claude: **Painel da vida** (fica na sua lista de artefatos no claude.ai). Abre no celular pelo app do Claude.
+- Código em `no-claude/index.html`. Os dados ficam guardados no armazenamento da própria página, numa área que **só o dono lê e escreve** (regra `painel` = owner). Nem quem tiver o link consegue ver.
+- Atenção: essa versão e a do computador (`dados/painel.json`) são **separadas**. Escolha uma para usar no dia a dia; o Claude consegue copiar os dados de uma para a outra se você pedir.
+- Aprovações nessa versão: o Claude coloca a fila lá e lê suas respostas quando você pedir.
+
