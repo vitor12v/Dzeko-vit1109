@@ -1,0 +1,57 @@
+# ROTEIRO-DUBLAGEM — TESTE Ponte Hercílio Luz — voz: Raul
+# Ritmo de referência: 2,6 palavras/s (trocar pelo ritmo real do Raul) · folga alvo ≈10% por trecho
+# Números SEMPRE por extenso. O vídeo vai SEM narração final.
+# ATENÇÃO: fatos ainda não conferidos (ver revisao.md). Não gravar antes da conferência.
+
+[T01] C01 · janela 5,0 s
+Fala: O símbolo de Santa Catarina ficou fechado quase trinta anos.
+
+[T02] C02 · janela 5,0 s
+Fala: Feita pra ligar a ilha ao continente, passou décadas sem ligar.
+
+[T03] C03 · janela 5,0 s
+Fala: São três coisas sobre ela. A terceira é a mais estranha.
+
+[T04] C04 · janela 4,0 s
+Fala: Um: é a maior ponte pênsil do Brasil.
+Fonética: pênsil = "PÊN-sil"
+
+[T05] C05 · janela 5,0 s
+Fala: São oitocentos e vinte e um metros de ponta a ponta.
+
+[T06] C06 · janela 4,0 s
+Fala: Foi inaugurada em mil novecentos e vinte e seis.
+
+[T07] C07 · janela 5,0 s
+Fala: Antes dela, ilha e continente só se ligavam por barco.
+
+[T08] C08 · janela 5,0 s
+Fala: Dois: em mil novecentos e noventa e um, ela foi fechada.
+
+[T09] C09 · janela 4,0 s
+Fala: O motivo foi a segurança da estrutura.
+
+[T10] C10 · janela 5,0 s
+Fala: Só voltou a abrir no fim de dois mil e dezenove.
+
+[T11] C11 · janela 4,0 s
+Fala: Foram vinte e oito anos de espera.
+
+[T12] C12 · janela 4,0 s
+Fala: Três: Hercílio Luz nunca viu a ponte pronta.
+Fonética: Hercílio = "er-SÍ-lio"
+
+[T13] C13 · janela 5,0 s
+Fala: O governador morreu em mil novecentos e vinte e quatro.
+
+[T14] C14 · janela 4,0 s
+Fala: Dois anos antes da inauguração da própria ponte.
+
+[T15] C15 · janela 5,0 s
+Fala: Hoje a ilha tem outras duas pontes ao lado dela.
+
+[T16] C16 · janela 4,0 s
+Fala: E você, é time ilha ou time continente?
+
+[T17] C17 · janela 5,0 s
+Fala: No próximo: a segunda ponte, e o que ela mudou.

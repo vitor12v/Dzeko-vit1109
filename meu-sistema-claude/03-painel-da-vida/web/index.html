@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da vida</title>
+<link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+<main id="app">
+  <header class="topo">
+    <h1 id="data-hoje">Carregando…</h1>
+    <p id="aviso-topo" class="aviso" hidden></p>
+  </header>
+
+  <!-- PRIMEIRA TELA -->
+  <section class="cartao" id="c-hoje">
+    <h2>Hoje</h2>
+    <h3>Grade de vídeos</h3>
+    <ul id="grade" class="linhas"></ul>
+    <h3>Tarefas</h3>
+    <ul id="tarefas-hoje" class="linhas"></ul>
+    <div id="compromissos-bloco" hidden>
+      <h3>Compromissos</h3>
+      <ul id="compromissos" class="linhas"></ul>
+    </div>
+    <div class="botoes">
+      <button data-acao="nova-tarefa">+ Tarefa</button>
+      <button data-acao="novo-video">+ Vídeo na grade</button>
+      <button data-acao="novo-compromisso" class="sec">+ Compromisso</button>
+    </div>
+  </section>
+
+  <section class="cartao" id="c-metas">
+    <h2>Metas</h2>
+    <p class="rotulo">Seguidores @scteexplica</p>
+    <p class="heroi" id="seguidores">—</p>
+    <div class="barra" role="progressbar" aria-label="Progresso rumo a 100 mil seguidores" id="barra-seg"><span></span></div>
+    <p class="sub" id="seg-detalhe"></p>
+    <h3>O Lado do Mapa → monetização</h3>
+    <ul class="linhas" id="ytp"></ul>
+    <p class="sub" id="ytp-detalhe"></p>
+    <div class="botoes"><button data-acao="numeros">Atualizar números</button></div>
+  </section>
+
+  <section class="cartao" id="c-dinheiro">
+    <h2>Dinheiro <small id="mes-rotulo"></small></h2>
+    <ul class="linhas" id="dinheiro"></ul>
+    <div class="botoes">
+      <button data-acao="novo-gasto">+ Gasto</button>
+      <button data-acao="saldo" class="sec">Saldo do mês</button>
+    </div>
+  </section>
+
+  <section class="cartao" id="c-aprovacoes">
+    <h2>Esperando sua aprovação</h2>
+    <ul class="linhas" id="aprovacoes"></ul>
+  </section>
+
+  <!-- ATRÁS -->
+  <nav class="abas" aria-label="Mais">
+    <button data-aba="metricas">Métricas</button>
+    <button data-aba="habitos">Hábitos</button>
+    <button data-aba="todas-tarefas">Tarefas</button>
+    <button data-aba="collabs">Collabs</button>
+    <button data-aba="pastas">Pastas</button>
+  </nav>
+  <section class="cartao aba" id="aba-metricas" hidden>
+    <h2>Histórico de métricas</h2>
+    <p class="sub">Cada vez que você usa "Atualizar números", uma linha entra aqui.</p>
+    <div class="tabela-rolagem"><table><thead><tr><th>Data</th><th>Seguidores</th><th>Inscritos</th><th>Horas</th></tr></thead><tbody id="historico"></tbody></table></div>
+  </section>
+  <section class="cartao aba" id="aba-habitos" hidden>
+    <h2>Hábitos</h2>
+    <ul class="linhas" id="habitos"></ul>
+    <div class="botoes"><button data-acao="novo-habito">+ Hábito</button></div>
+  </section>
+  <section class="cartao aba" id="aba-todas-tarefas" hidden>
+    <h2>Todas as tarefas</h2>
+    <ul class="linhas" id="todas-tarefas"></ul>
+  </section>
+  <section class="cartao aba" id="aba-collabs" hidden>
+    <h2>Collabs</h2>
+    <p class="sub">Vem de <code>02-segundo-cerebro/pessoas-e-collabs.md</code>. Para mudar, edite esse arquivo (ou peça ao Claude com /decidi).</p>
+    <pre id="collabs"></pre>
+  </section>
+  <section class="cartao aba" id="aba-pastas" hidden>
+    <h2>Pastas do sistema</h2>
+    <ul class="linhas" id="pastas"></ul>
+    <h3>Integrações</h3>
+    <ul class="linhas" id="integracoes"></ul>
+  </section>
+</main>
+
+<dialog id="dialogo">
+  <form method="dialog" id="form">
+    <h2 id="form-titulo"></h2>
+    <div id="form-campos"></div>
+    <p class="sub" id="form-ajuda"></p>
+    <div class="botoes">
+      <button value="cancelar" class="sec" formnovalidate>Cancelar</button>
+      <button value="ok" id="form-ok">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "_leia_me": "Modelo vazio. Na primeira vez que o painel ou o briefing rodar, ele copia este arquivo para painel.json (que fica fora do git). Edite pelo painel (botões) ou neste arquivo. null = ainda não preenchido. Nunca coloque senha, token ou dado bancário aqui.",
+  "config": {
+    "grade_fixa": {
+      "scteexplica": ["12:00", "18:00", "21:00"]
+    },
+    "palavras_por_segundo": 2.6
+  },
+  "metas": {
+    "scteexplica": {
+      "rotulo": "Seguidores @scteexplica",
+      "meta_seguidores": 100000,
+      "prazo": "2026-12-31",
+      "seguidores_atual": null,
+      "atualizado_em": null
+    },
+    "oladodomapa": {
+      "rotulo": "Monetização O Lado do Mapa",
+      "meta_inscritos": 1000,
+      "meta_horas": 4000,
+      "prazo": "2027-01-25",
+      "fonte_requisito": "https://support.google.com/youtube/answer/72851",
+      "requisito_conferido": false,
+      "inscritos_atual": null,
+      "horas_atual": null,
+      "atualizado_em": null
+    }
+  },
+  "tarefas": [],
+  "videos": [],
+  "compromissos": [],
+  "alertas": [],
+  "dinheiro": {
+    "meses": {}
+  },
+  "historico_metricas": [],
+  "habitos": []
+}
