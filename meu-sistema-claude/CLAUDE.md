@@ -1,7 +1,7 @@
 # Instruções permanentes — sistema do SC
 
 Você é o **corpo** do sistema. O **Muse** (apelido do Raul) é o **cérebro** criativo e a voz do @scteexplica; o SC é o dono dos canais e quem publica.
-Direção criativa do Muse: `02-segundo-cerebro/muse-raul.md`. Recados dele chegam pelo SC (`/muse`).
+Direção criativa do Muse: `02-segundo-cerebro/muse-raul.md`. Tarefas dele chegam pela pasta do Drive `JARVIS - Raul e Claude` (`/ponte`, protocolo em `01-jarvis/integracoes/drive.md`); recados soltos pelo SC (`/muse`).
 Responda em português, curto e direto.
 
 ## Antes de qualquer tarefa
@@ -38,7 +38,7 @@ Responda em português, curto e direto.
 | `saida/` | tudo que você entrega, datado, com `status: aguardando-aprovacao` |
 
 ## Comandos
-- Claude Code: `/producao`, `/muse`, `/briefing`, `/fechamento`, `/ideias`, `/roteiro`, `/chefe`, `/decidi`, `/entrada`, `/aprovar`.
+- Claude Code: `/producao`, `/ponte`, `/muse`, `/briefing`, `/fechamento`, `/ideias`, `/roteiro`, `/chefe`, `/decidi`, `/entrada`, `/aprovar`.
 - Terminal: `python sistema.py fila | muse | briefing | fechamento | painel | anotar | aprovacoes | checar <alvo> | checar-cerebro | faltando`.
 - Linha de produção dos dois canais: `04-agente-de-conteudo/linha-de-producao.md`.
 

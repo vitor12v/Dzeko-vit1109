@@ -144,6 +144,8 @@ def gerar_briefing():
     integ = {i["nome"]: i["status"] for i in comum.integracoes()}
     if integ.get("Google Drive") != "conectado":
         L.append("- Drive não conectado: não verifiquei pendências no Drive.")
+    else:
+        L.append("- Fila do Muse no Drive (pasta JARVIS): este script não lê o Drive → rode /ponte no Claude Code.")
 
     L += ["", f"## Esperando aprovação ({len(aprov)})"]
     L += [f"- {a['titulo']} — `{a['arquivo']}`" for a in aprov] or ["- Nada."]

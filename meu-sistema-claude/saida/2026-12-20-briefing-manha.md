@@ -24,7 +24,7 @@ status: pronto
 
 ## Pendências do Claude
 - Nenhuma tarefa marcada para o Claude no painel.
-- Drive não conectado: não verifiquei pendências no Drive.
+- Fila do Muse no Drive (pasta JARVIS): este script não lê o Drive → rode /ponte no Claude Code.
 
 ## Esperando aprovação (1)
 - TESTE — Roteiro Ponte Hercílio Luz (formato ok, fatos a conferir) — `saida/2026-12-20-teste-roteiro-ponte-hercilio-luz/99-entrega.md`
@@ -38,4 +38,4 @@ status: pronto
 - Monetização O Lado do Mapa: 36 dias até 25/01/2027. Inscritos/horas não preenchidos.
 - @scteexplica: 3 horário(s) de hoje sem vídeo definido.
 - Segundo cérebro: 25 campo(s) a preencher (`python sistema.py faltando`).
-- Não conectados (não li): Agenda (Google Agenda), Google Drive, E-mail (Gmail), Notion, Instagram, TikTok e YouTube, WhatsApp.
+- Não conectados (não li): Agenda (Google Agenda), E-mail (Gmail), Notion, Instagram, TikTok e YouTube, WhatsApp.

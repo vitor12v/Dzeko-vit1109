@@ -24,6 +24,7 @@ Etapas antigas `ideia` e `em produção` continuam valendo.
 |---|---|
 | `python sistema.py fila` | Mostra a fila por canal e a **próxima ação** de cada vídeo (grátis, sem IA). |
 | `python sistema.py muse "recado"` | Registra um recado do Muse em `entrada/`. |
+| `/ponte` | Lê a fila do Muse na pasta do Drive `JARVIS - Raul e Claude` e executa pelo protocolo (status e entrega na própria pasta). |
 | `/muse` | Transforma os recados do Muse em pautas na fila (ou regra criativa em `muse-raul.md`). |
 | `/producao` | Avança **toda a fila** o máximo possível sem aprovação: pauta → roteiro → aguardando aprovação; aprovado → plano visual/montagem → pacote. Para em cada aprovação. |
 

@@ -12,6 +12,9 @@
 | Aprova roteiro (com o SC) | Nunca publica, agenda ou manda mensagem | |
 
 ## Como o Muse passa direção (sem o Claude mandar mensagem para ninguém)
+**Canal principal: a pasta do Drive `JARVIS - Raul e Claude`.** O Muse cria a tarefa em `01-FILA`; o SC roda `/ponte`; o Claude executa e entrega em `03-ENTREGAS`; o Muse revisa em `04-REVISAO-RAUL`. Detalhes e limites: `01-jarvis/integracoes/drive.md`.
+
+Recado solto (sem tarefa no Drive):
 1. O Muse fala com o SC (WhatsApp, pessoalmente).
 2. O SC registra o recado de um destes jeitos:
    - `python sistema.py muse "Muse: fazer Treze Tílias com gancho do frio"`

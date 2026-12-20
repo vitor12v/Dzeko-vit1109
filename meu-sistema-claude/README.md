@@ -23,6 +23,7 @@ Tudo roda no seu computador, dentro do Claude Pro, **sem gasto extra**: os scrip
 
 ## Muse (Raul) é o cérebro, o Claude é o corpo
 - **Muse = Raul.** Ele decide pauta, ângulo, gancho e tom, e dubla o @scteexplica. O Claude executa tudo até o pacote de publicação. **Você aprova (com o Muse) e publica.**
+- **Tarefa do Muse pelo Drive:** o Raul cria a tarefa em `01-FILA` da pasta `JARVIS - Raul e Claude`; você roda `/ponte` e eu executo e entrego em `03-ENTREGAS`. Só essa pasta está conectada; eu não vigio sozinho e não consigo editar arquivos que o Raul criou (detalhes em `01-jarvis/integracoes/drive.md`).
 - Recado do Muse: `python sistema.py muse "fazer Treze Tílias com gancho do frio"` ou o botão **Recado do Muse** no painel. Depois `/muse` transforma em pauta.
 - **Linha de produção dos dois canais:** `/producao` avança cada vídeo da fila até a próxima aprovação (pauta → roteiro → aguardando aprovação → aprovado → montagem sem narração → pronto). `python sistema.py fila` mostra quem age em cada vídeo. Detalhes: `04-agente-de-conteudo/linha-de-producao.md`.
 - O Claude nunca fala com o Muse nem publica: quem leva e traz é você.
@@ -37,7 +38,7 @@ Tudo roda no seu computador, dentro do Claude Pro, **sem gasto extra**: os scrip
 | 4 | `/chefe <tarefa>` | Claude Code | O time de agentes faz a tarefa (ex.: roteiro completo da ideia aprovada) e entrega em `saida/` para aprovação. |
 | 5 | `/fechamento <o que fiz hoje>` | Claude Code | Marca o que foi feito e gera o fechamento do dia. (Grátis: `python sistema.py fechamento`.) |
 
-Outros úteis: `/muse`, `/ideias`, `python sistema.py fila`, `python sistema.py muse "…"`, `/roteiro`, `/decidi <decisão>`, `/entrada`, `/aprovar`, `python sistema.py anotar "…"`, `python sistema.py aprovacoes`, `python sistema.py checar <pasta>`, `python sistema.py checar-cerebro`.
+Outros úteis: `/ponte`, `/muse`, `/ideias`, `python sistema.py fila`, `python sistema.py muse "…"`, `/roteiro`, `/decidi <decisão>`, `/entrada`, `/aprovar`, `python sistema.py anotar "…"`, `python sistema.py aprovacoes`, `python sistema.py checar <pasta>`, `python sistema.py checar-cerebro`.
 
 ---
 

@@ -25,6 +25,7 @@
 | Vídeo de um dia específico, tarefas, compromissos, números | `03-painel-da-vida/dados/painel.json` | aqui no cérebro |
 | Metas (texto oficial) | `perfil.md` | — o painel guarda os números das metas em `painel.json` → `metas`; `checar-cerebro` compara |
 | Itens esperando aprovação | O próprio arquivo em `saida/` (`status: aguardando-aprovacao`) | listas manuais |
+| Tarefa do Muse no Drive | pasta `JARVIS - Raul e Claude` → `/ponte` (ver `01-jarvis/integracoes/drive.md`) | — |
 | Recado / direção do Muse (Raul) | vira pauta em `painel.json` → `videos`; se for regra criativa fixa, `muse-raul.md` | — |
 | Decisão nova | `decisoes.md` **e** o arquivo do assunto | — |
 
