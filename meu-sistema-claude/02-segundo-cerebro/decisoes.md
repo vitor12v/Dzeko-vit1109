@@ -16,3 +16,4 @@
 | 2026-12-20 | Muse é o apelido do Raul: ele é o cérebro, o Claude é o corpo. Recados do Muse entram pelo SC e viram pauta na fila. | `muse-raul.md`, `CLAUDE.md` |
 | 2026-12-20 | Automação dos dois canais: o Claude prepara tudo até o pacote de publicação; SC e Muse aprovam; o SC publica. Nada é publicado ou agendado pelo Claude. | `04-agente-de-conteudo/linha-de-producao.md` |
 | 2026-12-20 | Drive conectado só na pasta `JARVIS - Raul e Claude` (ponte com o Muse). O Claude lê a fila, cria arquivos de status/entrega e nunca apaga, move ou compartilha. | `01-jarvis/integracoes/drive.md`, `muse-raul.md` |
+| 2026-12-20 | O Muse atualiza de hora em hora o que fazer. O Claude confere a ponte no Drive uma vez por hora (tarefa agendada na nuvem, roda mesmo com o PC desligado; cada conferência gasta um pouco do limite do Claude Pro e espera se o limite acabar). Sem novidade = resposta de uma linha. | `01-jarvis/integracoes/drive.md` |

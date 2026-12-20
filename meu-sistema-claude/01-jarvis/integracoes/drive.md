@@ -24,6 +24,12 @@ status: conectado
 | `04-REVISAO-RAUL` | Muse | `APROVADO` ou `CORRECAO` |
 | `05-CONCLUIDO`, `99-ARQUIVO` | Muse | encerrado / arquivo |
 
+## Frequência
+O Muse atualiza de hora em hora. Uma tarefa agendada na nuvem do Claude Code acorda a sessão **1 vez por hora** para conferir `01-FILA`, `04-REVISAO-RAUL` e as pastas `materiais/`.
+- Roda na nuvem, **não depende do PC ligado**. Se a sessão ou o limite do Claude Pro acabarem, a conferência fica esperando; não há "24 horas" garantido.
+- Sem novidade: uma linha ("nada novo"), para gastar pouco.
+- Pedido para publicar, agendar, apagar, mandar mensagem ou gastar: não executa, só avisa o SC.
+
 ## Limites reais (não fingir)
 - O conector do Drive **só edita arquivos que o próprio Claude criou**. O `status.txt` criado pelo Muse **não** pode ser alterado pelo Claude: o status do lado do Claude fica nos arquivos de `02-EM-EXECUCAO` e `03-ENTREGAS`. Se o Muse deixar a pasta da tarefa sem `status.txt`, o Claude cria e consegue atualizar.
 - O Claude **não vigia** a pasta sozinho. Só olha quando o SC roda `/ponte` (ou por tarefa agendada, se o SC mandar criar uma).
