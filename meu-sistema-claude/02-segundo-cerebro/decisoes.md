@@ -20,3 +20,4 @@
 | 2026-12-20 | Garimpo da usina (T-006) é do Muse: ele lê os reels/Shorts em alta e passa links + números na ponte. O Claude não lê Instagram/YouTube; analisa o que o Muse mandar e faz a aposta e o roteiro. | `muse-raul.md` |
 | 2026-12-20 | Meta do @scteexplica passa a ser **10.000 seguidores** (substitui 100.000 até 31/12/2026). Prazo da nova meta: não definido. | `perfil.md`, `painel.json` |
 | 2026-12-20 | SC aprovou instalar o Wan2.2 TI2V-5B (ComfyUI oficial + 3 safetensors da Comfy-Org, ~18 GB) **no PC dele**, nas travas da T-20261220-005: inventário antes, só localhost, sem A14B, sem custom node, sem nuvem paga. Só acontece quando o PC dele estiver ligado ao Claude (app Desktop ou `claude remote-control`). | T-20261220-005 |
+| 2026-12-20 | SC corrigiu: a placa de vídeo do PC **não tem 8 GB** de VRAM. T-20261220-005 (Wan2.2 local) fica BLOQUEADA; a aprovação de instalar fica sem efeito até haver hardware que passe na Etapa 0. | T-20261220-005 |
