@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel da vida</title>
-<meta name="claude:search" content="Painel pessoal para celular com a grade de vídeos do dia, tarefas, metas de seguidores e de monetização, dinheiro do mês e itens esperando aprovação. A pessoa marca tarefas, atualiza números e lança gastos por botões grandes. Fundo claro, uma cor de destaque azul, cartões empilhados. Também chamado de dashboard pessoal ou rastreador de metas.">
+<meta name="claude:search" content="Painel pessoal para celular com a grade de vídeos do dia, tarefas, metas de seguidores e de monetização, dinheiro do mês e itens esperando aprovação. A pessoa marca tarefas, atualiza números e lança gastos por botões grandes. Fundo claro, uma cor de destaque azul, cartões empilhados. Tem uma fila de produção de vídeos e um botão para anotar recados do diretor criativo. Também chamado de dashboard pessoal ou rastreador de metas.">
 <style>
 :root{color-scheme:light dark;
   --fundo:light-dark(#F6F7F9,#14171B);--cartao:light-dark(#FFFFFF,#1D2126);--texto:light-dark(#1B1F24,#E8EBEF);
@@ -70,10 +70,12 @@ input,select{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px
     <h3>Tarefas</h3>
     <ul id="tarefas-hoje"></ul>
     <div id="comp-bloco" hidden><h3>Compromissos</h3><ul id="compromissos"></ul></div>
+    <p class="sub" id="muse-info"></p>
     <div class="botoes">
       <button data-acao="nova-tarefa">+ Tarefa</button>
       <button data-acao="novo-video">+ Vídeo na grade</button>
       <button data-acao="novo-compromisso" class="sec">+ Compromisso</button>
+      <button data-acao="recado-muse" class="sec">Recado do Muse</button>
     </div>
   </section>
 
@@ -105,12 +107,18 @@ input,select{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px
   </section>
 
   <nav class="abas" aria-label="Mais">
+    <button data-aba="fila">Fila</button>
     <button data-aba="metricas">Métricas</button>
     <button data-aba="habitos">Hábitos</button>
     <button data-aba="tarefas">Tarefas</button>
     <button data-aba="collabs">Collabs</button>
     <button data-aba="sistema">Sistema</button>
   </nav>
+  <section class="cartao aba" id="aba-fila" hidden>
+    <h2>Fila de produção</h2>
+    <p class="sub">Muse (Raul) é o cérebro, o Claude é o corpo e você publica. O Claude avança a fila quando você roda /producao.</p>
+    <ul id="fila"></ul>
+  </section>
   <section class="cartao aba" id="aba-metricas" hidden>
     <h2>Histórico de métricas</h2>
     <p class="sub">Cada "Atualizar números" adiciona uma linha.</p>
@@ -162,10 +170,11 @@ const MODELO = {
     oladodomapa: { meta_inscritos: 1000, meta_horas: 4000, prazo: "2027-01-25", requisito_conferido: false,
       fonte_requisito: "https://support.google.com/youtube/answer/72851", inscritos_atual: null, horas_atual: null, atualizado_em: null }
   },
-  tarefas: [], videos: [], compromissos: [], dinheiro: { meses: {} }, historico_metricas: [], habitos: []
+  tarefas: [], videos: [], compromissos: [], dinheiro: { meses: {} }, muse_recados: [], historico_metricas: [], habitos: []
 };
 const INTEGRACOES = ["E-mail", "Agenda", "Google Drive", "Notion", "WhatsApp", "Instagram, TikTok e YouTube"];
-const STATUS_VIDEO = ["ideia", "roteiro", "em produção", "aguardando aprovação", "pronto", "publicado", "segurado"];
+const STATUS_VIDEO = ["pauta", "roteiro", "aguardando aprovação", "aprovado", "em produção", "pronto", "publicado", "segurado", "ideia"];
+const QUEM_ETAPA = { pauta: "Claude", ideia: "Claude", roteiro: "Claude", "aguardando aprovação": "SC e Muse", aprovado: "Claude + Muse", "em produção": "Claude / Muse", pronto: "SC publica", segurado: "parado" };
 const CANAIS = ["@scteexplica (Instagram)", "@scteexplica (TikTok)", "O Lado do Mapa (Shorts — Raul)", "O Lado do Mapa (longo)"];
 const QUEM = ["SC", "Raul", "Claude"];
 const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
@@ -257,7 +266,7 @@ function desenhar() {
   const t = `${DIAS[agora.getDay()]}, ${agora.getDate()} de ${MESES[agora.getMonth()]} de ${agora.getFullYear()}`;
   $("#data-hoje").textContent = t[0].toUpperCase() + t.slice(1);
   desenharGrade(); desenharTarefasHoje(); desenharCompromissos(); desenharMetas(); desenharDinheiro();
-  desenharAprovacoes(); desenharHistorico(); desenharHabitos(); desenharTodas(); desenharSistema();
+  desenharAprovacoes(); desenharHistorico(); desenharHabitos(); desenharTodas(); desenharSistema(); desenharMuse(); desenharFila();
 }
 
 function desenharGrade() {
@@ -280,7 +289,7 @@ async function editarVideo(v) {
     { nome: "horario", rotulo: "Horário", tipo: "time", valor: v.horario || "12:00", obrigatorio: true },
     { nome: "canal", rotulo: "Canal", opcoes: CANAIS, valor: v.canal },
     { nome: "tema", rotulo: "Tema / cidade", valor: v.tema, obrigatorio: true },
-    { nome: "status", rotulo: "Status", opcoes: STATUS_VIDEO, valor: v.status || "ideia" },
+    { nome: "status", rotulo: "Status", opcoes: STATUS_VIDEO, valor: v.status || "pauta" },
     { nome: "quem", rotulo: "Quem produz", opcoes: QUEM, valor: v.quem || "SC" },
   ], "Shorts do O Lado do Mapa: só o Raul produz até 31/12/2026. Marcar aqui não publica nada.");
   if (!r) return;
@@ -456,7 +465,36 @@ function desenharSistema() {
 }
 
 // ---------- eventos ----------
-const ACOES = { "nova-tarefa": novaTarefa, "novo-video": () => editarVideo({}), "novo-compromisso": novoCompromisso,
+const DADOS = () => D, HOJE = () => H, SALVAR = (m) => salvar(m);
+
+// ---------- Muse e fila ----------
+async function recadoMuse() {
+  const r = await formulario("Recado do Muse", [{ nome: "texto", rotulo: "O que o Muse (Raul) decidiu ou pediu", obrigatorio: true }],
+    "Vira pauta quando você rodar /muse no Claude Code. O Claude não manda mensagem para o Muse.");
+  if (!r) return;
+  DADOS().muse_recados ??= [];
+  DADOS().muse_recados.push({ id: novoId(), data: HOJE(), texto: r.texto, processado: false });
+  SALVAR("Recado guardado");
+}
+function desenharMuse() {
+  const n = (DADOS().muse_recados || []).filter((x) => !x.processado).length;
+  document.querySelector("#muse-info").textContent = n ? `${n} recado(s) do Muse esperando virar pauta (/muse no Claude Code).` : "";
+}
+function desenharFila() {
+  const ul = document.querySelector("#fila"); ul.replaceChildren();
+  const ativos = DADOS().videos.filter((v) => v.status !== "publicado")
+    .sort((a, b) => STATUS_VIDEO.indexOf(a.status) - STATUS_VIDEO.indexOf(b.status) || (a.data || "9").localeCompare(b.data || "9"));
+  for (const v of ativos) {
+    const short = /Shorts/.test(v.canal || "") && /Lado do Mapa/.test(v.canal || "");
+    ul.append(el("li", {},
+      el("span", { class: "grow" }, `${v.tema} · ${v.canal}`, el("br"), el("span", { class: "sub" }, v.data ? dataBR(v.data) + " " + (v.horario || "") : "sem data")),
+      el("span", { class: "chip" }, short ? "Muse" : (QUEM_ETAPA[v.status] || "?")),
+      el("button", { class: "mini sec", onclick: () => editarVideo(v) }, v.status)));
+  }
+  if (!ativos.length) ul.append(vazio("Fila vazia. Use “Recado do Muse” ou “+ Vídeo na grade”."));
+}
+
+const ACOES = { "recado-muse": recadoMuse, "nova-tarefa": novaTarefa, "novo-video": () => editarVideo({}), "novo-compromisso": novoCompromisso,
   numeros: atualizarNumeros, "novo-gasto": novoGasto, saldo, "novo-habito": novoHabito };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-acao]");

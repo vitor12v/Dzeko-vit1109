@@ -21,17 +21,23 @@ Tudo roda no seu computador, dentro do Claude Pro, **sem gasto extra**: os scrip
 
 ---
 
+## Muse (Raul) é o cérebro, o Claude é o corpo
+- **Muse = Raul.** Ele decide pauta, ângulo, gancho e tom, e dubla o @scteexplica. O Claude executa tudo até o pacote de publicação. **Você aprova (com o Muse) e publica.**
+- Recado do Muse: `python sistema.py muse "fazer Treze Tílias com gancho do frio"` ou o botão **Recado do Muse** no painel. Depois `/muse` transforma em pauta.
+- **Linha de produção dos dois canais:** `/producao` avança cada vídeo da fila até a próxima aprovação (pauta → roteiro → aguardando aprovação → aprovado → montagem sem narração → pronto). `python sistema.py fila` mostra quem age em cada vídeo. Detalhes: `04-agente-de-conteudo/linha-de-producao.md`.
+- O Claude nunca fala com o Muse nem publica: quem leva e traz é você.
+
 ## 2. Os 5 comandos que você mais vai usar
 
 | # | Comando | Onde | Para quê |
 |---|---|---|---|
 | 1 | `python sistema.py painel` (ou 2 cliques em `atalhos-windows/abrir-painel.bat`) | terminal | Abre o painel em http://localhost:8765. `--celular` abre no celular da mesma rede Wi-Fi. |
 | 2 | `/briefing` | Claude Code | Briefing da manhã em `saida/AAAA-MM-DD-briefing-manha.md`. (Versão grátis, sem IA: `python sistema.py briefing`.) |
-| 3 | `/ideias` | Claude Code | 3 ideias de vídeo priorizadas, com gancho, motivo, fatos com fonte e risco. |
+| 3 | `/producao` | Claude Code | Linha de produção: avança a fila dos dois canais até a próxima aprovação (use `/muse` antes, se houver recado do Muse). Para ideias novas: `/ideias`. |
 | 4 | `/chefe <tarefa>` | Claude Code | O time de agentes faz a tarefa (ex.: roteiro completo da ideia aprovada) e entrega em `saida/` para aprovação. |
 | 5 | `/fechamento <o que fiz hoje>` | Claude Code | Marca o que foi feito e gera o fechamento do dia. (Grátis: `python sistema.py fechamento`.) |
 
-Outros úteis: `/roteiro`, `/decidi <decisão>`, `/entrada`, `/aprovar`, `python sistema.py anotar "…"`, `python sistema.py aprovacoes`, `python sistema.py checar <pasta>`, `python sistema.py checar-cerebro`.
+Outros úteis: `/muse`, `/ideias`, `python sistema.py fila`, `python sistema.py muse "…"`, `/roteiro`, `/decidi <decisão>`, `/entrada`, `/aprovar`, `python sistema.py anotar "…"`, `python sistema.py aprovacoes`, `python sistema.py checar <pasta>`, `python sistema.py checar-cerebro`.
 
 ---
 

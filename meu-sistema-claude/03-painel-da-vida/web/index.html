@@ -24,10 +24,12 @@
       <h3>Compromissos</h3>
       <ul id="compromissos" class="linhas"></ul>
     </div>
+    <p class="sub" id="muse-info"></p>
     <div class="botoes">
       <button data-acao="nova-tarefa">+ Tarefa</button>
       <button data-acao="novo-video">+ Vídeo na grade</button>
       <button data-acao="novo-compromisso" class="sec">+ Compromisso</button>
+      <button data-acao="recado-muse" class="sec">Recado do Muse</button>
     </div>
   </section>
 
@@ -59,12 +61,18 @@
 
   <!-- ATRÁS -->
   <nav class="abas" aria-label="Mais">
+    <button data-aba="fila">Fila</button>
     <button data-aba="metricas">Métricas</button>
     <button data-aba="habitos">Hábitos</button>
     <button data-aba="todas-tarefas">Tarefas</button>
     <button data-aba="collabs">Collabs</button>
     <button data-aba="pastas">Pastas</button>
   </nav>
+  <section class="cartao aba" id="aba-fila" hidden>
+    <h2>Fila de produção</h2>
+    <p class="sub">Muse (Raul) é o cérebro, o Claude é o corpo e você publica. O Claude avança a fila quando você roda /producao.</p>
+    <ul id="fila"></ul>
+  </section>
   <section class="cartao aba" id="aba-metricas" hidden>
     <h2>Histórico de métricas</h2>
     <p class="sub">Cada vez que você usa "Atualizar números", uma linha entra aqui.</p>

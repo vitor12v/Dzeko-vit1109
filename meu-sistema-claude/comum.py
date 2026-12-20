@@ -21,6 +21,20 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
 
 _HOJE = None
 
+# Etapas da linha de produção (04-agente-de-conteudo/linha-de-producao.md): status → (quem, próxima ação)
+ETAPAS = {
+    "pauta": ("Claude", "pesquisa + roteiro (/producao)"),
+    "ideia": ("Claude", "pesquisa + roteiro (/producao)"),
+    "roteiro": ("Claude", "terminar roteiro, verificador e Revisão (/producao)"),
+    "aguardando aprovação": ("SC e Muse", "aprovar ou pedir ajuste no painel"),
+    "aprovado": ("Claude + Muse", "Claude: plano visual e montagem sem narração · Muse: gravar dublagem"),
+    "em produção": ("Claude / Muse", "terminar montagem e dublagem; QA (/producao)"),
+    "pronto": ("SC", "publicar no horário e marcar 'publicado'"),
+    "segurado": ("—", "parado até nova ordem"),
+    "publicado": ("—", "feito"),
+}
+ORDEM_ETAPAS = list(ETAPAS)
+
 
 def definir_hoje(texto):
     """Permite simular outra data (ex.: testes) com --data AAAA-MM-DD."""

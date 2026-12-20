@@ -2,7 +2,8 @@
 "use strict";
 let E = null;            // estado vindo do servidor
 const $ = (s) => document.querySelector(s);
-const STATUS_VIDEO = ["ideia", "roteiro", "em produção", "aguardando aprovação", "pronto", "publicado", "segurado"];
+const STATUS_VIDEO = ["pauta", "roteiro", "aguardando aprovação", "aprovado", "em produção", "pronto", "publicado", "segurado", "ideia"];
+const QUEM_ETAPA = { pauta: "Claude", ideia: "Claude", roteiro: "Claude", "aguardando aprovação": "SC e Muse", aprovado: "Claude + Muse", "em produção": "Claude / Muse", pronto: "SC publica", segurado: "parado" };
 const CANAIS = ["@scteexplica (Instagram)", "@scteexplica (TikTok)", "O Lado do Mapa (Shorts — Raul)", "O Lado do Mapa (longo)"];
 const QUEM = ["SC", "Raul", "Claude"];
 
@@ -96,7 +97,7 @@ function desenhar() {
   $("#aviso-topo").textContent = avisos.join(" · ");
   desenharGrade(D, H); desenharTarefasHoje(D, H); desenharCompromissos(D, H);
   desenharMetas(D, H); desenharDinheiro(D, H); desenharAprovacoes();
-  desenharHistorico(D); desenharHabitos(D, H); desenharTodasTarefas(D); desenharAtras();
+  desenharHistorico(D); desenharHabitos(D, H); desenharTodasTarefas(D); desenharAtras(); desenharMuse(); desenharFila();
 }
 
 function desenharGrade(D, H) {
@@ -123,7 +124,7 @@ async function editarVideo(v) {
     { nome: "horario", rotulo: "Horário", tipo: "time", valor: v.horario || "12:00", obrigatorio: true },
     { nome: "canal", rotulo: "Canal", opcoes: CANAIS, valor: v.canal },
     { nome: "tema", rotulo: "Tema / cidade", valor: v.tema, obrigatorio: true },
-    { nome: "status", rotulo: "Status", opcoes: STATUS_VIDEO, valor: v.status || "ideia" },
+    { nome: "status", rotulo: "Status", opcoes: STATUS_VIDEO, valor: v.status || "pauta" },
     { nome: "quem", rotulo: "Quem produz", opcoes: QUEM, valor: v.quem || "SC" },
   ], "Shorts do O Lado do Mapa: só o Raul produz até 31/12/2026. Marcar aqui não publica nada.");
   if (!r) return;
@@ -309,7 +310,36 @@ function desenharAtras() {
 }
 
 // ---------- eventos ----------
-const ACOES = { "nova-tarefa": novaTarefa, "novo-video": () => editarVideo({}), "novo-compromisso": novoCompromisso,
+const DADOS = () => E.dados, HOJE = () => E.hoje, SALVAR = (m) => salvar(m);
+
+// ---------- Muse e fila ----------
+async function recadoMuse() {
+  const r = await formulario("Recado do Muse", [{ nome: "texto", rotulo: "O que o Muse (Raul) decidiu ou pediu", obrigatorio: true }],
+    "Vira pauta quando você rodar /muse no Claude Code. O Claude não manda mensagem para o Muse.");
+  if (!r) return;
+  DADOS().muse_recados ??= [];
+  DADOS().muse_recados.push({ id: novoId(), data: HOJE(), texto: r.texto, processado: false });
+  SALVAR("Recado guardado");
+}
+function desenharMuse() {
+  const n = (DADOS().muse_recados || []).filter((x) => !x.processado).length;
+  document.querySelector("#muse-info").textContent = n ? `${n} recado(s) do Muse esperando virar pauta (/muse no Claude Code).` : "";
+}
+function desenharFila() {
+  const ul = document.querySelector("#fila"); ul.replaceChildren();
+  const ativos = DADOS().videos.filter((v) => v.status !== "publicado")
+    .sort((a, b) => STATUS_VIDEO.indexOf(a.status) - STATUS_VIDEO.indexOf(b.status) || (a.data || "9").localeCompare(b.data || "9"));
+  for (const v of ativos) {
+    const short = /Shorts/.test(v.canal || "") && /Lado do Mapa/.test(v.canal || "");
+    ul.append(el("li", {},
+      el("span", { class: "grow" }, `${v.tema} · ${v.canal}`, el("br"), el("span", { class: "sub" }, v.data ? dataBR(v.data) + " " + (v.horario || "") : "sem data")),
+      el("span", { class: "chip" }, short ? "Muse" : (QUEM_ETAPA[v.status] || "?")),
+      el("button", { class: "mini sec", onclick: () => editarVideo(v) }, v.status)));
+  }
+  if (!ativos.length) ul.append(vazio("Fila vazia. Use “Recado do Muse” ou “+ Vídeo na grade”."));
+}
+
+const ACOES = { "recado-muse": recadoMuse, "nova-tarefa": novaTarefa, "novo-video": () => editarVideo({}), "novo-compromisso": novoCompromisso,
   numeros: atualizarNumeros, "novo-gasto": novoGasto, saldo, "novo-habito": novoHabito };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-acao]");

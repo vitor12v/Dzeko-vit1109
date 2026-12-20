@@ -29,9 +29,13 @@ status: pronto
 ## Esperando aprovação (1)
 - TESTE — Roteiro Ponte Hercílio Luz (formato ok, fatos a conferir) — `saida/2026-12-20-teste-roteiro-ponte-hercilio-luz/99-entrega.md`
 
+## Muse e fila de produção
+- Recados do Muse para virar pauta: 0
+- Fila vazia.
+
 ## Alertas
 - Meta 100 mil: 11 dias até 31/12/2026. Seguidores atuais não preenchidos.
 - Monetização O Lado do Mapa: 36 dias até 25/01/2027. Inscritos/horas não preenchidos.
 - @scteexplica: 3 horário(s) de hoje sem vídeo definido.
-- Segundo cérebro: 20 campo(s) a preencher (`python sistema.py faltando`).
+- Segundo cérebro: 25 campo(s) a preencher (`python sistema.py faltando`).
 - Não conectados (não li): Agenda (Google Agenda), Google Drive, E-mail (Gmail), Notion, Instagram, TikTok e YouTube, WhatsApp.

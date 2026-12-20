@@ -13,3 +13,5 @@
 | 2026-12-20 | Grade do @scteexplica: 12h, 18h e 21h. | `grades-e-pendencias.md` |
 | 2026-12-20 | E-mail, WhatsApp, agenda, Notion, Drive, Instagram, TikTok e YouTube só entram se o SC conectar e autorizar cada um. | `01-jarvis/integracoes/` |
 | 2026-12-20 | Tudo privado: o repositório no GitHub deve ser privado e ninguém além do SC tem acesso. Dado pessoal continua fora do git. | `CLAUDE.md`, `README.md` |
+| 2026-12-20 | Muse é o apelido do Raul: ele é o cérebro, o Claude é o corpo. Recados do Muse entram pelo SC e viram pauta na fila. | `muse-raul.md`, `CLAUDE.md` |
+| 2026-12-20 | Automação dos dois canais: o Claude prepara tudo até o pacote de publicação; SC e Muse aprovam; o SC publica. Nada é publicado ou agendado pelo Claude. | `04-agente-de-conteudo/linha-de-producao.md` |

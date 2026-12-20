@@ -47,6 +47,42 @@ def _salvar(nome, texto):
     return caminho
 
 
+def recados_muse(dados):
+    arquivos = [n for n in comum.listar_entrada_nova() if n.startswith("muse-")]
+    painel = [r for r in dados.get("muse_recados", []) if not r.get("processado")]
+    return arquivos, painel
+
+
+def _shorts_odlm(v):
+    return "Lado do Mapa" in (v.get("canal") or "") and "Short" in (v.get("canal") or "")
+
+
+def fila_texto(dados=None):
+    dados = dados or comum.carregar_dados()
+    ativos = [v for v in dados.get("videos", []) if v.get("status") != "publicado"]
+    L = ["# Fila de produção (Muse = cérebro · Claude = corpo · SC publica)", ""]
+    if not ativos:
+        L.append("Fila vazia. Recado do Muse: `python sistema.py muse \"…\"` e depois /muse.")
+    canais = sorted({v.get("canal") or "?" for v in ativos})
+    for canal in canais:
+        L.append(f"## {canal}")
+        do_canal = sorted((v for v in ativos if (v.get("canal") or "?") == canal),
+                          key=lambda v: (comum.ORDEM_ETAPAS.index(v.get("status")) if v.get("status") in comum.ETAPAS else 99,
+                                         v.get("data") or "9999", v.get("horario") or ""))
+        for v in do_canal:
+            st = v.get("status") or "?"
+            quem, prox = comum.ETAPAS.get(st, ("?", "status desconhecido: corrigir no painel"))
+            if _shorts_odlm(v):
+                quem, prox = "Muse", "Short do O Lado do Mapa: produção do Muse até 31/12/2026 (Claude só sugere)"
+            quando = f"{comum.para_data(v['data']):%d/%m} {v.get('horario', '')}".strip() if v.get("data") else "sem data"
+            L.append(f"- [{st}] {v.get('tema', '?')} ({quando}) → {quem}: {prox}")
+        L.append("")
+    arq, pain = recados_muse(dados)
+    if arq or pain:
+        L.append(f"Recados do Muse esperando virar pauta: {len(arq) + len(pain)} → rode /muse")
+    return "\n".join(L).rstrip()
+
+
 def prioridades(dados, hoje, aprovacoes, grade):
     iso = hoje.isoformat()
     abertas = [t for t in dados.get("tarefas", []) if not t.get("feito")]
@@ -111,6 +147,18 @@ def gerar_briefing():
 
     L += ["", f"## Esperando aprovação ({len(aprov)})"]
     L += [f"- {a['titulo']} — `{a['arquivo']}`" for a in aprov] or ["- Nada."]
+
+    L += ["", "## Muse e fila de produção"]
+    arq, pain = recados_muse(dados)
+    L.append(f"- Recados do Muse para virar pauta: {len(arq) + len(pain)}" + (" → rode /muse" if arq or pain else ""))
+    ativos = [v for v in dados.get("videos", []) if v.get("status") not in ("publicado", None)]
+    for etapa in ("aguardando aprovação", "pronto", "aprovado", "pauta", "roteiro"):
+        n = [v for v in ativos if v.get("status") == etapa]
+        if n:
+            quem, prox = comum.ETAPAS[etapa]
+            L.append(f"- {len(n)} em '{etapa}' → {quem}: {prox}")
+    if not ativos:
+        L.append("- Fila vazia.")
 
     L += ["", "## Alertas"]
     L += alertas(dados, hoje, integ)

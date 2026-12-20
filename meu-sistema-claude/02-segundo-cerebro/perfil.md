@@ -25,7 +25,7 @@ Não ficam aqui. Ficam no painel (`03-painel-da-vida/dados/painel.json`), preenc
 | Pessoa | Papel |
 |---|---|
 | SC | Dono dos canais. Aprova tudo. |
-| Raul | Cérebro criativo e **voz (dublagem)** dos vídeos do @scteexplica. Aprova junto com o SC. Único que produz Shorts do O Lado do Mapa até 31/12/2026. |
+| Raul ("Muse") | Cérebro criativo e **voz (dublagem)** dos vídeos do @scteexplica. Aprova junto com o SC. Único que produz Shorts do O Lado do Mapa até 31/12/2026. |
 | Claude | Corpo/execução de episódios e animadas enquanto houver crédito do plano Pro. Prepara; não publica. |
 
 ## Preferências de trabalho

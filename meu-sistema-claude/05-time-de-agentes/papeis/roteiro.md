@@ -6,6 +6,7 @@
 - `02-segundo-cerebro/canais.md` — só a seção do canal da tarefa e a regra de escala.
 - `02-segundo-cerebro/regras-de-producao.md` — seções "Estrutura de roteiro", "Apelo e verdade", "Dublagem" e a tabela do @scteexplica.
 - `02-segundo-cerebro/fatos-e-correcoes.md`
+- `02-segundo-cerebro/muse-raul.md` — só "Preferências criativas" e "Decisões criativas" (o Muse é o cérebro: o roteiro segue a direção dele).
 - `fatos.md` da tarefa (vindo da Pesquisa).
 
 ## Modelos (copiar e preencher)

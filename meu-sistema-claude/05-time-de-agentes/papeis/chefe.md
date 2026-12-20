@@ -5,6 +5,7 @@
 ## Lê (só isto)
 - `02-segundo-cerebro/indice.md` (para saber onde está cada coisa)
 - `02-segundo-cerebro/grades-e-pendencias.md` (quem produz o quê, o que está segurado)
+- `02-segundo-cerebro/muse-raul.md` quando a tarefa vier de um recado do Muse (Raul).
 - Os arquivos que o próprio SC citou na tarefa.
 
 ## Passo a passo

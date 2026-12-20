@@ -12,6 +12,7 @@
 | [fatos-e-correcoes.md](fatos-e-correcoes.md) | Fatos já corrigidos (com fonte e data) | Pesquisa, Roteiro, Revisão | 2026-12-20 |
 | [pessoas-e-collabs.md](pessoas-e-collabs.md) | Parceiros confirmados pelo SC | Chefe, Roteiro (se citar alguém) | 2026-12-20 |
 | [trabalho-faturamento.md](trabalho-faturamento.md) | Contexto do trabalho e da calculadora da reforma tributária | Só quando a tarefa for do trabalho | 2026-12-20 |
+| [muse-raul.md](muse-raul.md) | Muse = Raul: papel de cérebro criativo, como passa direção, preferências criativas | Chefe, Roteiro, Jarvis | 2026-12-20 |
 | [decisoes.md](decisoes.md) | Registro datado de cada decisão | Chefe; qualquer um em caso de dúvida | 2026-12-20 |
 
 ## Onde fica cada tipo de informação (para não duplicar)
@@ -24,6 +25,7 @@
 | Vídeo de um dia específico, tarefas, compromissos, números | `03-painel-da-vida/dados/painel.json` | aqui no cérebro |
 | Metas (texto oficial) | `perfil.md` | — o painel guarda os números das metas em `painel.json` → `metas`; `checar-cerebro` compara |
 | Itens esperando aprovação | O próprio arquivo em `saida/` (`status: aguardando-aprovacao`) | listas manuais |
+| Recado / direção do Muse (Raul) | vira pauta em `painel.json` → `videos`; se for regra criativa fixa, `muse-raul.md` | — |
 | Decisão nova | `decisoes.md` **e** o arquivo do assunto | — |
 
 ## Protocolo de atualização

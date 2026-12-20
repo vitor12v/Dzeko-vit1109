@@ -5,7 +5,7 @@
 ## Equipe fixa
 | Pessoa | Papel | Observação |
 |---|---|---|
-| Raul | Cérebro criativo e voz do @scteexplica | Aprova roteiros junto com o SC. Exclusivo nos Shorts do O Lado do Mapa até 31/12/2026. |
+| Raul ("Muse") | Cérebro criativo e voz do @scteexplica | Aprova roteiros junto com o SC. Exclusivo nos Shorts do O Lado do Mapa até 31/12/2026. |
 
 ## Collabs e parceiros
 | Nome / perfil | Canal | Status (conversa, combinado, feito) | O que foi combinado | Data |

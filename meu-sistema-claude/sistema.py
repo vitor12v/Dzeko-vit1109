@@ -5,6 +5,8 @@
   fechamento [--nota "…"]  gera o fechamento do dia em saida/
   painel [--celular]       abre o painel local (http://localhost:8765)
   anotar "texto"           joga uma ideia/pedido solto em entrada/
+  muse "recado"            registra um recado do Muse (Raul) para virar pauta (/muse)
+  fila                     mostra a fila de produção dos dois canais e a próxima ação
   aprovacoes               lista o que está esperando aprovação em saida/
   checar <arquivo|pasta>   confere roteiro/ideias contra as regras de produção
   checar-cerebro           confere índice, campos vazios e contradições do cérebro
@@ -61,6 +63,21 @@ def cmd_anotar(a):
     print(f"Anotado em {comum.rel(caminho)}. O Claude organiza quando você rodar /entrada.")
 
 
+def cmd_muse(a):
+    texto = " ".join(a.texto).strip()
+    agora = dt.datetime.now()
+    os.makedirs(comum.ENTRADA, exist_ok=True)
+    caminho = os.path.join(comum.ENTRADA, f"muse-{agora:%Y-%m-%d-%H%M%S}.md")
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(f"{agora:%Y-%m-%d %H:%M} — Recado do Muse (Raul): {texto}\n")
+    print(f"Recado do Muse guardado em {comum.rel(caminho)}. Rode /muse no Claude Code para virar pauta.")
+
+
+def cmd_fila(a):
+    import jarvis
+    print(jarvis.fila_texto())
+
+
 def cmd_aprovacoes(a):
     itens = comum.listar_saida("aguardando-aprovacao")
     if not itens:
@@ -103,6 +120,10 @@ def main():
     an = s.add_parser("anotar")
     an.add_argument("texto", nargs="+")
     an.set_defaults(f=cmd_anotar)
+    mu = s.add_parser("muse")
+    mu.add_argument("texto", nargs="+")
+    mu.set_defaults(f=cmd_muse)
+    s.add_parser("fila").set_defaults(f=cmd_fila)
     s.add_parser("aprovacoes").set_defaults(f=cmd_aprovacoes)
     c = s.add_parser("checar")
     c.add_argument("alvo")

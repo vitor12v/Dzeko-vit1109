@@ -35,7 +35,7 @@ SC e Raul aprovam (painel ou /aprovar). Ninguém publica.
 |---|---|---|---|
 | Chefe | `papeis/chefe.md` | `indice.md`, `grades-e-pendencias.md` | plano + entrega final |
 | Pesquisa | `papeis/pesquisa.md` | `canais.md`, `fatos-e-correcoes.md` | `fatos.md` com fonte e risco |
-| Roteiro | `papeis/roteiro.md` | `canais.md`, `regras-de-producao.md` (seções Estrutura, Apelo, Dublagem), `fatos-e-correcoes.md` | `roteiro.md`, `roteiro-dublagem.txt`, `legenda.txt` |
+| Roteiro | `papeis/roteiro.md` | `canais.md`, `regras-de-producao.md` (seções Estrutura, Apelo, Dublagem), `fatos-e-correcoes.md`, `muse-raul.md` (preferências) | `roteiro.md`, `roteiro-dublagem.txt`, `legenda.txt` |
 | Design | `papeis/design.md` | `regras-de-producao.md` (P3, P4, P10, P11, A1) | `plano-visual.md` (capa, mapas, fotos com crédito) |
 | Edição | `papeis/edicao.md` | `regras-de-producao.md` (P1–P11, D1) | `plano-de-montagem.md` (+ vídeo, se houver material e ffmpeg) |
 | Revisão/QA | `papeis/revisao.md` | `regras-de-producao.md` inteiro, `fatos-e-correcoes.md` | `revisao.md` (aprovado/reprovado) |
