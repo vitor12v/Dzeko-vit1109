@@ -11,7 +11,7 @@
 | P3 | **Mudança visual a cada 3–6 segundos.** | verificador (duração de cena) + QA (folha de quadros) |
 | P4 | **Foto, vídeo ou mapa real atrás de cada cena.** Nunca foto preta, nunca card em fundo vazio. **SC 21/12/2026: nenhum cartão só com texto/número** — todo cartão leva foto, vídeo, mapa ou gráfico (linha do tempo, barras). | verificador (campo Visual) + QA |
 | P5 | **Sem música de fundo.** | verificador + QA (áudio) |
-| P6 | **Sem efeito de transição** entre imagens: troca é **corte seco**. | verificador + QA |
+| P6 | **Sem efeito de transição** entre imagens: troca é **corte seco**. **Cuidado com o corte (SC, 21/12/2026):** nunca no meio de uma palavra; trocar no começo de frase ou de trecho da fala, e sem piscar o fundo (nos episódios, o cartão antigo fica por baixo até o novo cobrir, ~0,3 s). | verificador + QA |
 | P7 | **Sem legenda queimada** no vídeo — **exceção (SC 21/12/2026): série de episódios "Explicando todas as cidades" usa karaokê queimado no padrão EP46 Mafra**, feito pelo Claude sobre a voz final do Raul. | verificador + QA |
 | P8 | **Sem selo do canal** — **exceção (SC 21/12/2026): série de episódios usa a faixa "EXPLICANDO TODAS AS CIDADES · SC TE EXPLICA" + logo + NN/295 do padrão EP46.** | verificador + QA |
 | P9 | **Sem barra verde no topo.** | verificador + QA |
