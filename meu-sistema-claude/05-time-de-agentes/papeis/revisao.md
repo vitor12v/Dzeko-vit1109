@@ -20,6 +20,9 @@
 - [ ] Texto na tela legível, curto, sem erro de português.
 - [ ] Gancho da legenda em caixa alta; promessa cumprida (sem clickbait falso).
 
+**Atenção**
+- [ ] Passou na "Prova antes de gravar" de `02-segundo-cerebro/psicologia-da-atencao.md`.
+
 **Ritmo**
 - [ ] ≥ 60 s (@scteexplica); cena de 3–6 s; virada a cada 7–10 s.
 

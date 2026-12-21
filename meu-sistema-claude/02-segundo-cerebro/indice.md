@@ -7,7 +7,8 @@
 |---|---|---|---|
 | [perfil.md](perfil.md) | Quem é o SC, trabalho, metas e prazos | Chefe, Jarvis | 2026-12-20 |
 | [canais.md](canais.md) | Os 3 canais, a regra de escala, concorrentes | Pesquisa, Roteiro, Design | 2026-12-20 |
-| [regras-de-producao.md](regras-de-producao.md) | Regras de vídeo, dublagem, fatos | Roteiro, Design, Edição, Revisão | 2026-12-20 |
+| [regras-de-producao.md](regras-de-producao.md) | Regras de vídeo, dublagem, fatos | Roteiro, Design, Edição, Revisão | 2026-12-21 |
+| [psicologia-da-atencao.md](psicologia-da-atencao.md) | O que prende e faz compartilhar: achados com fonte, molde do episódio e prova antes de gravar | Roteiro, Revisão, Design (capa) | 2026-12-21 |
 | [grades-e-pendencias.md](grades-e-pendencias.md) | Grade fixa, segurados, quem produz o quê | Chefe, Jarvis, Roteiro | 2026-12-20 |
 | [fatos-e-correcoes.md](fatos-e-correcoes.md) | Fatos já corrigidos (com fonte e data) | Pesquisa, Roteiro, Revisão | 2026-12-20 |
 | [pessoas-e-collabs.md](pessoas-e-collabs.md) | Parceiros confirmados pelo SC | Chefe, Roteiro (se citar alguém) | 2026-12-20 |
