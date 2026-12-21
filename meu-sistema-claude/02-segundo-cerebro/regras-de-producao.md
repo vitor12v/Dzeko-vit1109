@@ -12,8 +12,8 @@
 | P4 | **Foto, vídeo ou mapa real atrás de cada cena.** Nunca foto preta, nunca card em fundo vazio. | verificador (campo Visual) + QA |
 | P5 | **Sem música de fundo.** | verificador + QA (áudio) |
 | P6 | **Sem efeito de transição** entre imagens: troca é **corte seco**. | verificador + QA |
-| P7 | **Sem legenda queimada** no vídeo. | verificador + QA |
-| P8 | **Sem selo do canal.** | verificador + QA |
+| P7 | **Sem legenda queimada** no vídeo — **exceção (SC 21/12/2026): série de episódios "Explicando todas as cidades" usa karaokê queimado no padrão EP46 Mafra**, feito pelo Claude sobre a voz final do Raul. | verificador + QA |
+| P8 | **Sem selo do canal** — **exceção (SC 21/12/2026): série de episódios usa a faixa "EXPLICANDO TODAS AS CIDADES · SC TE EXPLICA" + logo + NN/295 do padrão EP46.** | verificador + QA |
 | P9 | **Sem barra verde no topo.** | verificador + QA |
 | P10 | A **mesma foto/clipe no máximo duas vezes** no vídeo. | verificador (IDs de visual) |
 | P11 | **Mapa com base de satélite real em alta resolução e crédito** na tela. | verificador (campo Visual de mapa) + QA |
