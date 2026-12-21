@@ -9,7 +9,7 @@
 | P1 | Duração mínima **60 segundos**. | verificador + QA |
 | P2 | Edição fluida a **30 fps**. | QA (ffprobe) |
 | P3 | **Mudança visual a cada 3–6 segundos.** | verificador (duração de cena) + QA (folha de quadros) |
-| P4 | **Foto, vídeo ou mapa real atrás de cada cena.** Nunca foto preta, nunca card em fundo vazio. | verificador (campo Visual) + QA |
+| P4 | **Foto, vídeo ou mapa real atrás de cada cena.** Nunca foto preta, nunca card em fundo vazio. **SC 21/12/2026: nenhum cartão só com texto/número** — todo cartão leva foto, vídeo, mapa ou gráfico (linha do tempo, barras). | verificador (campo Visual) + QA |
 | P5 | **Sem música de fundo.** | verificador + QA (áudio) |
 | P6 | **Sem efeito de transição** entre imagens: troca é **corte seco**. | verificador + QA |
 | P7 | **Sem legenda queimada** no vídeo — **exceção (SC 21/12/2026): série de episódios "Explicando todas as cidades" usa karaokê queimado no padrão EP46 Mafra**, feito pelo Claude sobre a voz final do Raul. | verificador + QA |
