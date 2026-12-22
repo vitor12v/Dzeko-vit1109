@@ -27,6 +27,9 @@
 4. **45–60 s:** a resposta do gancho. **Não antes da metade do vídeo.**
 5. **Depois da resposta:** um último "e tem mais", melhor que o esperado.
 6. **Fim:** pergunta que a pessoa responde sobre **ela mesma** + para quem mandar.
+7. **Laço:** a última frase fica no ar e emenda na primeira quando o vídeo repete (o EP46 Mafra faz: "...que não acredita que"). No máximo 0,15 s de silêncio no fim.
+
+**Acabamento do EP46 que não pode faltar nos episódios:** etiqueta inclinada saltando da foto, faixa "EP. NN/295 · SEGUE E COMENTA A TUA CIDADE" nas últimas cenas, som ambiente e efeitos (regra P5).
 
 ## Prova antes de gravar (reprovou uma, reescreve)
 - [ ] Lendo só a primeira frase, dá vontade de perguntar "como assim?".
