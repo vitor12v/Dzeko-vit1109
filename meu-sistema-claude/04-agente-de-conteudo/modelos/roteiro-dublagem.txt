@@ -1,0 +1,11 @@
+# ROTEIRO-DUBLAGEM — <tema> — voz: Raul
+# Ritmo de referência: 2,6 palavras/s (trocar pelo ritmo real do Raul) · folga alvo ≈10% por trecho
+# Números SEMPRE por extenso. Nome difícil: linha "Fonética:".
+# O vídeo vai SEM narração final. Cada trecho cobre as cenas indicadas; a janela é a soma delas.
+
+[T01] C01–C02 · janela 8,0 s
+Fala: …
+Fonética: …
+
+[T02] C03 · janela 4,0 s
+Fala: …
