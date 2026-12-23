@@ -1,0 +1,2 @@
+import { sugestoes } from '@/lib/catalogo'; import { Falha } from '@/lib/base'; import { ip } from '@/lib/conta'; import { limitar } from '@/lib/limite';
+export async function GET(r: Request) { const q = (new URL(r.url).searchParams.get('q') ?? '').replaceAll('\0', '').trim().slice(0, 60); if (q.length < 2) return Response.json([]); try { await limitar('busca:' + await ip(), 120, 60); } catch (e) { if (e instanceof Falha) return Response.json([], { status: 429 }); throw e; } return Response.json(await sugestoes(q)); }

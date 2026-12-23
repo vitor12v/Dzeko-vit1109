@@ -1,0 +1,3 @@
+import { novaSenha } from '@/app/acoes/conta'; import { Formulario } from '@/componentes/cliente'; import { Campo } from '@/componentes/ui';
+export const metadata = { title: 'Nova senha' };
+export default function P() { return <main id="c" className="w"><div className="meio pilha"><h1>Escolha a nova senha</h1><p>Se o e-mail tiver conta, o código já está lá.</p><Formulario acao={novaSenha} botao="Trocar senha"><Campo l="Código" name="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required /><Campo l="Nova senha" name="senha" type="password" autoComplete="new-password" minLength={10} required d="10 caracteres ou mais. Vamos sair de todos os aparelhos." /></Formulario></div></main>; }

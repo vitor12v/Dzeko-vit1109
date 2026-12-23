@@ -1,0 +1,1 @@
+import { env, TESTE } from '@/lib/base'; export const dynamic = 'force-dynamic'; export default () => TESTE ? { rules: { userAgent: '*', disallow: '/' } } : { rules: { userAgent: '*', allow: '/', disallow: ['/painel', '/admin', '/conta', '/pedidos', '/comprar', '/carrinho', '/api'] }, sitemap: env.url + '/sitemap.xml' };

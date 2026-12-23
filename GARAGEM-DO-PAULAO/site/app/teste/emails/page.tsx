@@ -1,0 +1,2 @@
+import { notFound } from 'next/navigation'; import { dataHora, sql, TESTE } from '@/lib/base';
+export default async function P() { if (!TESTE) notFound(); const l = await sql`select * from email_saida order by id desc limit 40`; return <main id="c" className="w"><h1>E-mails enviados no teste</h1><p className="mut">Esta página só existe no ambiente de teste.</p>{l.map(e => <div className="cx" key={e.id}><h3>{e.assunto}</h3><p className="mut">Para {e.para}, {dataHora(e.em)}</p><p className="longo">{e.corpo}</p></div>)}</main>; }

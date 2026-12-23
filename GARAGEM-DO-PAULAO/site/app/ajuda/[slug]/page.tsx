@@ -1,0 +1,3 @@
+import { notFound } from 'next/navigation'; import { sql } from '@/lib/base'; import type { Pg } from '@/componentes/ui';
+const le = async (p: Pg['params']) => { const { slug } = await p; return /^[a-z-]{2,40}$/.test(slug) ? (await sql`select * from conteudo where slug=${slug} and publicado_em is not null`)[0] : undefined; }; export async function generateMetadata({ params }: Pg) { return { title: (await le(params))?.titulo ?? 'Não encontrado' }; }
+export default async function P({ params }: Pg) { const c = await le(params); if (!c) notFound(); return <main id="c" className="w"><h1>{c.titulo}</h1><div className="longo">{c.corpo}</div></main>; }

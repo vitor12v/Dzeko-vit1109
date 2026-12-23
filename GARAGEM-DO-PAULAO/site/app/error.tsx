@@ -1,0 +1,1 @@
+'use client'; export default function P({ reset }: { reset: () => void }) { return <main className="w"><div className="pilha" style={{ justifyItems: 'start' }}><h1>Algo deu errado do nosso lado</h1><p>Já registramos. Tente de novo em instantes.</p><button className="bt" onClick={reset}>Tentar de novo</button></div></main>; }

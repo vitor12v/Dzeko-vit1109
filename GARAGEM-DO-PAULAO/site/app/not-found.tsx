@@ -1,0 +1,1 @@
+export default function P() { return <main id="c" className="w"><div className="pilha" style={{ justifyItems: 'start' }}><h1>Não encontramos esta página</h1><p>Ela não existe ou não está disponível para você.</p><a className="bt" href="/">Ir para o início</a></div></main>; }

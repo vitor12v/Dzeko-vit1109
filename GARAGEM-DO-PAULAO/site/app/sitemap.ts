@@ -1,0 +1,1 @@
+import { env, sql } from '@/lib/base'; import { categorias } from '@/lib/catalogo'; export const dynamic = 'force-dynamic'; export default async () => [{ url: env.url }, ...(await categorias()).map(c => ({ url: `${env.url}/busca?cat=${c.slug}` })), ...(await sql`select id from anuncio where status='ativo' limit 45000`).map(a => ({ url: `${env.url}/produto/${a.id}` }))];
