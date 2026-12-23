@@ -19,11 +19,11 @@ O mesmo código sobe como dois processos: o site e o worker. Os dois usam o mesm
 |---|---|---|
 | Site e API | Next.js + TypeScript | Como sugerido na ordem. Página de produto sai pronta do servidor, bom para Google |
 | Banco | PostgreSQL 16 | Travas de estoque, status e dinheiro ficam no próprio banco |
-| Acesso ao banco | Drizzle, não Prisma | Reservar a última unidade pede trava de linha, que o Drizzle faz sem SQL à parte |
-| Fila | pg-boss, dentro do Postgres | Evita contratar Redis. E-mail, webhook e etiqueta tentam de novo se falharem |
+| Acesso ao banco | `postgres.js` com SQL parametrizado, no lugar do Drizzle da proposta | As travas e a máquina de estados já são SQL; um modelo só, sem cópia em TypeScript |
+| Fila | Tabela `fila` no Postgres, no lugar do pg-boss | Cerca de 20 linhas, entra na mesma transação do pedido e evita Redis. Tenta de novo se falhar |
 | Busca | Texto em português do Postgres | Sem custo extra. Autocomplete e erro de digitação com `pg_trgm` |
 | Login | Sessão no banco, cookie httpOnly, argon2id | Bloquear alguém derruba a sessão na hora |
-| Imagens | Compatível com S3, reprocessadas no servidor | Troca de fornecedor sem mexer no código |
+| Imagens | Pasta no disco, reprocessadas no servidor | Basta para o teste. Na Fase 3, volume da hospedagem ou S3, trocando só `lib/midia.ts` |
 | Hospedagem | Railway (proposta) | Roda site, worker e banco juntos. A Vercel não mantém o worker ligado o tempo todo |
 
 ## Regras que guiam o código
@@ -31,11 +31,11 @@ O mesmo código sobe como dois processos: o site e o worker. Os dois usam o mesm
 - Toda consulta de dado pessoal filtra pelo dono dentro da própria consulta. Dado de outro responde 404.
 - "Pago" só entra por webhook com assinatura válida **e** consulta ao Mercado Pago confirmando valor e pedido.
 - Webhook grava, responde 200 e o worker processa. Evento repetido é barrado pela chave primária.
-- Adaptadores: `PagamentoAdapter` (Mercado Pago, mock) e `FreteAdapter` (Melhor Envio, Correios direto, Jadlog direto, mock). Os diretos nascem desligados e, desligados, não aparecem na tela.
-- `MARKETPLACE_ABERTO=false`: as rotas de vendedor terceiro respondem 404, não só somem do menu.
+- Adaptadores: `PagamentoAdapter` (Mercado Pago, mock) e `FreteAdapter` (Melhor Envio, Correios direto, Jadlog direto, mock). Hoje só o mock está escrito.
+- `MARKETPLACE_ABERTO=false`: não existe rota nem tela para vendedor terceiro, e o comando de papel recusa um segundo vendedor.
 
 ## Modelo de dados
-39 tabelas em [`modelo.sql`](modelo.sql), testadas num Postgres 16 com [`teste-modelo.sh`](teste-modelo.sh).
+Em uso: [`001_base.sql`](../site/db/001_base.sql) e [`002_indices.sql`](../site/db/002_indices.sql). O [`modelo.sql`](modelo.sql) é o rascunho da Fase 0.
 
 ```mermaid
 erDiagram

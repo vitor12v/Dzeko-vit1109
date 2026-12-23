@@ -1,6 +1,6 @@
 # Mapa de telas
 
-**P** = navegável no protótipo. As demais entram na Fase 1.
+**P** = já estava no protótipo. Todas existem na Fase 1, com duas exceções: classificado de veículo, que o SC mandou não anunciar, e reclamação com anexos, que por ora é só texto.
 
 | Comprador | Vendedor (`/painel`) | Admin (`/admin`) |
 |---|---|---|

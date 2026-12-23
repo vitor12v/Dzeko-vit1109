@@ -1,6 +1,6 @@
 # Entrega 83, Fase 0: prévia para o gate
 
-23/12/2026. **Parado aqui, esperando o SC, que decide sozinho.** Nada foi comprado, contratado ou publicado, e nenhuma chave real foi usada.
+23/12/2026. **Decidido pelo SC em 23/12:** visual novo, nenhum dos dois; não anunciar veículos nem imóveis; bloquear boleto na última unidade; começar a Fase 1. O texto abaixo é o da época. Nada foi comprado, contratado ou publicado, e nenhuma chave real foi usada.
 
 ## Decisões que preciso
 

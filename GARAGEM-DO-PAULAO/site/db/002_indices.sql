@@ -1,0 +1,26 @@
+-- Sem estes índices, o início levava 13 s com 20 mil anúncios.
+create index variacao_anuncio on variacao (anuncio_id);
+create index midia_anuncio on midia (anuncio_id, ordem);
+create index anuncio_novos on anuncio (criado_em desc) where status = 'ativo';
+create index anuncio_categoria on anuncio (categoria_id);
+create index item_variacao on pedido_item (variacao_id);
+create index item_pedido on pedido_item (pedido_id);
+create index pedido_comprador on pedido (comprador_id, criado_em desc);
+create index pedido_reserva on pedido (reserva_ate) where status = 'aguardando_pagamento';
+create index pagamento_pedido on pagamento (pedido_id);
+create index reembolso_pagamento on reembolso (pagamento_id);
+create index envio_pedido on envio (pedido_id);
+create index evento_pedido on pedido_evento (pedido_id);
+create index mensagem_pedido on mensagem (pedido_id);
+create index disputa_pedido on disputa (pedido_id);
+create index documento_pedido on documento_fiscal (pedido_id);
+create index lancamento_pedido on lancamento (pedido_id);
+create index lancamento_seller on lancamento (seller_id);
+create index cupom_uso_pessoa on cupom_uso (cupom_id, usuario_id);
+create index pergunta_anuncio on pergunta (anuncio_id, criada_em desc);
+create index denuncia_anuncio on denuncia (anuncio_id);
+create index visto_recente on visto (usuario_id, em desc);
+create index visto_anuncio on visto (anuncio_id);
+create index endereco_usuario on endereco (usuario_id);
+create index sessao_usuario on sessao (usuario_id);
+create index codigo_usuario on codigo_verificacao (usuario_id, finalidade);

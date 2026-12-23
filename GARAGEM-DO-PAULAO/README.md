@@ -1,18 +1,14 @@
 # A Garagem do Paulão
 
-Loja geral de vendedor único. **Situação: Fase 0 entregue, aguardando as decisões do SC.** Ainda não existe site funcional, só protótipo e projeto.
+Loja geral de vendedor único. **Situação: Fase 1 entregue, funcionando em modo de teste.** Pagamento, frete e e-mail são simulados e nada está publicado.
 
-- [Entrega da Fase 0 e decisões do gate](ENTREGA-83-FASE-0.md)
-- [Arquitetura e modelo de dados](docs/ARQUITETURA.md)
-- [Mapa de telas](docs/MAPA-DE-TELAS.md)
-- [Providências e custos](docs/PROVIDENCIAS-E-CUSTOS.md)
-- [Critério de segurança](docs/SEGURANCA-ACEITE.md)
+- [Entrega da Fase 1: como rodar, testes e o que falta](ENTREGA-83-FASE-1.md)
+- [Relatório de segurança](docs/SEGURANCA-RELATORIO.md)
+- [Telas](docs/telas)
+- [Arquitetura](docs/ARQUITETURA.md), [mapa de telas](docs/MAPA-DE-TELAS.md), [providências e custos](docs/PROVIDENCIAS-E-CUSTOS.md)
+- [Créditos das fotos de exemplo](site/db/fotos/CREDITOS.md)
 
-## Ver o protótipo
-Abra `prototipo/index.html` no navegador. A barra preta troca a identidade visual e a visão de comprador ou vendedor.
+Fase 0, histórico: [entrega](ENTREGA-83-FASE-0.md), `prototipo/` (identidades descartadas pelo SC) e `docs/modelo.sql` (o banco em uso é `site/db/001_base.sql`).
 
-## Rodar as provas
-```
-node prototipo/teste.cjs                                    # precisa do Playwright com Chromium
-DATABASE_URL=postgres://.../banco_vazio docs/teste-modelo.sh  # precisa do Postgres 16
-```
+## Primeira conta de admin e vendedor em produção
+A pessoa cria a conta no site e confirma o e-mail. Depois, no servidor: `npm run papel -- admin e-mail` ou `npm run papel -- vendedor e-mail CEP CNPJ`.

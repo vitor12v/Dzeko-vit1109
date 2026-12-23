@@ -1,6 +1,6 @@
 # Segurança: critério de aceite
 
-Situação de todos hoje: **ABERTO**. O protótipo não tem servidor, então não prova nenhum destes itens. A coluna do teste é o que a Fase 1 executa e registra.
+Situação e provas: [relatório da Fase 1](SEGURANCA-RELATORIO.md). A coluna do teste é o combinado na Fase 0.
 
 Reel 1 citado por número (R1.n) na ordem do texto do SC; reel 2 idem (R2.n).
 
