@@ -60,6 +60,7 @@ export async function criarPedido(u: Usuario, d: { endereco: string; frete: stri
     if (ainda.n !== ls.length || it.length !== ls.length) throw new Falha('Seu carrinho mudou. Confira e tente de novo.');
     for (const i of it) { if (!i.ativo) throw new Falha(`“${i.titulo}” saiu da loja.`); if (i.disponivel < i.q) throw new Falha(`“${i.titulo}” não tem mais ${i.q} em estoque.`); }
     if (new Set(it.map(i => i.seller_id)).size > 1) throw new Falha('Compre de um vendedor por vez.');
+    if (it[0].seller_id === u.seller_id) throw new Falha('Você não pode comprar da própria loja.');
     if (d.metodo === 'boleto' && semBoleto(it)) throw new Falha('Última unidade: escolha Pix ou cartão.');
     const sub = it.reduce((s, i) => s + i.preco * i.q, 0), cup = d.cupom ? await achaCupom(t, d.cupom, u.id, sub, true) : null;
     const p = calcula(it.map(i => ({ preco: i.preco, qtd: i.q })), cup, d.metodo === 'pix' ? cfg.pix_desconto_bp : 0, op.cobrado);

@@ -1,3 +1,3 @@
 import type { NextConfig } from 'next';
-export default { poweredByHeader: false, serverExternalPackages: ['@node-rs/argon2', 'sharp', 'postgres'], experimental: { serverActions: { bodySizeLimit: '30mb' } }, productionBrowserSourceMaps: false,
+export default { poweredByHeader: false, serverExternalPackages: ['@node-rs/argon2', 'sharp', 'postgres'], experimental: { serverActions: { bodySizeLimit: '30mb' }, proxyClientMaxBodySize: '30mb' }, productionBrowserSourceMaps: false,
   async headers() { return [{ source: '/(.*)', headers: [['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()'], ['Cross-Origin-Opener-Policy', 'same-origin']].map(([key, value]) => ({ key, value })) }]; } } satisfies NextConfig;

@@ -33,7 +33,7 @@ export const salvarEndereco = acao('comprador', { destinatario: c.texto(2, 120, 
 });
 export const apagarEndereco = acao('comprador', { id: c.id }, async (d, u) => { await sql`delete from endereco where id=${d.id} and usuario_id=${u.id}`; revalidatePath('/conta'); });
 export const ligar2fa = acao('comprador', { segredo: z.string().max(300), codigo: c.codigo }, async (d, u) => {
-  const s = decifra(d.segredo), [dono, seg] = (s ?? '').split(':'); if (dono !== u.id || !seg) throw new Falha('Recarregue a página e tente de novo.'); const g = cifra(seg);
+  if (u.tem2fa) throw new Falha('Já está ligada. Desligue antes, com sua senha.'); const s = decifra(d.segredo), [dono, seg] = (s ?? '').split(':'); if (dono !== u.id || !seg) throw new Falha('Recarregue a página e tente de novo.'); const g = cifra(seg);
   await k.confereTotp(u.id, g, d.codigo); await sql`update usuario set totp_secreto_cifrado=${g} where id=${u.id}`; await audita(sql, u.id, '2 etapas ligada', 'usuario:' + u.id); revalidatePath('/conta'); return 'Verificação em duas etapas ligada.';
 }, [10, 60]);
 export const desligar2fa = acao('comprador', { senha: z.string().min(1, 'Digite sua senha.').max(200) }, async (d, u) => { await k.conferirSenha(u.email, d.senha, await k.ip()); await sql`update usuario set totp_secreto_cifrado=null where id=${u.id}`; await audita(sql, u.id, '2 etapas desligada', 'usuario:' + u.id); revalidatePath('/conta'); return 'Desligada.'; }, [10, 60]);
