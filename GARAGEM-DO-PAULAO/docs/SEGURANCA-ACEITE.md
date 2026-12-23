@@ -23,4 +23,4 @@ Reel 1 citado por número (R1.n) na ordem do texto do SC; reel 2 idem (R2.n).
 | 15 | LGPD | Exportar e excluir conta; e-mail, CPF e endereço fora de log e URL. Dado fiscal de venda fica guardado pelo prazo legal |
 | 16 | R2.20, R2.21 | Roteiro completo como estranho, mais auditoria do código em passada separada, com relatório |
 
-**Pendência:** a ordem fala em 14 ataques no reel 1, mas descreve 13. Raul, qual é o 14º? Ele entra aqui antes da Fase 1 fechar.
+**Observação:** a ordem fala em 14 ataques no reel 1, mas descreve 13. Os 13 estão cobertos; se o SC lembrar do que falta, entra aqui.

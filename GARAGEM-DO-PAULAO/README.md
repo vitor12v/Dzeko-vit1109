@@ -1,6 +1,6 @@
 # A Garagem do Paulão
 
-Loja geral de vendedor único. **Situação: Fase 0 entregue, parada no gate do Raul e do SC.** Ainda não existe site funcional, só protótipo e projeto.
+Loja geral de vendedor único. **Situação: Fase 0 entregue, aguardando as decisões do SC.** Ainda não existe site funcional, só protótipo e projeto.
 
 - [Entrega da Fase 0 e decisões do gate](ENTREGA-83-FASE-0.md)
 - [Arquitetura e modelo de dados](docs/ARQUITETURA.md)

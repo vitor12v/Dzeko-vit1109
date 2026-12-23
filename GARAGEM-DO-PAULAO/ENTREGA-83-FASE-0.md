@@ -1,6 +1,6 @@
 # Entrega 83, Fase 0: prévia para o gate
 
-23/12/2026. **Parado aqui, esperando Raul e SC.** Nada foi comprado, contratado ou publicado, e nenhuma chave real foi usada.
+23/12/2026. **Parado aqui, esperando o SC, que decide sozinho.** Nada foi comprado, contratado ou publicado, e nenhuma chave real foi usada.
 
 ## Decisões que preciso
 
@@ -10,7 +10,7 @@
 4. **Boleto quando resta só 1 unidade?** Recomendo **não**: o boleto demora a compensar e prenderia a última peça para quem talvez não pague.
 5. **Hospedagem.** Railway, estimada em US$ 20 a 35 por mês. Só contrata na Fase 3.
 6. **Desconto no Pix e parcelas.** O protótipo usa 5% e 10x como exemplo. O SC define os valores.
-7. **Raul:** qual é o 14º ataque do reel 1? A ordem fala em 14 e descreve 13.
+7. **Reel 1:** a ordem fala em 14 ataques e descreve 13. Sigo com os 13; se o SC lembrar do que falta, entra.
 
 ## O que está pronto
 
