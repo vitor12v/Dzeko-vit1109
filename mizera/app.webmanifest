@@ -1,0 +1,3 @@
+{ "name": "Mizera Hero", "short_name": "Mizera Hero", "description": "Jogo de ritmo de banda para tocar com os amigos, no mesmo aparelho ou online.", "lang": "pt-BR", "id": "/", "start_url": "/?app=1", "scope": "/", "display": "standalone", "orientation": "any", "background_color": "#0b0910", "theme_color": "#0b0910", "categories": ["games", "music"],
+  "icons": [ { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "icone-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ],
+  "shortcuts": [ { "name": "Jogar online", "url": "/?online=1" } ] }
