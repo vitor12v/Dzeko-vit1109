@@ -52,7 +52,7 @@ export const melhorEnvio: FreteAdapter = {
     if (!bom(r) || !Array.isArray(r.j)) throw new Error('cotação recusada: HTTP ' + r.s);
     // Correios (e o serviço 27) só aceitam um pacote por etiqueta: opção com mais pacotes fica fora.
     const o = r.j.filter((x: any) => !x.error && x.price != null && ['Correios', 'Jadlog'].includes(x.company?.name) && x.packages?.length > 0 && (x.packages.length === 1 || (x.company.name === 'Jadlog' && x.id !== 27)))
-      .map((x: any): Opcao => ({ id: 'me-' + Number(x.id), adaptador: 'melhorenvio', transportadora: x.company.name, servico: String(x.name).slice(0, 40), custo: centavos(x.custom_price ?? x.price), prazo: Number(x.custom_delivery_time ?? x.delivery_time) || 0, pacotes: x.packages.map((p: any) => ({ altura: +p.dimensions.height, largura: +p.dimensions.width, comprimento: +p.dimensions.length, kg: +p.weight })) })).sort((a: Opcao, b: Opcao) => a.custo - b.custo);
+      .map((x: any): Opcao => ({ id: 'me-' + Number(x.id), adaptador: 'melhorenvio', transportadora: x.company.name, servico: String(x.name).replace(/^\./, '').slice(0, 40), custo: centavos(x.custom_price ?? x.price), prazo: Number(x.custom_delivery_time ?? x.delivery_time) || 0, pacotes: x.packages.map((p: any) => ({ altura: +p.dimensions.height, largura: +p.dimensions.width, comprimento: +p.dimensions.length, kg: +p.weight })) })).sort((a: Opcao, b: Opcao) => a.custo - b.custo);
     if (guarda.size > 500) guarda.clear(); guarda.set(k, { ate: Date.now() + 6e5, o }); return o;
   },
   /** Carrinho, pagamento, geração. Cada passo fica gravado antes do próximo: repetir nunca compra duas etiquetas. */
