@@ -1,0 +1,3 @@
+import { sql } from '@/lib/base'; import { carrega, linhas } from '@/lib/carrinho'; import { atual } from '@/lib/conta'; import type { Resumo } from '@/lib/detalhes';
+/** Só leitura, para o carrinho lateral. Preço sempre do banco. */
+export async function GET() { const l = await carrega(sql, await linhas(await atual())); return Response.json({ itens: l.map(i => ({ titulo: i.titulo, variacao: i.variacao, foto: i.foto?.replace('.webp', '-p.webp') ?? null, total: i.preco * i.q, q: i.q })), total: l.reduce((s, i) => s + i.preco * i.q, 0) } satisfies Resumo, { headers: { 'cache-control': 'private, no-store' } }); }

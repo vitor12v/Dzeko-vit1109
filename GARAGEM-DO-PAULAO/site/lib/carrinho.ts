@@ -12,7 +12,7 @@ export async function poe(u: Usuario | null, v: string, q: number, somar: boolea
   const [x] = await carrega(sql, [{ v, q: 1 }]); if (!x?.ativo) throw new Falha('Este produto não está mais à venda.');
   const todas = await linhas(u), antes = todas.find(l => l.v === v)?.q ?? 0; if (!antes && todas.length >= 30) throw new Falha('O carrinho aceita até 30 produtos diferentes.');
   const n = Math.min(somar ? antes + q : q, 99);
-  if (n > 0 && n > x.disponivel) throw new Falha(x.disponivel > 0 ? `Só temos ${x.disponivel} em estoque.` : 'Este produto acabou.');
+  if (n > 0 && n > x.disponivel) throw new Falha(x.disponivel > 0 ? `Só temos ${x.disponivel} em estoque.` : 'Este produto acabou.', 'qtd');
   if (!u) { const l = (await doCookie()).filter(l => l.v !== v); return gravaCookie(n > 0 ? [...l, { v, q: n }] : l); }
   if (n > 0) await sql`insert into carrinho_item values(${u.id},${v},${n}) on conflict(usuario_id,variacao_id) do update set quantidade=excluded.quantidade`;
   else await sql`delete from carrinho_item where usuario_id=${u.id} and variacao_id=${v}`;

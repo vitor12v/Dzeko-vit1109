@@ -1,5 +1,5 @@
 import 'server-only';
-import { Falha, sql } from './base';
+import { audita, Falha, sha, sql } from './base';
 const MUITAS = 'Muitas tentativas. Espere alguns minutos e tente de novo.';
 /** Janela fixa, atômica no banco: vale para todos os processos do site. */
 export async function limitar(chave: string, max: number, segundos: number) {
@@ -16,6 +16,7 @@ export async function tentativa(chave: string, livres: number) {
     if (r.preso) return false;
     const n = (r.velha ? 0 : r.contagem) + 1, min = n >= livres ? Math.min(60, 2 ** (n - livres)) : 0;
     await t`update limite_tentativa set contagem=${n}, janela_ate=now()+interval '1 day', bloqueado_ate=${min ? new Date(Date.now() + min * 60000) : null} where chave=${chave}`;
+    if (min) await audita(t, null, 'bloqueio por tentativas', 'chave:' + sha(chave).slice(0, 16), { erros: n, minutos: min });
     return true;
   });
   if (!ok) throw new Falha(MUITAS);

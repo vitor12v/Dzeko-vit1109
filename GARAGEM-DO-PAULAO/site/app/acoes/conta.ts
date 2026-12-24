@@ -16,7 +16,7 @@ export const confirmarCodigo = acao('publico', { para: z.enum(['cadastro', '2fa'
   const mail = await k.pendente(d.para); if (!mail) throw new Falha('O tempo acabou. Entre de novo.'); let id: string;
   if (d.para === 'cadastro') { id = await k.confereCodigo(mail, 'cadastro', d.codigo); await sql`update usuario set email_verificado_em=coalesce(email_verificado_em,now()) where id=${id}`; }
   else { const [u] = await sql`select id,totp_secreto_cifrado s from usuario where lower(email)=${mail} and bloqueado_em is null`; if (!u?.s) throw new Falha('Entre de novo.'); await k.confereTotp(u.id, u.s, d.codigo); id = u.id; }
-  await k.abreSessao(id); await junta(id); redirect('/');
+  await k.abreSessao(id); await junta(id); redirect(d.para === 'cadastro' ? '/?conta=criada' : '/');
 }, [20, 60]);
 export const pedirSenha = acao('publico', { email: c.email }, async d => {
   await limitar('codigo:' + d.email, 4, 900); const [u] = await sql`select id from usuario where lower(email)=${d.email} and bloqueado_em is null and excluido_em is null`;

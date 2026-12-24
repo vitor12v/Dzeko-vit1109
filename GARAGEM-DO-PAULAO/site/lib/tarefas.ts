@@ -1,5 +1,5 @@
 import 'server-only';
-import { sql, TESTE } from './base';
+import { conta, enfileira, sql, TESTE } from './base';
 import { cobrar, etiquetaVolta, eventoFrete, fazReembolso, perguntaAberto, sincronizaEnvio, sincronizaPagamento, venceDisputas, venceReservas } from './pedido';
 import { pagamento } from './provedores';
 const FAZ: Record<string, (d: any) => Promise<unknown>> = {
@@ -18,7 +18,14 @@ export async function umaTarefa() {
   catch (e) { const m = e instanceof Error ? e.message.slice(0, 200) : 'erro'; console.error('tarefa', f.id, f.tipo, m); await sql`update fila set erro=${m},travado_ate=null,executar_em=now()+${Math.min(3600, 2 ** f.tentativas)}*interval '1 second' where id=${f.id}`; }
   return true;
 }
+/** Um e-mail por hora, no máximo, aos administradores: erros novos do site ou tarefas paradas. */
+export async function vigia() {
+  await sql`insert into pulso(id) values(1) on conflict(id) do update set em=now()`; await sql`delete from erro_site where em<now()-interval '90 days'`;
+  const [v] = await sql`select (select count(*)::int from erro_site where not avisado) erros,(select count(*)::int from fila where feito_em is null and tentativas>=10 and executar_em>now()-interval '7 days') presas`; if (!v.erros && !v.presas) return;
+  const hora = new Date().toISOString().slice(0, 13), corpo = `Nas últimas verificações: ${conta(v.erros, 'erro novo no site', 'erros novos no site')} e ${conta(v.presas, 'tarefa parada', 'tarefas paradas')} depois de 10 tentativas.\nVeja em Administração, Resumo, e procure o código nos registros do servidor.`;
+  await sql.begin(async t => { let novo = 0; for (const a of await t`select u.id,u.email from usuario u join usuario_papel p on p.usuario_id=u.id where p.papel='admin' and u.bloqueado_em is null and u.excluido_em is null`) novo += (await enfileira(t, 'email', { para: a.email, assunto: 'Alerta da loja', corpo }, `alerta:${a.id}:${hora}`)).count; if (novo) await t`update erro_site set avisado=true where not avisado`; });
+}
 export async function prazos() {
-  for (const f of [venceReservas, venceDisputas, perguntaAberto]) try { await f(); } catch (e) { console.error('prazo', e instanceof Error ? e.message : ''); }
+  for (const f of [vigia, venceReservas, venceDisputas, perguntaAberto]) try { await f(); } catch (e) { console.error('prazo', e instanceof Error ? e.message : ''); }
   await sql`delete from sessao where expira_em<now()`; await sql`delete from limite_tentativa where janela_ate<now() and (bloqueado_ate is null or bloqueado_ate<now())`; await sql`delete from fila where feito_em<now()-interval '30 days'`;
 }

@@ -1,8 +1,8 @@
 'use server';
 import { cookies } from 'next/headers'; import { redirect } from 'next/navigation'; import { revalidatePath } from 'next/cache';
 import { acao, c, z } from '@/lib/acao'; import { Falha, HTTPS, sql } from '@/lib/base'; import { poe, tira } from '@/lib/carrinho'; import * as p from '@/lib/pedido'; import { ip } from '@/lib/conta'; import { limitar } from '@/lib/limite';
-const qtd = z.coerce.number('Quantidade inválida.').int('Quantidade inválida.').min(0).max(99, 'Até 99 unidades.');
-export const comprar = acao('publico', { variacao: c.id, qtd: qtd.pipe(z.number().min(1)), ir: z.enum(['sacola', 'ja']).default('sacola') }, async (d, u) => { await poe(u, d.variacao, d.qtd, d.ir === 'sacola'); revalidatePath('/', 'layout'); redirect(d.ir === 'ja' ? '/comprar' : '/carrinho'); });
+const qtd = z.string('Quantidade inválida.').regex(/^\d{1,3}$/, 'Quantidade inválida.').transform(Number).pipe(z.number().min(0).max(99, 'Até 99 unidades.'));
+export const comprar = acao('publico', { variacao: c.id, qtd: qtd.pipe(z.number().min(1)), ir: z.enum(['sacola', 'ja']).default('sacola') }, async (d, u) => { await poe(u, d.variacao, d.qtd, d.ir === 'sacola'); revalidatePath('/', 'layout'); if (d.ir === 'ja') redirect('/comprar'); return 'Adicionado ao carrinho'; });
 export const mudaQtd = acao('publico', { variacao: c.id, qtd }, async (d, u) => { await poe(u, d.variacao, d.qtd, false); revalidatePath('/', 'layout'); });
 export const tirar = acao('publico', { variacao: c.id }, async (d, u) => { await tira(u, d.variacao); revalidatePath('/', 'layout'); });
 export const guardaCep = acao('publico', { cep: c.cep }, async d => { (await cookies()).set('cep', d.cep, { httpOnly: true, sameSite: 'lax', secure: HTTPS, path: '/', maxAge: 30 * 86400 }); revalidatePath('/', 'layout'); });

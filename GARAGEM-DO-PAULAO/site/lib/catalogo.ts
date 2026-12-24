@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { audita, Falha, sql } from './base';
+import { audita, Falha, sql } from './base'; import type { Contato } from './contato';
 export type Cartao = { id: string; titulo: string; preco: number; de: number | null; foto: string | null; frete_gratis: boolean; condicao: string; nota: number | null; notas: number; disponivel: number };
 const CART = sql`select a.id,a.titulo,a.frete_gratis,a.condicao,p.preco,p.de,p.disponivel,(select chave from midia m where m.anuncio_id=a.id and m.tipo='foto' order by ordem limit 1) foto,n.nota,coalesce(n.notas,0) notas`;
 const DE = sql`from anuncio a join seller s on s.id=a.seller_id and s.suspenso_em is null
@@ -23,6 +23,8 @@ export const maisVendidos = () => sql<Cartao[]>`${CART} ${DE} join lateral (sele
 export const novidades = () => sql<Cartao[]>`${CART} ${DE} where a.status='ativo' and p.disponivel>0 order by a.criado_em desc,a.id limit 10`;
 export const relacionados = (id: string, cat: string | null) => sql<Cartao[]>`${CART} ${DE} where a.status='ativo' and a.id<>${id} order by (a.categoria_id is not distinct from ${cat}) desc,(p.disponivel>0) desc,a.id limit 5`;
 export const categorias = cache(() => sql<{ id: string; pai_id: string | null; nome: string; slug: string }[]>`select id,pai_id,nome,slug from categoria order by nome`);
+/** O que a loja deixou público: contato e dados da empresa. */
+export const contato = cache(async (): Promise<Contato> => { const [s] = await sql`select configuracao c from seller order by nome limit 1`, c = s?.c ?? {}; return { whatsapp: c.whatsapp, email: c.email, razao: c.razao, cnpj: c.cnpj, endereco_publico: c.endereco_publico, horario: c.horario }; });
 export const sugestoes = (q: string) => sql<{ id: string; titulo: string }[]>`select a.id,a.titulo from anuncio a where a.status='ativo' and (position(sem_acento(${q}) in sem_acento(a.titulo))>0 or word_similarity(sem_acento(${q}),sem_acento(a.titulo))>0.45) order by position(sem_acento(${q}) in sem_acento(a.titulo))=0,a.titulo limit 7`;
 export type Var = { id: string; nome: string; preco: number; de: number | null; disponivel: number };
 export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;

@@ -65,7 +65,7 @@ export async function cadastrar(nome: string, mail: string, senha: string) {
   await limitar('codigo:' + mail, 4, 900);
   const h = await hashSenha(senha);
   const [u] = await sql`insert into usuario(nome,email,senha_hash) values(${nome},${mail},${h}) on conflict do nothing returning id`;
-  if (u) { await sql`insert into consentimento(usuario_id,documento,versao) values(${u.id},'termos e privacidade','1')`; await mandaCodigo(u.id, mail, 'cadastro'); }
+  if (u) { await sql`insert into consentimento(usuario_id,documento,versao) select ${u.id},'termos e privacidade',coalesce(string_agg(slug||' v'||versao,', ' order by slug),'1') from conteudo where slug in ('termos','privacidade')`; await mandaCodigo(u.id, mail, 'cadastro'); }
   else await email(sql, mail, 'Você já tem conta', 'Alguém tentou criar uma conta com este e-mail, mas ela já existe. Se foi você, é só entrar ou pedir uma nova senha.');
 }
 export async function conferirSenha(mail: string, senha: string, de: string) {

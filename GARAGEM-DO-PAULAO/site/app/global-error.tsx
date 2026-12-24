@@ -1,0 +1,2 @@
+'use client'; import './estilo.css';
+export default function P({ reset }: { reset: () => void }) { return <html lang="pt-BR"><head><title>Algo deu errado | A Garagem do Paulão</title></head><body><main className="w"><div className="vazio"><h1>Algo deu errado do nosso lado</h1><p>Já registramos. Seu carrinho e seus pedidos continuam guardados. Tente de novo em instantes.</p><div className="linha"><button className="bt" onClick={reset}>Tentar de novo</button><a className="bt s" href="/">Ir para o início</a></div></div></main></body></html>; }

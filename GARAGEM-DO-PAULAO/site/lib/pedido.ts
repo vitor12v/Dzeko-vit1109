@@ -79,6 +79,7 @@ export async function criarPedido(u: Usuario, d: { endereco: string; frete: stri
     }
     if (cup) { await t`update cupom set usos=usos+1 where id=${cup.id}`; await t`insert into cupom_uso values(${cup.id},${ped.id},${u.id})`; }
     await t`insert into pedido_evento(pedido_id,para) values(${ped.id},'aguardando_pagamento')`;
+    await t`insert into consentimento(usuario_id,documento,versao) select ${u.id},${'termos e privacidade no pedido ' + ped.numero},coalesce(string_agg(slug||' v'||versao,', ' order by slug),'1') from conteudo where slug in ('termos','privacidade')`;
     await t`insert into pagamento(pedido_id,provedor,metodo,parcelas,valor) values(${ped.id},${pagamento().nome},${d.metodo},${d.parcelas},${p.total})`;
     await t`delete from carrinho_item where usuario_id=${u.id}`;
     return { numero: ped.numero as number, id: ped.id as string };

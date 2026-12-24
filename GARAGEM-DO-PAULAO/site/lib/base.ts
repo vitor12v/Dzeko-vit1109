@@ -23,7 +23,7 @@ export const tx = <R>(origem: string, f: (t: T) => Promise<R>): Promise<R> =>
   sql.begin(async t => { await t`select set_config('app.origem', ${origem}, true)`; return f(t); }) as Promise<R>;
 
 /** Erro que pode ser mostrado ao usuário. Qualquer outro vira mensagem genérica. */
-export class Falha extends Error {}
+export class Falha extends Error { constructor(m: string, public campo?: string) { super(m); } }
 /** "1 venda", "2 vendas" */
 export const conta = (n: number, um: string, varios = um + 's') => `${n} ${n === 1 ? um : varios}`;
 export const reais = (c: number) => ((c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

@@ -2,11 +2,11 @@ import 'server-only';
 import { unstable_rethrow } from 'next/navigation';
 import { z } from 'zod';
 import { aleatorio, Falha, sha } from './base';
-import { atual, ip, pode, type Papel, type Usuario } from './conta';
+import { registraErro } from './erro'; import { atual, ip, pode, type Papel, type Usuario } from './conta';
 import { limitar } from './limite';
 z.config(z.locales.pt());
 const limpo = (v: FormDataEntryValue | null) => typeof v === 'string' ? v.replaceAll('\0', '') : v;   // o Postgres não aceita caractere nulo
-export type Estado = { erro?: string; ok?: string };
+export type Estado = { erro?: string; ok?: string; campo?: string };
 type Quem<P> = P extends 'publico' ? Usuario | null : Usuario;
 /** Porta única das ações: papel, limite e só os campos declarados. Campo a mais (role=admin) é recusado. */
 export function acao<P extends Papel | 'publico', S extends z.ZodRawShape>(papel: P, campos: S, fn: (d: z.infer<z.ZodObject<S>>, u: Quem<P>) => Promise<string | void>, [max, seg]: [number, number] = [60, 60]) {
@@ -20,11 +20,11 @@ export function acao<P extends Papel | 'publico', S extends z.ZodRawShape>(papel
       const o: Record<string, unknown> = {};
       for (const k of new Set(fd.keys())) if (!k.startsWith('$ACTION')) o[k] = k.endsWith('[]') ? fd.getAll(k).map(limpo) : limpo(fd.get(k));
       const r = esquema.safeParse(o);
-      if (!r.success) { const i = r.error.issues[0]; return { erro: i.code === 'unrecognized_keys' ? 'Dados inválidos.' : i.message }; }
+      if (!r.success) { const i = r.error.issues[0]; return i.code === 'unrecognized_keys' ? { erro: 'Dados inválidos.' } : { erro: i.message, campo: String(i.path[0] ?? '') }; }
       return { ok: (await fn(r.data as z.infer<z.ZodObject<S>>, u as Quem<P>)) ?? '' };
     } catch (e) {
-      unstable_rethrow(e); if (e instanceof Falha) return { erro: e.message };
-      const id = aleatorio(4); console.error('erro', id, e instanceof Error ? e.stack : 'desconhecido');
+      unstable_rethrow(e); if (e instanceof Falha) return { erro: e.message, ...(e.campo ? { campo: e.campo } : {}) };
+      const id = aleatorio(4); console.error('erro', id, e instanceof Error ? e.stack : 'desconhecido'); await registraErro(id, 'ação ' + nome, e instanceof Error ? e.name : undefined);
       return { erro: `Algo deu errado do nosso lado. Tente de novo. (${id})` };
     }
   };
