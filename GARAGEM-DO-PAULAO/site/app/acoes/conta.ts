@@ -1,7 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation'; import { revalidatePath } from 'next/cache';
 import { acao, c, z } from '@/lib/acao'; import { audita, cifra, decifra, Falha, sql } from '@/lib/base'; import { junta } from '@/lib/carrinho';
-import * as k from '@/lib/conta'; import { limitar } from '@/lib/limite';
+import { documentoValido } from '@/lib/documento'; import * as k from '@/lib/conta'; import { limitar } from '@/lib/limite';
 const volta = z.string().default('/').transform(v => /^\/(?![/\\])[\w\-/?=&%.]*$/.test(v) ? v : '/');   // só caminho interno
 export const cadastrar = acao('publico', { nome: c.texto(2, 120, 'Nome'), email: c.email, senha: c.senha, aceite: z.literal('on', 'Para criar a conta, aceite os termos e a privacidade.') }, async d => {
   await limitar('cadastro:' + await k.ip(), 10, 3600); await k.cadastrar(d.nome, d.email, d.senha); await k.guardaPendente(d.email, 'cadastro'); redirect('/codigo?para=cadastro');
@@ -27,9 +27,9 @@ export const novaSenha = acao('publico', { codigo: c.codigo, senha: c.senha }, a
 }, [20, 60]);
 export const sair = acao('publico', {}, async () => { await k.sair(); redirect('/'); });
 export const salvarNome = acao('comprador', { nome: c.texto(2, 120, 'Nome') }, async (d, u) => { await sql`update usuario set nome=${d.nome} where id=${u.id}`; revalidatePath('/conta'); return 'Nome salvo.'; });
-export const salvarEndereco = acao('comprador', { destinatario: c.texto(2, 120, 'Quem recebe'), cep: c.cep, rua: c.texto(2, 160, 'Rua'), numero: c.texto(1, 20, 'Número'), complemento: c.opcional(80, 'Complemento'), bairro: c.texto(2, 80, 'Bairro'), cidade: c.texto(2, 80, 'Cidade'), uf: z.string().toUpperCase().regex(/^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$/, 'Escolha o estado.'), depois: z.enum(['conta', 'comprar']) }, async (d, u) => {
-  const { depois, ...e } = d; const [n] = await sql`select count(*)::int n from endereco where usuario_id=${u.id}`; if (n.n >= 20) throw new Falha('Limite de 20 endereços.');
-  const [r] = await sql`insert into endereco ${sql({ ...e, usuario_id: u.id })} returning id`; if (depois === 'comprar') redirect('/comprar?passo=2&e=' + r.id); revalidatePath('/conta'); return 'Endereço salvo.';
+export const salvarEndereco = acao('comprador', { destinatario: c.texto(2, 120, 'Quem recebe'), cep: c.cep, rua: c.texto(2, 160, 'Rua'), numero: c.texto(1, 20, 'Número'), complemento: c.opcional(80, 'Complemento'), documento: z.string('Digite o CPF.').transform(v => v.replace(/\D/g, '')).refine(documentoValido, 'CPF ou CNPJ inválido.'), telefone: z.string('Digite o celular.').transform(v => v.replace(/\D/g, '')).pipe(z.string().regex(/^[1-9]\d{9,10}$/, 'Digite o celular com DDD.')), bairro: c.texto(2, 80, 'Bairro'), cidade: c.texto(2, 80, 'Cidade'), uf: z.string().toUpperCase().regex(/^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$/, 'Escolha o estado.'), depois: z.enum(['conta', 'comprar']) }, async (d, u) => {
+  const { depois, documento, ...e } = d; const [n] = await sql`select count(*)::int n from endereco where usuario_id=${u.id}`; if (n.n >= 20) throw new Falha('Limite de 20 endereços.');
+  const [r] = await sql`insert into endereco ${sql({ ...e, documento_cifrado: cifra(documento), usuario_id: u.id })} returning id`; if (depois === 'comprar') redirect('/comprar?passo=2&e=' + r.id); revalidatePath('/conta'); return 'Endereço salvo.';
 });
 export const apagarEndereco = acao('comprador', { id: c.id }, async (d, u) => { await sql`delete from endereco where id=${d.id} and usuario_id=${u.id}`; revalidatePath('/conta'); });
 export const ligar2fa = acao('comprador', { segredo: z.string().max(300), codigo: c.codigo }, async (d, u) => {

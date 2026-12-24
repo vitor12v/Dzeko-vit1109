@@ -39,6 +39,16 @@ Pela auditoria do código, em passada separada:
 - Os totais do financeiro paravam nos 500 últimos pedidos.
 - Vídeo acima de 10 MB era cortado.
 
+## Acréscimos da Fase 2 (24/12/2026)
+
+- O número do cartão é digitado no formulário do Mercado Pago. O site recebe só um token de uso único; valor e parcelas saem do pedido, não do navegador.
+- Só a página do cartão pode carregar conteúdo do Mercado Pago. As outras seguem fechadas.
+- Cobrança, reembolso e etiqueta não se repetem com clique duplo, queda de conexão ou nova tentativa.
+- Aviso do Mercado Pago e do Melhor Envio só entra com a assinatura de cada um.
+- CPF fica cifrado no banco. O vendedor vê no pedido, porque precisa dele para a nota.
+- CPF e endereço continuam nos pedidos antigos depois que a conta é excluída, por causa da nota fiscal. Confirmar o prazo com o contador.
+- Tirei quatro proteções de propósito, uma de cada vez. Os testes acusaram as quatro.
+
 ## Riscos que continuam
 
 - A auditoria foi feita por mim, que escrevi o código. Antes de vender de verdade, vale um olhar de fora.

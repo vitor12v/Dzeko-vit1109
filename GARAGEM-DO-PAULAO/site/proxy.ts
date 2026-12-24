@@ -7,7 +7,9 @@ export async function proxy(req: NextRequest) {
     if (n > max) return new NextResponse(null, { status: 413 });
   }
   const nonce = btoa(crypto.randomUUID()), dev = process.env.NODE_ENV === 'development';
-  const csp = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
+  // Só a página do cartão fala com o Mercado Pago, e só quando ele está ligado.
+  const mp = process.env.PAGAMENTO === 'mercadopago' && /^\/pedidos\/\d+\/cartao$/.test(req.nextUrl.pathname) ? ' https://*.mercadopago.com https://*.mercadolibre.com https://http2.mlstatic.com' : '';
+  const csp = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'${mp}; img-src 'self' data:${mp}; media-src 'self'; font-src 'self'${mp}; connect-src 'self'${mp};${mp && ` frame-src${mp};`} object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
   const h = new Headers(req.headers); h.set('x-nonce', nonce); h.set('content-security-policy', csp); const r = NextResponse.next({ request: { headers: h } }); r.headers.set('Content-Security-Policy', csp); if (process.env.APP_URL?.startsWith('https')) r.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'); return r;
 }
 export const config = { matcher: ['/((?!_next/static|midia/|icone).*)'] };

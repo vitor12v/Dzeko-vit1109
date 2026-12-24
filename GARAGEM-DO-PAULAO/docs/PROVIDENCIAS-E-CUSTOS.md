@@ -6,7 +6,7 @@ Nada disso trava a Fase 1, que roda com simuladores. Situação de todos: **BLOQ
 |---|---|---|
 | CNPJ | Falar com contador: regime, inscrição estadual e emissão de NF-e | Fase 3 (ver decisão 2 do gate) |
 | Mercado Pago | Entrar em mercadopago.com.br/developers com a conta do Paulão, criar uma aplicação de pagamento online e gerar as credenciais **de teste** | Fase 2 |
-| Melhor Envio | Criar conta no ambiente de testes (sandbox) e cadastrar um aplicativo | Fase 2 |
+| Melhor Envio | Criar conta em sandbox.melhorenvio.com.br e gerar um token de acesso no painel | Fase 2 |
 | Domínio | Escolher o nome e registrar no registro.br, no CPF ou CNPJ do dono | Fase 3 |
 | Hospedagem | Aprovar a proposta e criar a conta em nome do dono | Fase 3 |
 | E-mail de envio | Escolher o serviço. Precisa do domínio pronto | Fase 3 |

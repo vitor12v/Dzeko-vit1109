@@ -31,7 +31,7 @@ O mesmo código sobe como dois processos: o site e o worker. Os dois usam o mesm
 - Toda consulta de dado pessoal filtra pelo dono dentro da própria consulta. Dado de outro responde 404.
 - "Pago" só entra por webhook com assinatura válida **e** consulta ao Mercado Pago confirmando valor e pedido.
 - Webhook grava, responde 200 e o worker processa. Evento repetido é barrado pela chave primária.
-- Adaptadores: `PagamentoAdapter` (Mercado Pago, mock) e `FreteAdapter` (Melhor Envio, Correios direto, Jadlog direto, mock). Hoje só o mock está escrito.
+- Adaptadores: `PagamentoAdapter` (Mercado Pago, mock) e `FreteAdapter` (Melhor Envio, mock). Correios e Jadlog diretos não foram escritos. `PAGAMENTO` e `FRETE` escolhem qual está ligado; cobrança e etiqueta antigas continuam no provedor que as criou. Aviso e consulta periódica levam ao mesmo lugar: a situação é sempre perguntada ao provedor.
 - `MARKETPLACE_ABERTO=false`: não existe rota nem tela para vendedor terceiro, e o comando de papel recusa um segundo vendedor.
 
 ## Modelo de dados

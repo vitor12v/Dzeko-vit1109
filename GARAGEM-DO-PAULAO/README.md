@@ -1,7 +1,8 @@
 # A Garagem do Paulão
 
-Loja geral de vendedor único. **Situação: Fase 1 entregue, funcionando em modo de teste.** Pagamento, frete e e-mail são simulados e nada está publicado.
+Loja geral de vendedor único. **Situação: Fase 1 entregue. Fase 2 escrita, esperando as chaves de teste para ser provada.** Pagamento, frete e e-mail são simulados e nada está publicado.
 
+- [Fase 2: Mercado Pago e Melhor Envio, o que falta e como ligar](ENTREGA-83-FASE-2.md)
 - [Entrega da Fase 1: como rodar, testes e o que falta](ENTREGA-83-FASE-1.md)
 - [Relatório de segurança](docs/SEGURANCA-RELATORIO.md)
 - [Telas](docs/telas)

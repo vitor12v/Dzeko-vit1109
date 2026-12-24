@@ -1,11 +1,13 @@
 import 'server-only';
-import { audita, config, email, enfileira, env, Falha, igual, reais, sql, tx, type T } from './base';
+import { audita, config, decifra, email, enfileira, env, Falha, igual, reais, sql, tx, type T } from './base';
 import { carrega, linhas, type Item } from './carrinho';
 import type { Usuario } from './conta';
 import { calcula, type Cupom } from './preco';
 import { randomInt } from 'node:crypto';
+import { documentoValido } from './documento';
 import { apaga, gravaImagem } from './midia';
-import { frete, pagamento, type Metodo, type Opcao } from './provedores';
+import { recusaCartao } from './mercadopago';
+import { frete, pagamento, type Metodo, type Opcao, type Parte, type Remessa } from './provedores';
 
 export const STATUS: Record<string, string> = { aguardando_pagamento: 'Aguardando pagamento', pago: 'Pago', preparando: 'Preparando', postado: 'Postado', em_transito: 'Em trânsito', entregue: 'Entregue', cancelado: 'Cancelado', devolucao: 'Em devolução', devolvido: 'Devolvido' };
 export const METODO: Record<string, string> = { pix: 'Pix', cartao: 'Cartão', boleto: 'Boleto' };
@@ -26,11 +28,11 @@ const avisa = async (t: T, p: Ped, quem: 'comprador' | 'vendedor', assunto: stri
 };
 
 // ── Cotação e criação ──
-export const volumes = (i: Item[]) => i.map(x => ({ peso_g: x.peso_g, altura: x.altura, largura: x.largura, comprimento: x.comprimento, qtd: x.q }));
+export const volumes = (i: Item[]) => i.map(x => ({ peso_g: x.peso_g, altura: x.altura, largura: x.largura, comprimento: x.comprimento, qtd: x.q, id: x.v, valor: x.preco }));
 export type Entrega = Opcao & { cobrado: number };
 export async function cotar(itens: Item[], cep: string): Promise<Entrega[]> {
   if (!itens.length) return [];
-  const cfg = await config(), sub = itens.reduce((s, i) => s + i.preco * i.q, 0), o = await frete().cotar({ de: itens[0].cep_origem, para: cep, volumes: volumes(itens) });
+  const cfg = await config(), sub = itens.reduce((s, i) => s + i.preco * i.q, 0), o = await frete().cotar({ de: itens[0].cep_origem, para: cep, volumes: volumes(itens) }).catch(e => { console.error('cotação', e instanceof Error ? e.message : ''); return [] as Opcao[]; });   // sem cotação a página continua de pé
   const gratis = itens.every(i => i.frete_gratis) || (cfg.frete_gratis_minimo > 0 && sub >= cfg.frete_gratis_minimo);
   const [s] = await sql`select configuracao c from seller where id=${itens[0].seller_id}`;
   return [...o.map((x, k) => ({ ...x, cobrado: gratis && k === 0 ? 0 : x.custo })), ...(s?.c.retirada ? [{ id: 'retirada', adaptador: 'retirada', transportadora: 'Retirar', servico: 'no local', custo: 0, prazo: 1, cobrado: 0 }] : [])];
@@ -46,11 +48,14 @@ export async function achaCupom(t: T | typeof sql, codigo: string, uid: string, 
   if (sub < c.pedido_minimo) throw new Falha(`Este cupom vale para compras a partir de ${reais(c.pedido_minimo)}.`);
   return c as unknown as Cupom & { id: string };
 }
+/** O boleto pago no último dia ainda leva dias para compensar; a reserva precisa durar mais que o vencimento. */
+export const FOLGA_BOLETO = 5;
 export async function criarPedido(u: Usuario, d: { endereco: string; frete: string; metodo: Metodo; parcelas: number; cupom: string; chave: string; total_visto: number }): Promise<number> {
   if (!u.verificado) throw new Falha('Confirme seu e-mail antes de comprar.');
   const [ja] = await sql`select numero from pedido where comprador_id=${u.id} and chave_idempotencia=${d.chave}`; if (ja) return ja.numero;
   const ls = await linhas(u), foto = await carrega(sql, ls); if (!foto.length) throw new Falha('Seu carrinho está vazio.');
-  const [e] = await sql`select destinatario,cep,rua,numero,complemento,bairro,cidade,uf from endereco where id=${d.endereco} and usuario_id=${u.id}`; if (!e) throw new Falha('Escolha um endereço.');
+  const [e] = await sql`select destinatario,cep,rua,numero,complemento,bairro,cidade,uf,documento_cifrado,telefone from endereco where id=${d.endereco} and usuario_id=${u.id}`; if (!e) throw new Falha('Escolha um endereço.');
+  if ((!e.documento_cifrado || !e.telefone) && [pagamento().nome, frete().nome].some(n => n !== 'mock')) throw new Falha('Este endereço está sem CPF ou celular. Volte ao primeiro passo e cadastre de novo.');
   const op = (await cotar(foto, e.cep)).find(o => o.id === d.frete); if (!op) throw new Falha('Escolha a entrega de novo.');
   const cfg = await config(); if (d.parcelas > (d.metodo === 'cartao' ? cfg.parcelas_max : 1)) throw new Falha('Número de parcelas inválido.');
   const r = await tx('comprador', async t => {
@@ -65,7 +70,7 @@ export async function criarPedido(u: Usuario, d: { endereco: string; frete: stri
     const sub = it.reduce((s, i) => s + i.preco * i.q, 0), cup = d.cupom ? await achaCupom(t, d.cupom, u.id, sub, true) : null;
     const p = calcula(it.map(i => ({ preco: i.preco, qtd: i.q })), cup, d.metodo === 'pix' ? cfg.pix_desconto_bp : 0, op.cobrado);
     if (p.total !== d.total_visto) throw new Falha(`O valor mudou para ${reais(p.total)}. Confira o resumo e confirme de novo.`);
-    const ate = new Date(Date.now() + (d.metodo === 'boleto' ? cfg.boleto_dias * 1440 : cfg.reserva_minutos) * 60000);
+    const ate = new Date(Date.now() + (d.metodo === 'boleto' ? (cfg.boleto_dias + FOLGA_BOLETO) * 1440 : Math.max(30, cfg.reserva_minutos)) * 60000);
     const [ped] = await t`insert into pedido(comprador_id,seller_id,chave_idempotencia,subtotal,desconto,desconto_pix,frete,total,endereco,entrega,reserva_ate)
       values(${u.id},${it[0].seller_id},${d.chave},${p.subtotal},${p.desconto},${p.pix},${p.frete},${p.total},${t.json(e as never)},${t.json(op as never)},${ate}) returning id,numero`;
     for (const i of it) {
@@ -83,16 +88,38 @@ export async function criarPedido(u: Usuario, d: { endereco: string; frete: stri
 }
 /** Cria a cobrança no provedor. Pode repetir: a referência é o id do pedido. */
 export async function cobrar(id: string) {
-  const [g] = await sql`select g.id,g.valor,g.metodo from pagamento g join pedido p on p.id=g.pedido_id where p.id=${id} and p.status='aguardando_pagamento' and g.provedor_id is null`; if (!g) return;
-  const c = await pagamento().criar({ referencia: id, valor: g.valor, metodo: g.metodo as Metodo }); await sql`update pagamento set provedor_id=${c.id} where id=${g.id} and provedor_id is null`;
+  const g = await cobranca(id); if (!g || (g.metodo === 'cartao' && pagamento(g.provedor).cartaoNaTela)) return;
+  const c = await pagamento(g.provedor).criar(g.dados); await sql`update pagamento set provedor_id=${c.id},dados=${sql.json(c.mostrar)} where id=${g.id} and provedor_id is null`;
+}
+async function cobranca(id: string) {
+  const [g] = await sql`select g.id,g.valor,g.metodo,g.parcelas,g.provedor,p.numero,p.endereco,extract(epoch from p.reserva_ate-p.criado_em)/60 minutos,u.email from pagamento g join pedido p on p.id=g.pedido_id join usuario u on u.id=p.comprador_id where p.id=${id} and p.status='aguardando_pagamento' and g.provedor_id is null`; if (!g) return null;
+  const e = g.endereco, minutos = Math.round(+g.minutos) - (g.metodo === 'boleto' ? FOLGA_BOLETO * 1440 : 0);
+  return { id: g.id as string, metodo: g.metodo as Metodo, provedor: g.provedor as string, parcelas: g.parcelas as number, dados: { referencia: id, valor: g.valor as number, metodo: g.metodo as Metodo, minutos, pagador: { nome: e.destinatario as string, email: g.email as string, documento: decifra(e.documento_cifrado ?? '') ?? '', endereco: e } } };
+}
+/** Cartão: uma tentativa por vez. Recusado, o pedido continua aberto e a pessoa tenta outro cartão. */
+export async function pagarCartao(uid: string, numero: number, cartao: { token: string; bandeira: string; tipo: string }) {
+  const [p] = await sql`select id from pedido where numero=${numero} and comprador_id=${uid}`; if (!p) throw NAO(); const g = await cobranca(p.id); if (!g || g.metodo !== 'cartao' || !pagamento(g.provedor).cartaoNaTela) throw new Falha('Este pedido não está esperando cartão.');
+  if (!(await sql`update pagamento set cobrando_ate=now()+interval '2 minutes' where id=${g.id} and provedor_id is null and (cobrando_ate is null or cobrando_ate<now()) returning 1`).length) throw new Falha('Já estamos falando com o banco. Espere um instante e atualize a página.');
+  // Sem resposta, a trava fica os 2 minutos: a cobrança pode ter dado certo e o aviso do provedor a encontra pela referência.
+  const c = await pagamento(g.provedor).criar({ ...g.dados, cartao: { ...cartao, parcelas: g.parcelas } });
+  if (c.status === 'recusado') { await sql`update pagamento set cobrando_ate=null where id=${g.id}`; throw recusaCartao(c.motivo); }
+  await sql`update pagamento set provedor_id=${c.id},cobrando_ate=null where id=${g.id} and provedor_id is null`; if (c.analise) await sql`update pedido set reserva_ate=greatest(reserva_ate,now()+interval '3 days') where id=${p.id} and status='aguardando_pagamento'`;
+  await sincronizaPagamento(c.id, g.provedor).catch(e => console.error('cartão fica para o aviso', e instanceof Error ? e.message : ''));
 }
 
 // ── Pagamento: o status só muda depois de perguntar ao provedor ──
-export async function sincronizaPagamento(pid: string) {
-  const r = await pagamento().consultar(pid); if (!r) throw new Error('pagamento desconhecido no provedor');
-  await tx('pagamento:' + pagamento().nome, async t => {
-    const [g0] = await t`select pedido_id from pagamento where provedor=${pagamento().nome} and provedor_id=${pid}`; if (!g0) throw new Error('pagamento ainda não gravado');
-    const p = await trava(t, { id: g0.pedido_id }), [g] = await t`select * from pagamento where provedor=${pagamento().nome} and provedor_id=${pid} for update`;
+export async function sincronizaPagamento(pid: string, nome = pagamento().nome) {
+  const r = await pagamento(nome).consultar(pid); if (!r) throw new Error('pagamento desconhecido no provedor');
+  await tx('pagamento:' + nome, async t => {
+    let [g0] = await t`select pedido_id from pagamento where provedor=${nome} and provedor_id=${pid}`;
+    if (!g0) { // o provedor respondeu, mas nós caímos antes de gravar: a referência diz de quem é
+      if (!/^[0-9a-f-]{36}$/.test(r.referencia) || !['aprovado', 'pendente'].includes(r.status)) return;
+      const [d] = await t`select pedido_id,provedor_id from pagamento where provedor=${nome} and pedido_id=${r.referencia} for update`; if (!d) return;
+      if (!d.provedor_id) { await t`update pagamento set provedor_id=${pid},cobrando_ate=null where provedor=${nome} and pedido_id=${r.referencia}`; g0 = d; }
+      else { if (r.status === 'aprovado') { await enfileira(t, 'sobra', { provedor: nome, id: pid, valor: r.valor }, 'sobra:' + pid); await audita(t, null, 'cobrança repetida, devolvendo', 'pedido:' + r.referencia, { valor: r.valor }); } return; }
+    }
+    const p = await trava(t, { id: g0.pedido_id }), [g] = await t`select * from pagamento where provedor=${nome} and provedor_id=${pid} for update`;
+    await t`update pagamento set consultado_em=now(),dados=dados||${t.json(r.mostrar)} where id=${g.id}`;
     if (r.referencia !== p.id || r.valor !== g.valor || g.valor !== p.total) { await audita(t, null, 'pagamento divergente', 'pedido:' + p.numero, { esperado: g.valor, veio: r.valor }); return; }
     if (r.status === 'aprovado' && !['aprovado', 'reembolsado', 'chargeback'].includes(g.status)) {
       await t`update pagamento set status='aprovado',taxa=${r.taxa},liberacao_em=current_date+${g.metodo === 'cartao' ? 14 : 0}::int where id=${g.id}`;
@@ -107,6 +134,8 @@ export async function sincronizaPagamento(pid: string) {
       await t`update pagamento set status='chargeback' where id=${g.id}`; await lanca(t, p, 'chargeback', -g.valor, g.id); await audita(t, null, 'chargeback', 'pedido:' + p.numero, { valor: g.valor });
       if (['pago', 'preparando'].includes(p.status)) { await devolveEstoque(t, p); await muda(t, p.id, 'cancelado'); await t`update disputa set status='encerrada',decisao='pagamento contestado no banco' where pedido_id=${p.id} and status<>'encerrada'`; }
       await avisa(t, p, 'vendedor', 'contestação no cartão', `O banco contestou ${reais(g.valor)}. Se ainda não postou, não poste.`);
+    } else if (r.status === 'reembolsado' && g.status === 'aprovado' && !(await t`select 1 from reembolso where pagamento_id=${g.id}`).length && !(await t`select 1 from auditoria where acao='reembolso feito fora do site' and alvo=${'pedido:' + p.numero}`).length) {
+      await audita(t, null, 'reembolso feito fora do site', 'pedido:' + p.numero, { valor: g.valor }); await avisa(t, p, 'vendedor', 'reembolso feito fora do site', 'O dinheiro foi devolvido direto no provedor. Se ainda não postou, cancele o pedido.');
     }
   });
 }
@@ -116,13 +145,20 @@ const devolveEstoque = (t: T, p: Ped) => t`update variacao v set estoque=estoque
 async function solta(t: T, p: Ped, motivo: string) {
   await t`update variacao v set reservado=reservado-i.quantidade from pedido_item i where i.pedido_id=${p.id} and v.id=i.variacao_id`;
   await t`update cupom c set usos=usos-1 from cupom_uso x where x.pedido_id=${p.id} and c.id=x.cupom_id`; await t`delete from cupom_uso where pedido_id=${p.id}`;
+  for (const g of await t`select provedor,provedor_id from pagamento where pedido_id=${p.id} and status='pendente' and provedor_id is not null`) if (pagamento(g.provedor).cancelar) await enfileira(t, 'cancela_cobranca', { provedor: g.provedor, id: g.provedor_id }, 'cancela:' + g.provedor_id);
   await muda(t, p.id, 'cancelado'); await avisa(t, p, 'comprador', 'cancelado', `Seu pedido foi cancelado porque ${motivo}. Nada foi cobrado.`);
 }
 export async function venceReservas() {
-  for (const { id, provedor_id } of await sql`select p.id,g.provedor_id from pedido p left join pagamento g on g.pedido_id=p.id and g.status='pendente' where p.status='aguardando_pagamento' and p.reserva_ate<now() order by p.reserva_ate limit 200`) try {
-    if (provedor_id) await sincronizaPagamento(provedor_id);   // pode ter sido pago no último segundo
-    await tx('prazo', async t => { const p = await trava(t, { id }); if (p.status !== 'aguardando_pagamento') return; await t`update pagamento set status='expirado' where pedido_id=${id} and status='pendente'`; await solta(t, p, 'o prazo de pagamento acabou'); });
+  for (const { id, provedor_id, provedor } of await sql`select p.id,g.provedor_id,g.provedor from pedido p left join pagamento g on g.pedido_id=p.id and g.status='pendente' where p.status='aguardando_pagamento' and p.reserva_ate<now() order by p.reserva_ate limit 200`) try {
+    if (provedor_id) await sincronizaPagamento(provedor_id, provedor);   // pode ter sido pago no último segundo
+    await tx('prazo', async t => { const p = await trava(t, { id }); if (p.status !== 'aguardando_pagamento') return; await solta(t, p, 'o prazo de pagamento acabou'); await t`update pagamento set status='expirado' where pedido_id=${id} and status='pendente'`; });
   } catch (e) { console.error('vencimento', id, e instanceof Error ? e.message : ''); }   // um provedor com erro não trava os outros pedidos
+}
+/** O aviso pode se perder: pergunta ao provedor de tempos em tempos sobre o que está em aberto. */
+export async function perguntaAberto() {
+  const g = await sql`update pagamento set consultado_em=now() where id in (select id from pagamento where (status='pendente' or (status='expirado' and criado_em>now()-interval '15 days')) and provedor<>'mock' and provedor_id is not null and criado_em>now()-interval '30 days' and (consultado_em is null or consultado_em<now()-case when status='expirado' then interval '1 hour' when criado_em>now()-interval '2 hours' then interval '20 seconds' else interval '15 minutes' end) order by consultado_em nulls first limit 10) returning provedor,provedor_id`;
+  const e = await sql`update envio set consultado_em=now() where id in (select e.id from envio e join pedido p on p.id=e.pedido_id where e.adaptador not in ('mock','retirada') and e.provedor_id is not null and p.status in ('preparando','postado','em_transito','devolucao') and (e.consultado_em is null or e.consultado_em<now()-interval '10 minutes') and not exists(select 1 from envio_evento v where v.envio_id=e.id and v.codigo='entregue') order by e.consultado_em nulls first limit 10) returning adaptador,provedor_id`;
+  for (const r of await Promise.allSettled([...g.map(x => sincronizaPagamento(x.provedor_id, x.provedor)), ...e.map(x => sincronizaEnvio(x.provedor_id, x.adaptador))])) if (r.status === 'rejected') console.error('consulta', r.reason instanceof Error ? r.reason.message : '');
 }
 async function reembolsa(t: T, p: Ped, motivo: string) {
   const [g] = await t`select id,valor from pagamento where pedido_id=${p.id} and status='aprovado' for update`; if (!g || (await t`select 1 from reembolso where pagamento_id=${g.id}`).length) return;
@@ -130,8 +166,8 @@ async function reembolsa(t: T, p: Ped, motivo: string) {
   await audita(t, null, 'reembolso pedido', 'pedido:' + p.numero, { valor: g.valor, motivo });
 }
 export async function fazReembolso(id: string) {
-  const [r] = await sql`select r.*,g.provedor_id g_id,g.pedido_id from reembolso r join pagamento g on g.id=r.pagamento_id where r.id=${id}`; if (!r || r.status === 'feito') return;
-  const x = await pagamento().reembolsar(r.g_id, r.valor, id);
+  const [r] = await sql`select r.*,g.provedor_id g_id,g.provedor,g.pedido_id from reembolso r join pagamento g on g.id=r.pagamento_id where r.id=${id}`; if (!r || r.status === 'feito') return;
+  const x = await pagamento(r.provedor).reembolsar(r.g_id, r.valor, id);
   await tx('reembolso', async t => { const p = await trava(t, { id: r.pedido_id }); await t`update reembolso set status='feito',provedor_id=${x.id} where id=${id}`; await t`update pagamento set status='reembolsado' where id=${r.pagamento_id}`; await lanca(t, p, 'reembolso', -r.valor, id); await avisa(t, p, 'comprador', 'reembolso feito', `Devolvemos ${reais(r.valor)} pelo mesmo meio de pagamento.`); });
 }
 export const cancelar = (quem: { comprador?: string; seller?: string }, numero: number, motivo: string) => tx(quem.comprador ? 'comprador' : 'vendedor', async t => {
@@ -157,9 +193,23 @@ export async function compraEtiqueta(seller: string, numero: number) {
   if (!(await sql`select 1 from documento_fiscal where pedido_id=${p.id}`).length) throw new Falha('Anexe a NF-e ou a DC-e antes da etiqueta.');
   if (p.entrega.adaptador === 'retirada') return tx('vendedor', async t => { const q = await trava(t, { id: p.id }); if (q.status !== 'preparando' || (await t`select 1 from envio where pedido_id=${p.id}`).length) throw new Falha('O pedido mudou. Atualize a página.'); const cod = String(randomInt(1e6)).padStart(6, '0');
     await t`insert into envio(pedido_id,adaptador,transportadora,servico,custo,prazo_dias,rastreio) values(${p.id},'retirada','Retirar','no local',0,1,${cod})`; await avisa(t, p, 'comprador', 'pronto para retirar', `Mostre o código ${cod} quando for buscar. Só passe o código com o produto na mão.`); });
-  const e = await frete().comprar({ referencia: p.id, opcao: p.entrega });
+  const f = frete(p.entrega.adaptador), e = await f.comprar(await remessa(p, p.id)), custo = e.custo ?? p.entrega.custo;
   await tx('vendedor', async t => { const q = await trava(t, { id: p.id }); if (q.status !== 'preparando') throw new Falha('O pedido mudou. Atualize a página.');
-    await t`insert into envio(pedido_id,adaptador,transportadora,servico,custo,prazo_dias,provedor_id,rastreio) values(${p.id},${frete().nome},${p.entrega.transportadora},${p.entrega.servico},${p.entrega.custo},${p.entrega.prazo},${e.id},${e.rastreio}) on conflict do nothing`; await lanca(t, p, 'frete', -p.entrega.custo, e.id); });
+    await t`insert into envio(pedido_id,adaptador,transportadora,servico,custo,prazo_dias,provedor_id,rastreio) values(${p.id},${f.nome},${p.entrega.transportadora},${p.entrega.servico},${custo},${p.entrega.prazo},${e.id},${e.rastreio}) on conflict do nothing`; await lanca(t, p, 'frete', -custo, e.id); });
+}
+const DO_MOCK = (e: { adaptador: string }) => e.adaptador === 'mock';
+async function remessa(p: Ped, referencia: string, volta?: string): Promise<Remessa> {
+  const [x] = await sql`select p.endereco,u.email,s.nome,s.cep_origem,s.documento_cifrado,s.configuracao c,su.email s_email,(select row_to_json(d) from documento_fiscal d where d.pedido_id=p.id limit 1) doc from pedido p join usuario u on u.id=p.comprador_id join seller s on s.id=p.seller_id join usuario su on su.id=s.usuario_id where p.id=${p.id}`;
+  const itens = (await sql`select titulo,preco,quantidade qtd from pedido_item where pedido_id=${p.id}`) as unknown as Remessa['itens'], e = x.endereco, o = x.c.origem ?? {}, sd = decifra(x.documento_cifrado) ?? '';
+  if (!DO_MOCK(p.entrega)) { if (!documentoValido(sd) || !o.rua || !o.telefone) throw new Falha('Complete o endereço de postagem em Painel, Loja, antes de comprar a etiqueta.'); if (!e.documento_cifrado || !e.telefone) throw new Falha('O pedido está sem o CPF ou o celular do comprador. Peça pela conversa.'); }
+  const remetente: Parte = { nome: x.nome, email: x.s_email, telefone: o.telefone ?? '', documento: sd, ie: o.ie, rua: o.rua ?? '', numero: o.numero ?? '', complemento: o.complemento, bairro: o.bairro ?? '', cidade: o.cidade ?? '', uf: o.uf ?? '', cep: x.cep_origem };
+  return { referencia, numero: p.numero, opcao: p.entrega, remetente, destinatario: { nome: e.destinatario, email: x.email, telefone: e.telefone ?? '', documento: decifra(e.documento_cifrado ?? '') ?? '', rua: e.rua, numero: e.numero, complemento: e.complemento, bairro: e.bairro, cidade: e.cidade, uf: e.uf, cep: e.cep }, itens, documento: x.doc ?? { tipo: '', chave: '' }, volta };
+}
+/** Pergunta à transportadora como está a etiqueta e aplica o que mudou. */
+export async function sincronizaEnvio(id: string, nome: string) {
+  const r = await frete(nome).consultar!(id), [e] = await sql`update envio set consultado_em=now(),rastreio=${r.rastreio} where adaptador=${nome} and provedor_id=${id} returning id,pedido_id`; if (!e) return;
+  for (const v of r.eventos) await eventoFrete(id, v.codigo, v.em, nome);
+  if (r.problema) await tx('transportadora', async t => { if (!(await t`select 1 from envio_evento where envio_id=${e.id} and codigo=${r.problema!.codigo}`).length) { const p = await trava(t, { id: e.pedido_id }); await t`insert into envio_evento(envio_id,codigo,descricao,em) values(${e.id},${r.problema!.codigo},${r.problema!.texto},now()) on conflict do nothing`; await avisa(t, p, 'vendedor', 'problema no envio', r.problema!.texto + '. Confira no Melhor Envio.'); } });
 }
 export const postar = (seller: string, numero: number) => tx('vendedor', async t => {
   const p = await trava(t, { numero, seller }), [e] = await t`select rastreio,transportadora from envio where pedido_id=${p.id} and sentido='ida' and adaptador<>'retirada'`; if (p.status !== 'preparando' || !e?.rastreio) throw new Falha('Falta a etiqueta com código de rastreio.');
@@ -171,11 +221,11 @@ export const entregarMao = (seller: string, numero: number, cod: string) => tx('
   await muda(t, p.id, 'postado'); await muda(t, p.id, 'entregue'); await t`update pedido set entregue_em=now() where id=${p.id}`; await avisa(t, p, 'comprador', 'entregue', 'Você retirou seu pedido. Tem 7 dias para se arrepender e pode avaliar a compra.');
 });
 const EV: Record<string, string> = { postado: 'Objeto postado', em_transito: 'Em trânsito', saiu_para_entrega: 'Saiu para entrega', entregue: 'Entregue' };
-export async function eventoFrete(id: string, codigo: string, em: string) {
+export async function eventoFrete(id: string, codigo: string, em: string, nome = 'mock') {
   if (!EV[codigo]) return;
   await tx('transportadora', async t => {
-    const [e] = await t`select * from envio where adaptador=${frete().nome} and provedor_id=${id}`; if (!e) throw new Error('envio desconhecido'); const p = await trava(t, { id: e.pedido_id });
-    await t`insert into envio_evento(envio_id,codigo,descricao,em) values(${e.id},${codigo},${EV[codigo]},${em}) on conflict do nothing`;
+    const [e] = await t`select * from envio where adaptador=${nome} and provedor_id=${id}`; if (!e) throw new Error('envio desconhecido'); const p = await trava(t, { id: e.pedido_id });
+    if (!(await t`insert into envio_evento(envio_id,codigo,descricao,em) values(${e.id},${codigo},${EV[codigo]},${em}) on conflict do nothing returning 1`).length) return;   // repetido não reabre prazo nem manda outro e-mail
     if (e.sentido === 'volta') { if (codigo === 'entregue') { await t`update disputa set responder_ate=now()+interval '2 days' where pedido_id=${p.id} and status<>'encerrada'`; await avisa(t, p, 'vendedor', 'devolução chegou', 'Confira o produto. Em 2 dias o reembolso sai sozinho.'); } return; }
     let s = p.status; const vai = async (x: string) => { await muda(t, p.id, x); s = x; };
     if (s === 'preparando') await vai('postado'); if (codigo !== 'postado' && s === 'postado' && codigo !== 'entregue') await vai('em_transito');
@@ -194,11 +244,24 @@ export const abrirDisputa = (uid: string, numero: number, tipo: string, motivo: 
   if (tipo === 'arrependimento') await comecaVolta(t, p); await avisa(t, p, 'vendedor', tipo === 'arrependimento' ? 'devolução' : 'reclamação', motivo); return d.id;
 });
 const comecaVolta = async (t: T, p: Ped) => { await muda(t, p.id, 'devolucao'); await enfileira(t, 'volta', { pedido: p.id }, 'volta:' + p.id); };
+/** Sem etiqueta automática (mais de um pacote, saldo, recusa) o vendedor é avisado e informa como devolver. */
 export async function etiquetaVolta(id: string) {
-  const [d] = await sql`select d.id,p.entrega from disputa d join pedido p on p.id=d.pedido_id where p.id=${id} and p.status='devolucao' and d.status<>'encerrada'`; if (!d) return;
+  try { await compraVolta(id); } catch (e) {
+    if (e instanceof Falha) await tx('sistema', async t => { const p = await trava(t, { id }), alvo = 'pedido:' + p.numero; if ((await t`select 1 from auditoria where acao='devolução sem etiqueta automática' and alvo=${alvo}`).length) return; await audita(t, null, 'devolução sem etiqueta automática', alvo, { motivo: e.message }); await avisa(t, p, 'vendedor', 'devolução precisa de você', `A etiqueta não saiu sozinha: ${e.message} Abra o pedido e diga ao comprador como devolver.`); });
+    throw e;
+  }
+}
+/** Código de postagem ou instrução escrita pelo vendedor. Não vale se já existe etiqueta paga. */
+export const voltaManual = (seller: string, numero: number, codigo: string) => tx('vendedor', async t => {
+  const p = await trava(t, { numero, seller }); if (p.status !== 'devolucao') throw new Falha('Este pedido não está em devolução.');
+  if ((await t`select 1 from envio where pedido_id=${p.id} and sentido='volta' union all select 1 from compra_frete c join disputa d on d.id=c.referencia where d.pedido_id=${p.id} and (c.etapa in ('paga','gerada') or c.travado_ate>now())`).length) throw new Falha('Já existe uma etiqueta de devolução. Atualize a página.');
+  await t`insert into envio(pedido_id,sentido,adaptador,transportadora,servico,custo,prazo_dias,rastreio) values(${p.id},'volta','manual','Combinado','com o vendedor',0,14,${codigo})`; await avisa(t, p, 'comprador', 'como devolver', codigo);
+});
+async function compraVolta(id: string) {
+  const [d] = await sql`select d.id,p.entrega from disputa d join pedido p on p.id=d.pedido_id where p.id=${id} and p.status='devolucao' and d.status<>'encerrada' and not exists(select 1 from envio e where e.pedido_id=p.id and e.sentido='volta')`; if (!d) return;
   if (d.entrega.adaptador === 'retirada') { await tx('sistema', async t => { const p = await trava(t, { id }); if ((await t`select 1 from envio where pedido_id=${id} and sentido='volta'`).length) return; await t`insert into envio(pedido_id,sentido,adaptador,transportadora,servico,custo,prazo_dias) values(${id},'volta','retirada','Devolver','no local',0,14)`; await avisa(t, p, 'comprador', 'como devolver', 'Leve o produto ao mesmo lugar onde você retirou.'); }); return; }
-  const e = await frete().comprar({ referencia: d.id, opcao: d.entrega });
-  await tx('sistema', async t => { const p = await trava(t, { id }); await t`insert into envio(pedido_id,sentido,adaptador,transportadora,servico,custo,prazo_dias,provedor_id,rastreio) values(${id},'volta',${frete().nome},${d.entrega.transportadora},${d.entrega.servico},${d.entrega.custo},${d.entrega.prazo},${e.id},${e.rastreio}) on conflict do nothing`; await lanca(t, p, 'frete', -d.entrega.custo, e.id); await avisa(t, p, 'comprador', 'etiqueta de devolução pronta', `Use o código ${e.rastreio}. A devolução é por nossa conta.`); });
+  const [q] = await sql<Ped[]>`select * from pedido where id=${id}`, [ida] = await sql`select provedor_id from envio where pedido_id=${id} and sentido='ida'`, f = frete(d.entrega.adaptador), e = await f.comprar(await remessa(q, d.id, ida?.provedor_id)), custo = e.custo ?? d.entrega.custo, dc = DO_MOCK(d.entrega) ? d.entrega : { ...d.entrega, transportadora: 'Correios', servico: d.entrega.id === 'me-2' ? 'SEDEX' : 'PAC' };
+  await tx('sistema', async t => { const p = await trava(t, { id }); await t`insert into envio(pedido_id,sentido,adaptador,transportadora,servico,custo,prazo_dias,provedor_id,rastreio) values(${id},'volta',${f.nome},${dc.transportadora},${dc.servico},${custo},${d.entrega.prazo},${e.id},${e.rastreio}) on conflict do nothing`; await lanca(t, p, 'frete', -custo, e.id); await avisa(t, p, 'comprador', 'etiqueta de devolução pronta', `Use o código ${e.rastreio}. A devolução é por nossa conta.`); });
 }
 async function terminaDevolucao(t: T, p: Ped, aoEstoque: boolean, motivo: string) { await muda(t, p.id, 'devolvido'); if (aoEstoque) await devolveEstoque(t, p); await reembolsa(t, p, motivo); await t`update disputa set status='encerrada',decisao=${motivo} where pedido_id=${p.id} and status<>'encerrada'`; }
 export const receberDevolucao = (seller: string, numero: number, aoEstoque: boolean) => tx('vendedor', async t => { const p = await trava(t, { numero, seller }); if (p.status !== 'devolucao') throw new Falha('Este pedido não está em devolução.'); await terminaDevolucao(t, p, aoEstoque, 'devolução recebida'); });

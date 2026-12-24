@@ -1,0 +1,3 @@
+import { cifra } from '@/lib/base'; import { atual, pode } from '@/lib/conta'; import { urlAutorizar } from '@/lib/melhorenvio';
+export async function GET() { const u = await atual(); if (!u || !pode(u, 'vendedor')) return new Response('Não encontrado', { status: 404 }); if (process.env.FRETE !== 'melhorenvio' || !process.env.MELHORENVIO_CLIENT_ID) return new Response('Não encontrado', { status: 404 });
+  return new Response(null, { status: 302, headers: { location: urlAutorizar(cifra(JSON.stringify({ u: u.id, para: 'melhorenvio', ate: Date.now() + 9e5 }))), 'cache-control': 'no-store' } }); }

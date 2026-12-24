@@ -38,5 +38,6 @@ export function Variacoes({ ini }: { ini: { id: string; nome: string; preco: str
 }
 export function Imprimir() { return <button type="button" className="bt np" onClick={() => print()}>Imprimir</button>; }
 export function Compartilhar() { const [o, so] = useState(false); return <button type="button" className="lk" onClick={async () => { const u = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: document.title, url: u }); else { await navigator.clipboard.writeText(u); so(true); } } catch { /* a pessoa desistiu */ } }}>{o ? 'Link copiado' : 'Compartilhar'}</button>; }
+export function Copiar({ texto, t }: { texto: string; t: string }) { const [o, so] = useState(''); return <button type="button" className="bt s" onClick={() => navigator.clipboard.writeText(texto).then(() => so('Copiado'), () => so('Selecione o texto e copie'))}>{o || t}</button>; }
 /** Atualiza sozinho enquanto o pedido espera um aviso de fora. */
 export function Atualiza() { const r = useRouter(); useEffect(() => { const t = setInterval(() => { if (!document.hidden) r.refresh(); }, 8000); return () => clearInterval(t); }, [r]); return null; }
